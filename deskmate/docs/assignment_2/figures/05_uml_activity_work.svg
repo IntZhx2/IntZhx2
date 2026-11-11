@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+  <defs>
+    <style>
+      text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", -apple-system, sans-serif; }
+      .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+    </style>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1b2d23" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#495a50"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#315d46"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2f5872"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#9c5a14"/>
+    </marker>
+    <marker id="openArrow" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 11 5 L 1 8.5" fill="none" stroke="#495a50" stroke-width="1.6"/>
+    </marker>
+    <marker id="hollowTri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#ffffff" stroke="#495a50" stroke-width="1.5"/>
+    </marker>
+    <marker id="diamondSolid" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 7 1.5 L 13 5 L 7 8.5 z" fill="#495a50"/>
+    </marker>
+    <marker id="diamondHollow" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 7 1.5 L 13 5 L 7 8.5 z" fill="#ffffff" stroke="#495a50" stroke-width="1.4"/>
+    </marker>
+    
+  </defs>
+  <rect width="1400" height="900" fill="#ffffff"/>
+  
+  <g>
+    <rect x="24" y="16" width="5" height="44" rx="2.5" fill="#315d46"/>
+    <text x="38" y="37" font-size="20" font-weight="700" fill="#1e2b24">图 5  UML 泳道活动图（语音交互与工作台/电脑助手核心流程）</text>
+    <text x="38" y="57" font-size="12.5" fill="#6c7a70">含并发 Fork/Join 节点、快速路径分流、6 步有界 ReAct 及三路输出归集</text>
+    <line x1="24" y1="74" x2="1376" y2="74" stroke="#c8d2ca" stroke-width="1"/>
+  </g>
+  <rect x="30" y="94" width="280" height="776" fill="#fafbf9" stroke="#c8d2ca" stroke-width="1.4"/><rect x="30" y="94" width="280" height="38" fill="#eef4ef" stroke="#c8d2ca" stroke-width="1.4"/><text x="170" y="118" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e2b24">用户 / 小爱音箱</text><rect x="310" y="94" width="320" height="776" fill="#f6faf7" stroke="#c8d2ca" stroke-width="1.4"/><rect x="310" y="94" width="320" height="38" fill="#eef4ef" stroke="#c8d2ca" stroke-width="1.4"/><text x="470" y="118" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e2b24">Edge 语音桥 &amp; VoiceRouter</text><rect x="630" y="94" width="430" height="776" fill="#f5f8fb" stroke="#c8d2ca" stroke-width="1.4"/><rect x="630" y="94" width="430" height="38" fill="#eef4ef" stroke="#c8d2ca" stroke-width="1.4"/><text x="845" y="118" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e2b24">Orchestrator / 执行器 / PC Agent</text><rect x="1060" y="94" width="310" height="776" fill="#fffaf3" stroke="#c8d2ca" stroke-width="1.4"/><rect x="1060" y="94" width="310" height="38" fill="#eef4ef" stroke="#c8d2ca" stroke-width="1.4"/><text x="1215" y="118" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e2b24">Windows 桌面 &amp; 米家硬件</text><circle cx="170" cy="172" r="12" fill="#1e2b24"/><g>
+    <rect x="65" y="215" width="210" height="52" rx="16" fill="#ffffff" stroke="#315d46" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="170" y="233.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e2b24">说出语音或网页输入</text><text x="170" y="255.9" text-anchor="middle" font-size="12" fill="#4c5c52">如“开始写软工”/“分析截图”</text>
+  </g><g><path d="M 170 184 L 170 215" fill="none" stroke="#495a50" stroke-width="1.6"  marker-end="url(#arrow)" /></g><g>
+    <rect x="345" y="215" width="250" height="52" rx="16" fill="#ffffff" stroke="#315d46" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="470" y="233.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e2b24">轮询捕获并打断原生回答</text><text x="470" y="255.9" text-anchor="middle" font-size="12" fill="#4c5c52">voice.heard 上报 /ws/edge</text>
+  </g><g><path d="M 275 241 L 345 241" fill="none" stroke="#495a50" stroke-width="1.6"  marker-end="url(#arrow)" /></g><polygon points="470,301 565,335 470,369 375,335" fill="#ffffff" stroke="#9c5a14" stroke-width="1.8" filter="url(#cardShadow)"/><text x="470" y="332" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e2b24">命中 30s 确认窗</text><text x="470" y="348" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e2b24">或 11 条快速正则?</text><g><path d="M 470 267 L 470 301" fill="none" stroke="#495a50" stroke-width="1.6"  marker-end="url(#arrow)" /></g><g>
+    <rect x="345" y="425" width="250" height="56" rx="16" fill="#eef4ef" stroke="#315d46" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="470" y="445.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e2b24">快速路径执行 (≤3s 无 LLM)</text><text x="470" y="467.9" text-anchor="middle" font-size="12" fill="#4c5c52">直接派发 lamp_set / ac_set 等</text>
+  </g><g><path d="M 470 369 L 470 425" fill="none" stroke="#495a50" stroke-width="1.6"  marker-end="url(#arrow)" />
+      <rect x="472" y="388" width="40" height="17" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+      <text x="492" y="400" text-anchor="middle" font-size="11" font-weight="600" fill="#495a50">命中</text>
+    </g><g>
+    <rect x="675" y="305" width="340" height="60" rx="16" fill="#edf3f7" stroke="#2f5872" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="845" y="327.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e2b24">Orchestrator 意图理解与任务分解</text><text x="845" y="349.9" text-anchor="middle" font-size="12" fill="#4c5c52">超 2s 先播“稍等” · 判定工作台 or 电脑任务</text>
+  </g><g><path d="M 565 335 L 675 335" fill="none" stroke="#495a50" stroke-width="1.6"  marker-end="url(#arrow)" />
+      <rect x="599.25" y="312" width="41.5" height="17" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+      <text x="620" y="324" text-anchor="middle" font-size="11" font-weight="600" fill="#495a50">未命中</text>
+    </g><polygon points="845,405 933,435 845,465 757,435" fill="#ffffff" stroke="#2f5872" stroke-width="1.8" filter="url(#cardShadow)"/><text x="845" y="439" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e2b24">start_work 还是 delegate?</text><g><path d="M 845 365 L 845 405" fill="none" stroke="#495a50" stroke-width="1.6"  marker-end="url(#arrow)" /></g><rect x="670" y="505" width="210" height="6" rx="3" fill="#1e2b24"/><g><path d="M 790 452 L 775 452 L 775 505" fill="none" stroke="#495a50" stroke-width="1.6"  marker-end="url(#arrow)" />
+      <rect x="696.5" y="460" width="67" height="17" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+      <text x="730" y="472" text-anchor="middle" font-size="11" font-weight="600" fill="#495a50">场景1工作台</text>
+    </g><g>
+    <rect x="648" y="535" width="120" height="56" rx="12" fill="#eef4ef" stroke="#315d46" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="708" y="555.775" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e2b24">环境分支</text><text x="708" y="575.275" text-anchor="middle" font-size="10.5" fill="#4c5c52">灯+≥27.5℃空调</text>
+  </g><g>
+    <rect x="778" y="535" width="125" height="56" rx="12" fill="#fff5e8" stroke="#9c5a14" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="840.5" y="555.775" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e2b24">电脑分支</text><text x="840.5" y="575.275" text-anchor="middle" font-size="10.5" fill="#4c5c52">开软件+分屏排窗</text>
+  </g><g><path d="M 708 511 L 708 535" fill="none" stroke="#495a50" stroke-width="1.6"  marker-end="url(#arrow)" /></g><g><path d="M 840 511 L 840 535" fill="none" stroke="#495a50" stroke-width="1.6"  marker-end="url(#arrow)" /></g><rect x="670" y="616" width="210" height="6" rx="3" fill="#1e2b24"/><g><path d="M 708 591 L 708 616" fill="none" stroke="#495a50" stroke-width="1.6"  marker-end="url(#arrow)" /></g><g><path d="M 840 591 L 840 616" fill="none" stroke="#495a50" stroke-width="1.6"  marker-end="url(#arrow)" /></g><g>
+    <rect x="915" y="515" width="132" height="98" rx="14" fill="#f2eff9" stroke="#56477d" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="981" y="532.2" text-anchor="middle" font-size="12" font-weight="700" fill="#1e2b24">PC Agent</text><text x="981" y="552.2" text-anchor="middle" font-size="10.5" fill="#4c5c52">≤6步 ReAct 循环</text><text x="981" y="568.7" text-anchor="middle" font-size="10.5" fill="#4c5c52">Schema 校验</text><text x="981" y="585.2" text-anchor="middle" font-size="10.5" fill="#4c5c52">截图内存分析</text><text x="981" y="601.7" text-anchor="middle" font-size="10.5" fill="#4c5c52">生成代码/摘要</text>
+  </g><g><path d="M 933 435 L 981 435 L 981 515" fill="none" stroke="#495a50" stroke-width="1.6"  marker-end="url(#arrow)" />
+      <rect x="952.75" y="463" width="58.5" height="17" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+      <text x="982" y="475" text-anchor="middle" font-size="11" font-weight="600" fill="#495a50">场景2助手</text>
+    </g><g>
+    <rect x="1090" y="425" width="250" height="64" rx="14" fill="#ffffff" stroke="#9c5a14" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="1215" y="449.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e2b24">HA / 红外执行设备指令</text><text x="1215" y="471.9" text-anchor="middle" font-size="12" fill="#4c5c52">台灯亮度色温 / 空调制冷</text>
+  </g><g>
+    <rect x="1090" y="530" width="250" height="80" rx="14" fill="#ffffff" stroke="#9c5a14" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="1215" y="553.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e2b24">Windows 桌面工具执行</text><text x="1215" y="575.9" text-anchor="middle" font-size="12" fill="#4c5c52">open_folder/url + arrange_windows</text><text x="1215" y="593.9" text-anchor="middle" font-size="12" fill="#4c5c52">take_screenshot / write_clipboard</text>
+  </g><g><path d="M 595 453 L 1090 453" fill="none" stroke="#315d46" stroke-width="1.6"  marker-end="url(#arrow)" /></g><g><path d="M 903 563 L 908 636 L 1070 636 L 1070 558 L 1090 558" fill="none" stroke="#9c5a14" stroke-width="1.6"  marker-end="url(#arrow)" /></g><g><path d="M 1047 582 L 1090 582" fill="none" stroke="#56477d" stroke-width="1.6"  marker-end="url(#arrow)" /></g><g>
+    <rect x="675" y="668" width="340" height="60" rx="16" fill="#ffffff" stroke="#315d46" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="845" y="690.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e2b24">汇总结果与单失败降级说明</text><text x="845" y="712.9" text-anchor="middle" font-size="12" fill="#4c5c52">创建 FocusSession / 写 VoiceLog (脱敏轨迹)</text>
+  </g><g><path d="M 775 622 L 775 668" fill="none" stroke="#495a50" stroke-width="1.6"  marker-end="url(#arrow)" /></g><g><path d="M 981 613 L 981 668" fill="none" stroke="#495a50" stroke-width="1.6"  marker-end="url(#arrow)" /></g><g>
+    <rect x="60" y="760" width="220" height="64" rx="16" fill="#eef4ef" stroke="#315d46" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="170" y="775.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e2b24">小爱 ≤60字口语播报</text><text x="170" y="797.9" text-anchor="middle" font-size="12" fill="#4c5c52">+ 网页 SSE / assist.result</text><text x="170" y="815.9" text-anchor="middle" font-size="12" fill="#4c5c52">+ 代码剪贴板 &amp; Win Toast</text>
+  </g><g><path d="M 470 481 L 470 792 L 280 792" fill="none" stroke="#315d46" stroke-width="1.6"  marker-end="url(#arrow)" /></g><g><path d="M 845 728 L 845 792 L 280 792" fill="none" stroke="#2f5872" stroke-width="1.6"  marker-end="url(#arrow)" /></g><circle cx="170" cy="705" r="14" fill="#ffffff" stroke="#1e2b24" stroke-width="2"/><circle cx="170" cy="705" r="8" fill="#1e2b24"/><g><path d="M 170 760 L 170 719" fill="none" stroke="#495a50" stroke-width="1.6"  marker-end="url(#arrow)" /></g>
+</svg>

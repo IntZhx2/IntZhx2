@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="860" viewBox="0 0 1440 860">
+  <defs>
+    <style>
+      text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", -apple-system, sans-serif; }
+      .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+    </style>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1b2d23" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#495a50"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#315d46"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2f5872"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#9c5a14"/>
+    </marker>
+    <marker id="openArrow" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 11 5 L 1 8.5" fill="none" stroke="#495a50" stroke-width="1.6"/>
+    </marker>
+    <marker id="hollowTri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#ffffff" stroke="#495a50" stroke-width="1.5"/>
+    </marker>
+    <marker id="diamondSolid" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 7 1.5 L 13 5 L 7 8.5 z" fill="#495a50"/>
+    </marker>
+    <marker id="diamondHollow" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 7 1.5 L 13 5 L 7 8.5 z" fill="#ffffff" stroke="#495a50" stroke-width="1.4"/>
+    </marker>
+    
+  </defs>
+  <rect width="1440" height="860" fill="#ffffff"/>
+  
+  <g>
+    <rect x="24" y="16" width="5" height="44" rx="2.5" fill="#315d46"/>
+    <text x="38" y="37" font-size="20" font-weight="700" fill="#1e2b24">图 1  DeskMate 桌伴系统功能架构思维导图</text>
+    <text x="38" y="57" font-size="12.5" fill="#6c7a70">自顶向下分解 6 大功能主干与 18 项核心子能力（对照 PRD v0.2 与 CONTRACTS v2）</text>
+    <line x1="24" y1="74" x2="1416" y2="74" stroke="#c8d2ca" stroke-width="1"/>
+  </g>
+  <path d="M 600 445 C 577 445, 577 200, 554 200" fill="none" stroke="#6f93aa" stroke-width="2.5"/><rect x="54" y="120" width="500" height="160" rx="12" fill="#ffffff" stroke="#6f93aa" stroke-width="1.8" filter="url(#cardShadow)"/><rect x="54" y="120" width="500" height="36" rx="12" fill="#edf3f7"/><rect x="54" y="144" width="500" height="12" fill="#edf3f7"/><line x1="54" y1="156" x2="554" y2="156" stroke="#6f93aa" stroke-width="1"/><text x="70" y="144" font-size="14" font-weight="700" fill="#2f5872">1. 多源状态感知</text><circle cx="72" cy="178" r="3.2" fill="#2f5872"/><text x="84" y="182" font-size="12" fill="#1e2b24">米家硬件: 人体传感器2 / 温湿度计3 / 台灯与插座态</text><circle cx="72" cy="210" r="3.2" fill="#2f5872"/><text x="84" y="214" font-size="12" fill="#1e2b24">Windows 节奏: 键鼠计数(禁录内容) / 前台分类 / 锁屏</text><circle cx="72" cy="242" r="3.2" fill="#2f5872"/><text x="84" y="246" font-size="12" fill="#1e2b24">语音入口: 小爱音箱云端轮询(≤1.2s) / 浏览器语音兜底</text><path d="M 600 445 C 577 445, 577 445, 554 445" fill="none" stroke="#799c87" stroke-width="2.5"/><rect x="54" y="365" width="500" height="160" rx="12" fill="#ffffff" stroke="#799c87" stroke-width="1.8" filter="url(#cardShadow)"/><rect x="54" y="365" width="500" height="36" rx="12" fill="#eef4ef"/><rect x="54" y="389" width="500" height="12" fill="#eef4ef"/><line x1="54" y1="401" x2="554" y2="401" stroke="#799c87" stroke-width="1"/><text x="70" y="389" font-size="14" font-weight="700" fill="#315d46">2. 语音路由与多智能体规划</text><circle cx="72" cy="423" r="3.2" fill="#315d46"/><text x="84" y="427" font-size="12" fill="#1e2b24">VoiceRouter: 30s 确认窗口 + 11 条快速路径正则(≤3s)</text><circle cx="72" cy="455" r="3.2" fill="#315d46"/><text x="84" y="459" font-size="12" fill="#1e2b24">Orchestrator: Function Calling 任务拆解与 2s 超时安抚</text><circle cx="72" cy="487" r="3.2" fill="#315d46"/><text x="84" y="491" font-size="12" fill="#1e2b24">Env/PC Agent: 灯光/空调选择 + 6 步有界 ReAct 联网/看图</text><path d="M 600 445 C 577 445, 577 690, 554 690" fill="none" stroke="#d69f5c" stroke-width="2.5"/><rect x="54" y="610" width="500" height="160" rx="12" fill="#ffffff" stroke="#d69f5c" stroke-width="1.8" filter="url(#cardShadow)"/><rect x="54" y="610" width="500" height="36" rx="12" fill="#fff5e8"/><rect x="54" y="634" width="500" height="12" fill="#fff5e8"/><line x1="54" y1="646" x2="554" y2="646" stroke="#d69f5c" stroke-width="1"/><text x="70" y="634" font-size="14" font-weight="700" fill="#9c5a14">3. 软硬件协同执行</text><circle cx="72" cy="668" r="3.2" fill="#9c5a14"/><text x="84" y="672" font-size="12" fill="#1e2b24">环境控制: 台灯 2600~5000K / 插座 / 小爱红外静默控空调</text><circle cx="72" cy="700" r="3.2" fill="#9c5a14"/><text x="84" y="704" font-size="12" fill="#1e2b24">桌面编排: 白名单启动 IDE/目录/URL + DPI 自适应分屏</text><circle cx="72" cy="732" r="3.2" fill="#9c5a14"/><text x="84" y="736" font-size="12" fill="#1e2b24">信息辅助: 内存截图 VL 分析 / 代码自动写剪贴板 + Toast</text><path d="M 840 445 C 863 445, 863 200, 886 200" fill="none" stroke="#9d8ec4" stroke-width="2.5"/><rect x="886" y="120" width="500" height="160" rx="12" fill="#ffffff" stroke="#9d8ec4" stroke-width="1.8" filter="url(#cardShadow)"/><rect x="886" y="120" width="500" height="36" rx="12" fill="#f2eff9"/><rect x="886" y="144" width="500" height="12" fill="#f2eff9"/><line x1="886" y1="156" x2="1386" y2="156" stroke="#9d8ec4" stroke-width="1"/><text x="902" y="144" font-size="14" font-weight="700" fill="#56477d">4. 无摄像头健康关怀 (Wellbeing)</text><circle cx="904" cy="178" r="3.2" fill="#56477d"/><text x="916" y="182" font-size="12" fill="#1e2b24">个人基线: 近 7 天活跃分钟活动率中位数（下限 20/min）</text><circle cx="904" cy="210" r="3.2" fill="#56477d"/><text x="916" y="214" font-size="12" fill="#1e2b24">5 维疲劳融合: 在座时长/节奏暴跌/发呆/闷热/深夜(0~100)</text><circle cx="904" cy="242" r="3.2" fill="#56477d"/><text x="916" y="246" font-size="12" fill="#1e2b24">渐进干预 &amp; 心流保护: L1 呼吸灯→L2 语音→L3 休息 / 顺延≤2次</text><path d="M 840 445 C 863 445, 863 445, 886 445" fill="none" stroke="#799c87" stroke-width="2.5"/><rect x="886" y="365" width="500" height="160" rx="12" fill="#ffffff" stroke="#799c87" stroke-width="1.8" filter="url(#cardShadow)"/><rect x="886" y="365" width="500" height="36" rx="12" fill="#eef4ef"/><rect x="886" y="389" width="500" height="12" fill="#eef4ef"/><line x1="886" y1="401" x2="1386" y2="401" stroke="#799c87" stroke-width="1"/><text x="902" y="389" font-size="14" font-weight="700" fill="#315d46">5. 前台 Web 控制台 (Vue 3)</text><circle cx="904" cy="423" r="3.2" fill="#315d46"/><text x="916" y="427" font-size="12" fill="#1e2b24">我的工位 &amp; 工作台: 专注倒计时 / 设备调光 / 工作台 CRUD</text><circle cx="904" cy="455" r="3.2" fill="#315d46"/><text x="916" y="459" font-size="12" fill="#1e2b24">桌伴助手: SSE 流式输出 / 工具轨迹折叠 / 右侧结果抽屉</text><circle cx="904" cy="487" r="3.2" fill="#315d46"/><text x="916" y="491" font-size="12" fill="#1e2b24">每日复盘 &amp; 设置: 3 类统计图表 / AI 点评 / 阈值即时生效</text><path d="M 840 445 C 863 445, 863 690, 886 690" fill="none" stroke="#cf828b" stroke-width="2.5"/><rect x="886" y="610" width="500" height="160" rx="12" fill="#ffffff" stroke="#cf828b" stroke-width="1.8" filter="url(#cardShadow)"/><rect x="886" y="610" width="500" height="36" rx="12" fill="#fdf0f1"/><rect x="886" y="634" width="500" height="12" fill="#fdf0f1"/><line x1="886" y1="646" x2="1386" y2="646" stroke="#cf828b" stroke-width="1"/><text x="902" y="634" font-size="14" font-weight="700" fill="#8c3943">6. 后台运维与线上演示沙盒</text><circle cx="904" cy="668" r="3.2" fill="#8c3943"/><text x="916" y="672" font-size="12" fill="#1e2b24">演示沙盒: VirtualEdge 全真模拟 21 工具 + 6 类事件注入</text><circle cx="904" cy="700" r="3.2" fill="#8c3943"/><text x="916" y="704" font-size="12" fill="#1e2b24">账号与权限: admin/demo 租户隔离 / PBKDF2 / JWT 鉴权</text><circle cx="904" cy="732" r="3.2" fill="#8c3943"/><text x="916" y="736" font-size="12" fill="#1e2b24">审计与运维: VoiceLog 轨迹审计 / Edge 健康监控 / 30天清理</text><rect x="598" y="397" width="244" height="96" rx="20" fill="#315d46" stroke="#214231" stroke-width="2.5" filter="url(#cardShadow)"/><text x="720" y="437" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">DeskMate 桌伴</text><text x="720" y="463" text-anchor="middle" font-size="12.5" fill="#d9eadf">桌面智能体功能架构图</text>
+</svg>

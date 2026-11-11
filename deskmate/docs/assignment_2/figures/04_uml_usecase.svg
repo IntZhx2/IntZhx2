@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="920" viewBox="0 0 1440 920">
+  <defs>
+    <style>
+      text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", -apple-system, sans-serif; }
+      .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+    </style>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1b2d23" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#495a50"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#315d46"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2f5872"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#9c5a14"/>
+    </marker>
+    <marker id="openArrow" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 11 5 L 1 8.5" fill="none" stroke="#495a50" stroke-width="1.6"/>
+    </marker>
+    <marker id="hollowTri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#ffffff" stroke="#495a50" stroke-width="1.5"/>
+    </marker>
+    <marker id="diamondSolid" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 7 1.5 L 13 5 L 7 8.5 z" fill="#495a50"/>
+    </marker>
+    <marker id="diamondHollow" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 7 1.5 L 13 5 L 7 8.5 z" fill="#ffffff" stroke="#495a50" stroke-width="1.4"/>
+    </marker>
+    
+  </defs>
+  <rect width="1440" height="920" fill="#ffffff"/>
+  
+  <g>
+    <rect x="24" y="16" width="5" height="44" rx="2.5" fill="#315d46"/>
+    <text x="38" y="37" font-size="20" font-weight="700" fill="#1e2b24">图 4  DeskMate 系统 UML 用例图</text>
+    <text x="38" y="57" font-size="12.5" fill="#6c7a70">严格遵循 UML 2.5 用例建模规范：区分 6 类参与者、前后台边界与 &lt;&lt;include&gt;&gt;/&lt;&lt;extend&gt;&gt; 关系</text>
+    <line x1="24" y1="74" x2="1416" y2="74" stroke="#c8d2ca" stroke-width="1"/>
+  </g>
+  <rect x="270" y="96" width="900" height="795" rx="14" fill="#fafcfa" stroke="#315d46" stroke-width="2"/><text x="720" y="124" text-anchor="middle" font-size="16" font-weight="700" fill="#315d46">DeskMate 桌伴智能系统边界（前台应用 + 后台运维）</text><line x1="270" y1="138" x2="1170" y2="138" stroke="#c8d2ca" stroke-width="1"/><line x1="290" y1="646" x2="1150" y2="646" stroke="#c8d2ca" stroke-width="1.4" stroke-dasharray="6 4"/><text x="305" y="160" font-size="12" font-weight="700" fill="#315d46">前台核心应用用例区</text><text x="305" y="668" font-size="12" font-weight="700" fill="#2f5872">后台管理与运维用例区</text><g>
+    <circle cx="115" cy="182" r="11" fill="#ffffff" stroke="#315d46" stroke-width="2"/>
+    <line x1="115" y1="193" x2="115" y2="217" stroke="#315d46" stroke-width="2"/>
+    <line x1="99" y1="202" x2="131" y2="202" stroke="#315d46" stroke-width="2"/>
+    <line x1="115" y1="217" x2="103" y2="236" stroke="#315d46" stroke-width="2"/>
+    <line x1="115" y1="217" x2="127" y2="236" stroke="#315d46" stroke-width="2"/>
+    <text x="115" y="254" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e2b24">学生用户 (admin)</text>
+    <text x="115" y="270" text-anchor="middle" font-size="10.5" fill="#6c7a70">主使用者 · 语音/Web</text>
+  </g><g>
+    <circle cx="115" cy="452" r="11" fill="#ffffff" stroke="#56477d" stroke-width="2"/>
+    <line x1="115" y1="463" x2="115" y2="487" stroke="#56477d" stroke-width="2"/>
+    <line x1="99" y1="472" x2="131" y2="472" stroke="#56477d" stroke-width="2"/>
+    <line x1="115" y1="487" x2="103" y2="506" stroke="#56477d" stroke-width="2"/>
+    <line x1="115" y1="487" x2="127" y2="506" stroke="#56477d" stroke-width="2"/>
+    <text x="115" y="524" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e2b24">演示评审员 (demo)</text>
+    <text x="115" y="540" text-anchor="middle" font-size="10.5" fill="#6c7a70">无硬件沙盒验收</text>
+  </g><g>
+    <circle cx="115" cy="722" r="11" fill="#ffffff" stroke="#2f5872" stroke-width="2"/>
+    <line x1="115" y1="733" x2="115" y2="757" stroke="#2f5872" stroke-width="2"/>
+    <line x1="99" y1="742" x2="131" y2="742" stroke="#2f5872" stroke-width="2"/>
+    <line x1="115" y1="757" x2="103" y2="776" stroke="#2f5872" stroke-width="2"/>
+    <line x1="115" y1="757" x2="127" y2="776" stroke="#2f5872" stroke-width="2"/>
+    <text x="115" y="794" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e2b24">系统管理员</text>
+    <text x="115" y="810" text-anchor="middle" font-size="10.5" fill="#6c7a70">后台运维与审计</text>
+  </g><g>
+    <circle cx="1320" cy="197" r="11" fill="#ffffff" stroke="#9c5a14" stroke-width="2"/>
+    <line x1="1320" y1="208" x2="1320" y2="232" stroke="#9c5a14" stroke-width="2"/>
+    <line x1="1304" y1="217" x2="1336" y2="217" stroke="#9c5a14" stroke-width="2"/>
+    <line x1="1320" y1="232" x2="1308" y2="251" stroke="#9c5a14" stroke-width="2"/>
+    <line x1="1320" y1="232" x2="1332" y2="251" stroke="#9c5a14" stroke-width="2"/>
+    <text x="1320" y="269" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e2b24">Windows Edge 端</text>
+    <text x="1320" y="285" text-anchor="middle" font-size="10.5" fill="#6c7a70">桌面执行与键鼠采集</text>
+  </g><g>
+    <circle cx="1320" cy="457" r="11" fill="#ffffff" stroke="#315d46" stroke-width="2"/>
+    <line x1="1320" y1="468" x2="1320" y2="492" stroke="#315d46" stroke-width="2"/>
+    <line x1="1304" y1="477" x2="1336" y2="477" stroke="#315d46" stroke-width="2"/>
+    <line x1="1320" y1="492" x2="1308" y2="511" stroke="#315d46" stroke-width="2"/>
+    <line x1="1320" y1="492" x2="1332" y2="511" stroke="#315d46" stroke-width="2"/>
+    <text x="1320" y="529" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e2b24">米家设备与小爱</text>
+    <text x="1320" y="545" text-anchor="middle" font-size="10.5" fill="#6c7a70">灯/空调/插座/传感器</text>
+  </g><g>
+    <circle cx="1320" cy="722" r="11" fill="#ffffff" stroke="#8c3943" stroke-width="2"/>
+    <line x1="1320" y1="733" x2="1320" y2="757" stroke="#8c3943" stroke-width="2"/>
+    <line x1="1304" y1="742" x2="1336" y2="742" stroke="#8c3943" stroke-width="2"/>
+    <line x1="1320" y1="757" x2="1308" y2="776" stroke="#8c3943" stroke-width="2"/>
+    <line x1="1320" y1="757" x2="1332" y2="776" stroke="#8c3943" stroke-width="2"/>
+    <text x="1320" y="794" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e2b24">外部 LLM 与搜索</text>
+    <text x="1320" y="810" text-anchor="middle" font-size="10.5" fill="#6c7a70">千问文本/VL/联网</text>
+  </g><g filter="url(#cardShadow)">
+    <ellipse cx="410" cy="205" rx="86" ry="25" fill="#ffffff" stroke="#315d46" stroke-width="1.6"/>
+    <text x="410" y="209" text-anchor="middle" font-size="12" font-weight="600" fill="#1e2b24">账号登录与鉴权</text>
+  </g><g filter="url(#cardShadow)">
+    <ellipse cx="410" cy="285" rx="92" ry="26" fill="#ffffff" stroke="#315d46" stroke-width="1.6"/>
+    <text x="410" y="289" text-anchor="middle" font-size="12" font-weight="600" fill="#1e2b24">一句话唤醒工作台</text>
+  </g><g filter="url(#cardShadow)">
+    <ellipse cx="650" cy="205" rx="92" ry="25" fill="#ffffff" stroke="#315d46" stroke-width="1.6"/>
+    <text x="650" y="209" text-anchor="middle" font-size="12" font-weight="600" fill="#1e2b24">工作台配置 CRUD</text>
+  </g><g filter="url(#cardShadow)">
+    <ellipse cx="410" cy="370" rx="92" ry="26" fill="#ffffff" stroke="#315d46" stroke-width="1.6"/>
+    <text x="410" y="374" text-anchor="middle" font-size="12" font-weight="600" fill="#1e2b24">语音/网页快速控制</text>
+  </g><g filter="url(#cardShadow)">
+    <ellipse cx="650" cy="370" rx="95" ry="28" fill="#ffffff" stroke="#315d46" stroke-width="1.6"/>
+    <text x="650" y="366.5" text-anchor="middle" font-size="12" font-weight="600" fill="#1e2b24">隔空声控电脑助手</text><text x="650" y="381.5" text-anchor="middle" font-size="12" font-weight="600" fill="#1e2b24">(搜网/看图/剪贴板)</text>
+  </g><g filter="url(#cardShadow)">
+    <ellipse cx="410" cy="465" rx="90" ry="26" fill="#ffffff" stroke="#315d46" stroke-width="1.6"/>
+    <text x="410" y="469" text-anchor="middle" font-size="12" font-weight="600" fill="#1e2b24">专注番茄钟管理</text>
+  </g><g filter="url(#cardShadow)">
+    <ellipse cx="660" cy="465" rx="96" ry="28" fill="#ffffff" stroke="#315d46" stroke-width="1.6"/>
+    <text x="660" y="469" text-anchor="middle" font-size="12" font-weight="600" fill="#1e2b24">疲劳检测与渐进介入</text>
+  </g><g filter="url(#cardShadow)">
+    <ellipse cx="920" cy="465" rx="86" ry="26" fill="#ffffff" stroke="#315d46" stroke-width="1.6"/>
+    <text x="920" y="469" text-anchor="middle" font-size="12" font-weight="600" fill="#1e2b24">心流保护顺延</text>
+  </g><g filter="url(#cardShadow)">
+    <ellipse cx="920" cy="285" rx="94" ry="26" fill="#ffffff" stroke="#315d46" stroke-width="1.6"/>
+    <text x="920" y="289" text-anchor="middle" font-size="12" font-weight="600" fill="#1e2b24">离座感知与级联节能</text>
+  </g><g filter="url(#cardShadow)">
+    <ellipse cx="650" cy="565" rx="92" ry="26" fill="#ffffff" stroke="#315d46" stroke-width="1.6"/>
+    <text x="650" y="569" text-anchor="middle" font-size="12" font-weight="600" fill="#1e2b24">查看每日 AI 复盘报告</text>
+  </g><g filter="url(#cardShadow)">
+    <ellipse cx="410" cy="565" rx="92" ry="26" fill="#ffffff" stroke="#315d46" stroke-width="1.6"/>
+    <text x="410" y="569" text-anchor="middle" font-size="12" font-weight="600" fill="#1e2b24">演示事件注入 (沙盒)</text>
+  </g><g filter="url(#cardShadow)">
+    <ellipse cx="920" cy="370" rx="88" ry="25" fill="#ffffff" stroke="#315d46" stroke-width="1.6"/>
+    <text x="920" y="374" text-anchor="middle" font-size="12" font-weight="600" fill="#1e2b24">30s 语音多轮确认</text>
+  </g><g filter="url(#cardShadow)">
+    <ellipse cx="420" cy="725" rx="96" ry="25" fill="#edf3f7" stroke="#2f5872" stroke-width="1.6"/>
+    <text x="420" y="729" text-anchor="middle" font-size="12" font-weight="600" fill="#1e2b24">监控 Edge/HA 节点健康</text>
+  </g><g filter="url(#cardShadow)">
+    <ellipse cx="680" cy="725" rx="96" ry="25" fill="#edf3f7" stroke="#2f5872" stroke-width="1.6"/>
+    <text x="680" y="729" text-anchor="middle" font-size="12" font-weight="600" fill="#1e2b24">用户账号与沙盒隔离管理</text>
+  </g><g filter="url(#cardShadow)">
+    <ellipse cx="940" cy="725" rx="100" ry="25" fill="#edf3f7" stroke="#2f5872" stroke-width="1.6"/>
+    <text x="940" y="729" text-anchor="middle" font-size="12" font-weight="600" fill="#1e2b24">设备映射与 ToolSpec 治理</text>
+  </g><g filter="url(#cardShadow)">
+    <ellipse cx="540" cy="820" rx="96" ry="25" fill="#edf3f7" stroke="#2f5872" stroke-width="1.6"/>
+    <text x="540" y="824" text-anchor="middle" font-size="12" font-weight="600" fill="#1e2b24">VoiceLog 隐私脱敏审计</text>
+  </g><g filter="url(#cardShadow)">
+    <ellipse cx="830" cy="820" rx="98" ry="25" fill="#edf3f7" stroke="#2f5872" stroke-width="1.6"/>
+    <text x="830" y="824" text-anchor="middle" font-size="12" font-weight="600" fill="#1e2b24">快速路径正则与阈值配置</text>
+  </g><g><path d="M 148 225 L 324 205" fill="none" stroke="#315d46" stroke-width="1.6"   /></g><g><path d="M 148 225 L 318 285" fill="none" stroke="#315d46" stroke-width="1.6"   /></g><g><path d="M 148 225 L 318 370" fill="none" stroke="#315d46" stroke-width="1.6"   /></g><g><path d="M 148 225 L 320 465" fill="none" stroke="#315d46" stroke-width="1.6"   /></g><g><path d="M 148 225 L 558 565" fill="none" stroke="#315d46" stroke-width="1.6"   /></g><g><path d="M 148 240 L 315 310 L 560 358" fill="none" stroke="#315d46" stroke-width="1.6"   /></g><g><path d="M 148 210 L 558 205" fill="none" stroke="#315d46" stroke-width="1.6"   /></g><g><path d="M 148 490 L 324 205" fill="none" stroke="#56477d" stroke-width="1.6"   /></g><g><path d="M 148 490 L 318 565" fill="none" stroke="#56477d" stroke-width="1.6"   /></g><g><path d="M 148 490 L 558 565" fill="none" stroke="#56477d" stroke-width="1.6"   /></g><g><path d="M 148 760 L 324 725" fill="none" stroke="#2f5872" stroke-width="1.6"   /></g><g><path d="M 148 760 L 584 725" fill="none" stroke="#2f5872" stroke-width="1.6"   /></g><g><path d="M 148 760 L 444 820" fill="none" stroke="#2f5872" stroke-width="1.6"   /></g><g><path d="M 148 775 L 320 865 L 732 825" fill="none" stroke="#2f5872" stroke-width="1.6"   /></g><g><path d="M 148 750 L 540 682 L 840 720" fill="none" stroke="#2f5872" stroke-width="1.6"   /></g><g><path d="M 1288 235 L 1014 285" fill="none" stroke="#9c5a14" stroke-width="1.6"   /></g><g><path d="M 1288 250 L 745 365" fill="none" stroke="#9c5a14" stroke-width="1.6"   /></g><g><path d="M 1288 495 L 1014 290" fill="none" stroke="#315d46" stroke-width="1.6"   /></g><g><path d="M 1288 505 L 502 375" fill="none" stroke="#315d46" stroke-width="1.6"   /></g><g><path d="M 1288 755 L 745 380" fill="none" stroke="#8c3943" stroke-width="1.6"   /></g><g><path d="M 1288 765 L 742 565" fill="none" stroke="#8c3943" stroke-width="1.6"   /></g><g><path d="M 502 285 L 826 285" fill="none" stroke="#2f5872" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#openArrow)" />
+      <rect x="609.25" y="267" width="109.5" height="17" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+      <text x="664" y="279" text-anchor="middle" font-size="11" font-weight="600" fill="#2f5872">&lt;&lt;include&gt;&gt;</text>
+    </g><g><path d="M 318 285 L 295 285 L 295 465 L 320 465" fill="none" stroke="#2f5872" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#openArrow)" />
+      <rect x="240.25" y="404" width="109.5" height="17" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+      <text x="295" y="416" text-anchor="middle" font-size="11" font-weight="600" fill="#2f5872">&lt;&lt;include&gt;&gt;</text>
+    </g><g><path d="M 834 465 L 756 465" fill="none" stroke="#56477d" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#openArrow)" />
+      <rect x="744.5" y="447" width="101" height="17" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+      <text x="795" y="459" text-anchor="middle" font-size="11" font-weight="600" fill="#56477d">&lt;&lt;extend&gt;&gt;</text>
+    </g><g><path d="M 832 370 L 745 370" fill="none" stroke="#56477d" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#openArrow)" />
+      <rect x="738" y="352" width="101" height="17" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+      <text x="788.5" y="364" text-anchor="middle" font-size="11" font-weight="600" fill="#56477d">&lt;&lt;extend&gt;&gt;</text>
+    </g>
+</svg>

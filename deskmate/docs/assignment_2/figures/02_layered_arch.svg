@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="900" viewBox="0 0 1360 900">
+  <defs>
+    <style>
+      text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", -apple-system, sans-serif; }
+      .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+    </style>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1b2d23" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#495a50"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#315d46"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2f5872"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#9c5a14"/>
+    </marker>
+    <marker id="openArrow" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 11 5 L 1 8.5" fill="none" stroke="#495a50" stroke-width="1.6"/>
+    </marker>
+    <marker id="hollowTri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#ffffff" stroke="#495a50" stroke-width="1.5"/>
+    </marker>
+    <marker id="diamondSolid" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 7 1.5 L 13 5 L 7 8.5 z" fill="#495a50"/>
+    </marker>
+    <marker id="diamondHollow" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 7 1.5 L 13 5 L 7 8.5 z" fill="#ffffff" stroke="#495a50" stroke-width="1.4"/>
+    </marker>
+    
+  </defs>
+  <rect width="1360" height="900" fill="#ffffff"/>
+  
+  <g>
+    <rect x="24" y="16" width="5" height="44" rx="2.5" fill="#315d46"/>
+    <text x="38" y="37" font-size="20" font-weight="700" fill="#1e2b24">图 2  DeskMate 系统六层总体架构图</text>
+    <text x="38" y="57" font-size="12.5" fill="#6c7a70">自顶向下分层解耦：核心大脑驻留云端（L3），边缘端与虚拟现场共享同一契约接口（L5）</text>
+    <line x1="24" y1="74" x2="1336" y2="74" stroke="#c8d2ca" stroke-width="1"/>
+  </g>
+  <rect x="30" y="96" width="1300" height="100" rx="10" fill="#eef4ef" stroke="#799c87" stroke-width="1.4"/><rect x="42" y="108" width="152" height="76" rx="8" fill="#ffffff" stroke="#799c87" stroke-width="1.2"/><text x="118" y="151" text-anchor="middle" font-size="13" font-weight="700" fill="#315d46">L1 表现与交互层</text><g>
+    <rect x="210" y="108" width="350" height="76" rx="8" fill="#ffffff" stroke="#799c87" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="385" y="138.875" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e2b24">Web 前台控制台 (Vue 3 + TS)</text><text x="385" y="159.375" text-anchor="middle" font-size="11" fill="#4c5c52">工位看板 / 工作台管理 / 对话抽屉 / 复盘 / 沙盒</text>
+  </g><g>
+    <rect x="580" y="108" width="340" height="76" rx="8" fill="#ffffff" stroke="#799c87" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="750" y="138.875" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e2b24">Web 后台管理原型 (运维审计)</text><text x="750" y="159.375" text-anchor="middle" font-size="11" fill="#4c5c52">节点健康 / 账号隔离 / ToolSpec / VoiceLog 审计</text>
+  </g><g>
+    <rect x="940" y="108" width="370" height="76" rx="8" fill="#ffffff" stroke="#799c87" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="1125" y="138.875" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e2b24">小爱语音交互端 (L05C + 兜底语音)</text><text x="1125" y="159.375" text-anchor="middle" font-size="11" fill="#4c5c52">自然语言唤醒 / ≤60字口语播报 / 30s 多轮确认</text>
+  </g><g><path d="M 380 196 L 380 218" fill="none" stroke="#495a50" stroke-width="1.5"  marker-end="url(#arrow)" marker-start="url(#arrow)"/></g><g><path d="M 680 196 L 680 218" fill="none" stroke="#495a50" stroke-width="1.5"  marker-end="url(#arrow)" marker-start="url(#arrow)"/></g><g><path d="M 980 196 L 980 218" fill="none" stroke="#495a50" stroke-width="1.5"  marker-end="url(#arrow)" marker-start="url(#arrow)"/></g><rect x="30" y="218" width="1300" height="100" rx="10" fill="#edf3f7" stroke="#6f93aa" stroke-width="1.4"/><rect x="42" y="230" width="152" height="76" rx="8" fill="#ffffff" stroke="#6f93aa" stroke-width="1.2"/><text x="118" y="273" text-anchor="middle" font-size="13" font-weight="700" fill="#2f5872">L2 网关与通信层</text><g>
+    <rect x="210" y="230" width="260" height="76" rx="8" fill="#ffffff" stroke="#6f93aa" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="340" y="260.875" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e2b24">Nginx 反向代理 (HTTPS/WSS)</text><text x="340" y="281.375" text-anchor="middle" font-size="11" fill="#4c5c52">静态资源托管 · SSE 零缓冲</text>
+  </g><g>
+    <rect x="490" y="230" width="270" height="76" rx="8" fill="#ffffff" stroke="#6f93aa" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="625" y="260.875" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e2b24">REST + SSE 接入 (FastAPI)</text><text x="625" y="281.375" text-anchor="middle" font-size="11" fill="#4c5c52">JWT Bearer 鉴权 · /api/chat 流</text>
+  </g><g>
+    <rect x="780" y="230" width="260" height="76" rx="8" fill="#ffffff" stroke="#6f93aa" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="910" y="260.875" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e2b24">WebHub (/ws/web)</text><text x="910" y="281.375" text-anchor="middle" font-size="11" fill="#4c5c52">snapshot 快照 · 200ms 增量节流</text>
+  </g><g>
+    <rect x="1060" y="230" width="250" height="76" rx="8" fill="#ffffff" stroke="#6f93aa" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="1185" y="260.875" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e2b24">EdgeHub (/ws/edge)</text><text x="1185" y="281.375" text-anchor="middle" font-size="11" fill="#4c5c52">Edge Token · Future RPC 超时管理</text>
+  </g><g><path d="M 380 318 L 380 340" fill="none" stroke="#495a50" stroke-width="1.5"  marker-end="url(#arrow)" marker-start="url(#arrow)"/></g><g><path d="M 680 318 L 680 340" fill="none" stroke="#495a50" stroke-width="1.5"  marker-end="url(#arrow)" marker-start="url(#arrow)"/></g><g><path d="M 980 318 L 980 340" fill="none" stroke="#495a50" stroke-width="1.5"  marker-end="url(#arrow)" marker-start="url(#arrow)"/></g><rect x="30" y="340" width="1300" height="148" rx="10" fill="#f4f8f5" stroke="#799c87" stroke-width="1.4"/><rect x="42" y="352" width="152" height="124" rx="8" fill="#ffffff" stroke="#799c87" stroke-width="1.2"/><text x="118" y="419" text-anchor="middle" font-size="13" font-weight="700" fill="#214231">L3 业务与智能体层</text><g>
+    <rect x="210" y="352" width="255" height="124" rx="8" fill="#ffffff" stroke="#799c87" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="337.5" y="398.375" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e2b24">VoiceRouter &amp; 确认窗</text><text x="337.5" y="418.875" text-anchor="middle" font-size="11" fill="#4c5c52">30s expect_confirmation</text><text x="337.5" y="435.875" text-anchor="middle" font-size="11" fill="#4c5c52">11 条快速路径正则 (≤3s)</text>
+  </g><g>
+    <rect x="485" y="352" width="280" height="124" rx="8" fill="#ffffff" stroke="#799c87" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="625" y="398.375" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e2b24">Orchestrator &amp; 子智能体</text><text x="625" y="418.875" text-anchor="middle" font-size="11" fill="#4c5c52">协调者 Function Calling</text><text x="625" y="435.875" text-anchor="middle" font-size="11" fill="#4c5c52">环境 Agent + 6步电脑 ReAct</text>
+  </g><g>
+    <rect x="785" y="352" width="255" height="124" rx="8" fill="#ffffff" stroke="#799c87" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="912.5" y="398.375" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e2b24">WorkspaceExecutor</text><text x="912.5" y="418.875" text-anchor="middle" font-size="11" fill="#4c5c52">环境/电脑双分支并行并发</text><text x="912.5" y="435.875" text-anchor="middle" font-size="11" fill="#4c5c52">部分失败降级汇总 · 分屏编排</text>
+  </g><g>
+    <rect x="1060" y="352" width="250" height="124" rx="8" fill="#ffffff" stroke="#799c87" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="1185" y="398.375" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e2b24">引擎层 Focus / Presence / WB</text><text x="1185" y="418.875" text-anchor="middle" font-size="11" fill="#4c5c52">专注番茄状态机 · 离座阶梯</text><text x="1185" y="435.875" text-anchor="middle" font-size="11" fill="#4c5c52">WellbeingEngine 5维疲劳/心流</text>
+  </g><g><path d="M 380 488 L 380 510" fill="none" stroke="#495a50" stroke-width="1.5"  marker-end="url(#arrow)" marker-start="url(#arrow)"/></g><g><path d="M 680 488 L 680 510" fill="none" stroke="#495a50" stroke-width="1.5"  marker-end="url(#arrow)" marker-start="url(#arrow)"/></g><g><path d="M 980 488 L 980 510" fill="none" stroke="#495a50" stroke-width="1.5"  marker-end="url(#arrow)" marker-start="url(#arrow)"/></g><rect x="30" y="510" width="1300" height="106" rx="10" fill="#f2eff9" stroke="#9d8ec4" stroke-width="1.4"/><rect x="42" y="522" width="152" height="82" rx="8" fill="#ffffff" stroke="#9d8ec4" stroke-width="1.2"/><text x="118" y="568" text-anchor="middle" font-size="13" font-weight="700" fill="#56477d">L4 数据与状态层</text><g>
+    <rect x="210" y="522" width="360" height="82" rx="8" fill="#ffffff" stroke="#9d8ec4" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="390" y="555.875" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e2b24">StateStore 内存实时状态中心</text><text x="390" y="576.375" text-anchor="middle" font-size="11" fill="#4c5c52">devices / presence / focus / fatigue (按用户隔离)</text>
+  </g><g>
+    <rect x="590" y="522" width="380" height="82" rx="8" fill="#ffffff" stroke="#9d8ec4" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="780" y="555.875" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e2b24">SQLModel ORM + SQLite (v1 7表 + v2 5表)</text><text x="780" y="576.375" text-anchor="middle" font-size="11" fill="#4c5c52">SchemaVersion 迁移 · 用户隔离持久化 · 30天清理</text>
+  </g><g>
+    <rect x="990" y="522" width="320" height="82" rx="8" fill="#ffffff" stroke="#9d8ec4" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="1150" y="555.875" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e2b24">隐私红线与安全策略</text><text x="1150" y="576.375" text-anchor="middle" font-size="11" fill="#4c5c52">禁用摄像头 · 截图零落盘 · 键鼠只计数</text>
+  </g><g><path d="M 380 616 L 380 638" fill="none" stroke="#495a50" stroke-width="1.5"  marker-end="url(#arrow)" marker-start="url(#arrow)"/></g><g><path d="M 680 616 L 680 638" fill="none" stroke="#495a50" stroke-width="1.5"  marker-end="url(#arrow)" marker-start="url(#arrow)"/></g><g><path d="M 980 616 L 980 638" fill="none" stroke="#495a50" stroke-width="1.5"  marker-end="url(#arrow)" marker-start="url(#arrow)"/></g><rect x="30" y="638" width="1300" height="106" rx="10" fill="#fff5e8" stroke="#d69f5c" stroke-width="1.4"/><rect x="42" y="650" width="152" height="82" rx="8" fill="#ffffff" stroke="#d69f5c" stroke-width="1.2"/><text x="118" y="696" text-anchor="middle" font-size="13" font-weight="700" fill="#9c5a14">L5 边缘适配与模拟层</text><g>
+    <rect x="210" y="650" width="270" height="82" rx="8" fill="#ffffff" stroke="#d69f5c" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="345" y="683.875" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e2b24">EdgeWsClient &amp; ToolRegistry</text><text x="345" y="704.375" text-anchor="middle" font-size="11" fill="#4c5c52">主动外连 · edge.hello 动态注册</text>
+  </g><g>
+    <rect x="500" y="650" width="280" height="82" rx="8" fill="#ffffff" stroke="#d69f5c" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="640" y="683.875" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e2b24">PlatformBase (Win / Mock)</text><text x="640" y="704.375" text-anchor="middle" font-size="11" fill="#4c5c52">pywin32/mss/pynput 窗口与键鼠</text>
+  </g><g>
+    <rect x="800" y="650" width="255" height="82" rx="8" fill="#ffffff" stroke="#d69f5c" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="927.5" y="683.875" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e2b24">VoiceBridge &amp; HA 适配器</text><text x="927.5" y="704.375" text-anchor="middle" font-size="11" fill="#4c5c52">小米云轮询 · HA REST 服务</text>
+  </g><g>
+    <rect x="1075" y="650" width="235" height="82" rx="8" fill="#ffffff" stroke="#d69f5c" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="1192.5" y="683.875" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e2b24">VirtualEdge 虚拟现场</text><text x="1192.5" y="704.375" text-anchor="middle" font-size="11" fill="#4c5c52">云端全真模拟 21 工具 (Demo)</text>
+  </g><g><path d="M 380 744 L 380 766" fill="none" stroke="#495a50" stroke-width="1.5"  marker-end="url(#arrow)" marker-start="url(#arrow)"/></g><g><path d="M 680 744 L 680 766" fill="none" stroke="#495a50" stroke-width="1.5"  marker-end="url(#arrow)" marker-start="url(#arrow)"/></g><g><path d="M 980 744 L 980 766" fill="none" stroke="#495a50" stroke-width="1.5"  marker-end="url(#arrow)" marker-start="url(#arrow)"/></g><rect x="30" y="766" width="1300" height="100" rx="10" fill="#f8f9fa" stroke="#c8d2ca" stroke-width="1.4"/><rect x="42" y="778" width="152" height="76" rx="8" fill="#ffffff" stroke="#c8d2ca" stroke-width="1.2"/><text x="118" y="821" text-anchor="middle" font-size="13" font-weight="700" fill="#4c5c52">L6 物理硬件与外部服务</text><g>
+    <rect x="210" y="778" width="350" height="76" rx="8" fill="#ffffff" stroke="#c8d2ca" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="385" y="808.875" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e2b24">米家设备与传感器 (5 类实体)</text><text x="385" y="829.375" text-anchor="middle" font-size="11" fill="#4c5c52">台灯1S / 插座3 / 人体2 / 温湿度计3 / 小爱 L05C</text>
+  </g><g>
+    <rect x="580" y="778" width="350" height="76" rx="8" fill="#ffffff" stroke="#c8d2ca" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="755" y="808.875" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e2b24">红外空调 &amp; Windows 桌面环境</text><text x="755" y="829.375" text-anchor="middle" font-size="11" fill="#4c5c52">小爱 IR 静默指令 / VS Code / Chrome / 剪贴板</text>
+  </g><g>
+    <rect x="950" y="778" width="360" height="76" rx="8" fill="#ffffff" stroke="#c8d2ca" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="1130" y="808.875" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e2b24">外部大模型与搜索服务</text><text x="1130" y="829.375" text-anchor="middle" font-size="11" fill="#4c5c52">qwen-plus / qwen-turbo / qwen-vl-plus / Bocha</text>
+  </g>
+</svg>

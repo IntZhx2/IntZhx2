@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="880" viewBox="0 0 1400 880">
+  <defs>
+    <style>
+      text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", -apple-system, sans-serif; }
+      .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+    </style>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1b2d23" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#495a50"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#315d46"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2f5872"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#9c5a14"/>
+    </marker>
+    <marker id="openArrow" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 11 5 L 1 8.5" fill="none" stroke="#495a50" stroke-width="1.6"/>
+    </marker>
+    <marker id="hollowTri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#ffffff" stroke="#495a50" stroke-width="1.5"/>
+    </marker>
+    <marker id="diamondSolid" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 7 1.5 L 13 5 L 7 8.5 z" fill="#495a50"/>
+    </marker>
+    <marker id="diamondHollow" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 7 1.5 L 13 5 L 7 8.5 z" fill="#ffffff" stroke="#495a50" stroke-width="1.4"/>
+    </marker>
+    
+  </defs>
+  <rect width="1400" height="880" fill="#ffffff"/>
+  
+  <g>
+    <rect x="24" y="16" width="5" height="44" rx="2.5" fill="#315d46"/>
+    <text x="38" y="37" font-size="20" font-weight="700" fill="#1e2b24">图 6  UML 泳道活动图（无摄像头疲劳介入、心流保护与离座节能）</text>
+    <text x="38" y="57" font-size="12.5" fill="#6c7a70">体现隐私红线（键鼠只计数）、个人基线、5 维评分、滞回防抖与阶梯设备节能</text>
+    <line x1="24" y1="74" x2="1376" y2="74" stroke="#c8d2ca" stroke-width="1"/>
+  </g>
+  <rect x="30" y="94" width="310" height="756" fill="#fafbf9" stroke="#c8d2ca" stroke-width="1.4"/><rect x="30" y="94" width="310" height="38" fill="#edf3f7" stroke="#c8d2ca" stroke-width="1.4"/><text x="185" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#1e2b24">Edge 采集 (键鼠 / 传感器 / 锁屏)</text><rect x="340" y="94" width="340" height="756" fill="#f6faf7" stroke="#c8d2ca" stroke-width="1.4"/><rect x="340" y="94" width="340" height="38" fill="#edf3f7" stroke="#c8d2ca" stroke-width="1.4"/><text x="510" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#1e2b24">Presence &amp; Focus 引擎</text><rect x="680" y="94" width="370" height="756" fill="#f5f8fb" stroke="#c8d2ca" stroke-width="1.4"/><rect x="680" y="94" width="370" height="38" fill="#edf3f7" stroke="#c8d2ca" stroke-width="1.4"/><text x="865" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#1e2b24">WellbeingEngine 健康与心流引擎</text><rect x="1050" y="94" width="320" height="756" fill="#fffaf3" stroke="#c8d2ca" stroke-width="1.4"/><rect x="1050" y="94" width="320" height="38" fill="#edf3f7" stroke="#c8d2ca" stroke-width="1.4"/><text x="1210" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#1e2b24">物理联动 &amp; Web 端触达</text><circle cx="185" cy="164" r="11" fill="#1e2b24"/><g>
+    <rect x="55" y="198" width="260" height="64" rx="14" fill="#ffffff" stroke="#315d46" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="185" y="213.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e2b24">每 60s 采集 InputMinute</text><text x="185" y="235.9" text-anchor="middle" font-size="12" fill="#4c5c52">只累加按键/点击/滚轮计数</text><text x="185" y="253.9" text-anchor="middle" font-size="12" fill="#4c5c52">提取前台分类 · 禁录字符内容</text>
+  </g><g><path d="M 185 175 L 185 198" fill="none" stroke="#495a50" stroke-width="1.6"  marker-end="url(#arrow)" /></g><g>
+    <rect x="55" y="470" width="260" height="64" rx="14" fill="#ffffff" stroke="#9c5a14" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="185" y="485.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e2b24">监听锁屏与人体移动</text><text x="185" y="507.9" text-anchor="middle" font-size="12" fill="#4c5c52">pc.session(locked) 立即上报</text><text x="185" y="525.9" text-anchor="middle" font-size="12" fill="#4c5c52">人体传感器移动 + 温湿度数据</text>
+  </g><g>
+    <rect x="715" y="194" width="300" height="72" rx="14" fill="#edf3f7" stroke="#2f5872" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="865" y="213.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e2b24">更新个人基线与 5 维疲劳打分</text><text x="865" y="235.9" text-anchor="middle" font-size="12" fill="#4c5c52">Score = 在座(30)+降速(30)+发呆(15)</text><text x="865" y="253.9" text-anchor="middle" font-size="12" fill="#4c5c52">+闷热(15)+深夜(10) · 阅读降权</text>
+  </g><g><path d="M 315 230 L 715 230" fill="none" stroke="#495a50" stroke-width="1.6"  marker-end="url(#arrow)" /></g><polygon points="865,298 965,328 865,358 765,328" fill="#ffffff" stroke="#2f5872" stroke-width="1.8"/><text x="865" y="332" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e2b24">评分阈值与冷却判定?</text><g><path d="M 865 266 L 865 298" fill="none" stroke="#495a50" stroke-width="1.6"  marker-end="url(#arrow)" /></g><g>
+    <rect x="700" y="386" width="102" height="66" rx="10" fill="#eef4ef" stroke="#315d46" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="751" y="411.95" text-anchor="middle" font-size="12" font-weight="700" fill="#1e2b24">L1 ≥40</text><text x="751" y="431.95" text-anchor="middle" font-size="10.5" fill="#4c5c52">无声呼吸灯</text>
+  </g><g>
+    <rect x="814" y="386" width="104" height="66" rx="10" fill="#fff5e8" stroke="#9c5a14" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="866" y="411.95" text-anchor="middle" font-size="12" font-weight="700" fill="#1e2b24">L2 ≥55/10m</text><text x="866" y="431.95" text-anchor="middle" font-size="10.5" fill="#4c5c52">语音+空调问</text>
+  </g><g>
+    <rect x="930" y="386" width="102" height="66" rx="10" fill="#fdf0f1" stroke="#8c3943" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="981" y="411.95" text-anchor="middle" font-size="12" font-weight="700" fill="#1e2b24">L3 ≥75</text><text x="981" y="431.95" text-anchor="middle" font-size="10.5" fill="#4c5c52">强制切休息</text>
+  </g><g><path d="M 810 348 L 751 348 L 751 386" fill="none" stroke="#495a50" stroke-width="1.6"  marker-end="url(#arrow)" /></g><g><path d="M 865 358 L 865 386" fill="none" stroke="#495a50" stroke-width="1.6"  marker-end="url(#arrow)" /></g><g><path d="M 920 348 L 981 348 L 981 386" fill="none" stroke="#495a50" stroke-width="1.6"  marker-end="url(#arrow)" /></g><g>
+    <rect x="375" y="300" width="270" height="62" rx="14" fill="#ffffff" stroke="#315d46" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="510" y="314.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e2b24">FocusEngine 到点检查</text><text x="510" y="336.9" text-anchor="middle" font-size="12" fill="#4c5c52">remaining_seconds == 0</text><text x="510" y="354.9" text-anchor="middle" font-size="12" fill="#4c5c52">调用 check_flow_extension()</text>
+  </g><g>
+    <rect x="715" y="500" width="300" height="64" rx="14" fill="#f2eff9" stroke="#56477d" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="865" y="515.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e2b24">心流保护判定 (≤2 次)</text><text x="865" y="537.9" text-anchor="middle" font-size="12" fill="#4c5c52">近10min 活跃 ≥ 基线×1.1 且 ≤L1</text><text x="865" y="555.9" text-anchor="middle" font-size="12" fill="#4c5c52">→ 自动顺延 10 分钟 + 轻呼吸灯</text>
+  </g><g><path d="M 510 362 L 510 532 L 715 532" fill="none" stroke="#495a50" stroke-width="1.6"  marker-end="url(#arrow)" />
+      <rect x="575" y="508" width="50" height="17" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+      <text x="600" y="520" text-anchor="middle" font-size="11" font-weight="600" fill="#495a50">到点判定</text>
+    </g><g>
+    <rect x="375" y="470" width="270" height="64" rx="14" fill="#ffffff" stroke="#9c5a14" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="510" y="485.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e2b24">在座 / 离座融合判定</text><text x="510" y="507.9" text-anchor="middle" font-size="12" fill="#4c5c52">锁屏立即离座；或静默 ≥3 分钟</text><text x="510" y="525.9" text-anchor="middle" font-size="12" fill="#4c5c52">暂停 FocusSession 并记暂停次数</text>
+  </g><g><path d="M 315 502 L 375 502" fill="none" stroke="#495a50" stroke-width="1.6"  marker-end="url(#arrow)" /></g><g>
+    <rect x="375" y="576" width="270" height="86" rx="14" fill="#fff5e8" stroke="#9c5a14" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="510" y="593.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e2b24">离座时间阶梯节能</text><text x="510" y="615.9" text-anchor="middle" font-size="12" fill="#4c5c52">• ≥3m / 锁屏: 10% 2500K 伴眠光</text><text x="510" y="633.9" text-anchor="middle" font-size="12" fill="#4c5c52">• ≥15m: 关台灯 + 关桌面插座</text><text x="510" y="651.9" text-anchor="middle" font-size="12" fill="#4c5c52">• ≥30m: 红外关闭空调 (失败重试)</text>
+  </g><g><path d="M 510 534 L 510 576" fill="none" stroke="#495a50" stroke-width="1.6"  marker-end="url(#arrow)" /></g><g>
+    <rect x="375" y="702" width="270" height="64" rx="14" fill="#eef4ef" stroke="#315d46" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="510" y="717.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e2b24">回座自动恢复</text><text x="510" y="739.9" text-anchor="middle" font-size="12" fill="#4c5c52">恢复离开前灯光与插座状态</text><text x="510" y="757.9" text-anchor="middle" font-size="12" fill="#4c5c52">恢复剩余秒数并播报“欢迎回来”</text>
+  </g><g><path d="M 510 662 L 510 702" fill="none" stroke="#495a50" stroke-width="1.6"  marker-end="url(#arrow)" />
+      <rect x="521" y="672" width="50" height="17" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+      <text x="546" y="684" text-anchor="middle" font-size="11" font-weight="600" fill="#495a50">检测到人</text>
+    </g><g>
+    <rect x="1085" y="386" width="250" height="178" rx="14" fill="#ffffff" stroke="#8c3943" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="1099" y="440.9" text-anchor="start" font-size="14" font-weight="700" fill="#1e2b24">渐进健康干预执行</text><text x="1099" y="462.9" text-anchor="start" font-size="12" fill="#4c5c52">• lamp_effect(breathe, 10s)</text><text x="1099" y="480.9" text-anchor="start" font-size="12" fill="#4c5c52">• speaker_tts(40字内关心语)</text><text x="1099" y="498.9" text-anchor="start" font-size="12" fill="#4c5c52">• 闷热追问 + 30s 确认降 1℃</text><text x="1099" y="516.9" text-anchor="start" font-size="12" fill="#4c5c52">• 网页 rest_overlay 休息遮罩</text>
+  </g><g><path d="M 1032 419 L 1085 419" fill="none" stroke="#495a50" stroke-width="1.6"  marker-end="url(#arrow)" /></g><g><path d="M 1015 532 L 1085 532" fill="none" stroke="#495a50" stroke-width="1.6"  marker-end="url(#arrow)" /></g><g>
+    <rect x="1085" y="610" width="250" height="156" rx="14" fill="#ffffff" stroke="#315d46" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="1099" y="662.9" text-anchor="start" font-size="14" font-weight="700" fill="#1e2b24">节能与状态同步</text><text x="1099" y="684.9" text-anchor="start" font-size="12" fill="#4c5c52">• 伴眠光 / 断灯断插座 / 关空调</text><text x="1099" y="702.9" text-anchor="start" font-size="12" fill="#4c5c52">• WebHub 200ms 增量推前台</text><text x="1099" y="720.9" text-anchor="start" font-size="12" fill="#4c5c52">• 落库 FatigueEvent / FocusSession</text>
+  </g><g><path d="M 645 619 L 1085 645" fill="none" stroke="#495a50" stroke-width="1.6"  marker-end="url(#arrow)" /></g><g><path d="M 645 734 L 1085 734" fill="none" stroke="#495a50" stroke-width="1.6"  marker-end="url(#arrow)" /></g><circle cx="1210" cy="806" r="14" fill="#ffffff" stroke="#1e2b24" stroke-width="2"/><circle cx="1210" cy="806" r="8" fill="#1e2b24"/><g><path d="M 1210 766 L 1210 792" fill="none" stroke="#495a50" stroke-width="1.6"  marker-end="url(#arrow)" /></g>
+</svg>

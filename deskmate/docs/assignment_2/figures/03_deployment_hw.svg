@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="880" viewBox="0 0 1440 880">
+  <defs>
+    <style>
+      text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", -apple-system, sans-serif; }
+      .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+    </style>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1b2d23" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#495a50"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#315d46"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2f5872"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#9c5a14"/>
+    </marker>
+    <marker id="openArrow" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 11 5 L 1 8.5" fill="none" stroke="#495a50" stroke-width="1.6"/>
+    </marker>
+    <marker id="hollowTri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#ffffff" stroke="#495a50" stroke-width="1.5"/>
+    </marker>
+    <marker id="diamondSolid" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 7 1.5 L 13 5 L 7 8.5 z" fill="#495a50"/>
+    </marker>
+    <marker id="diamondHollow" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 7 1.5 L 13 5 L 7 8.5 z" fill="#ffffff" stroke="#495a50" stroke-width="1.4"/>
+    </marker>
+    
+  </defs>
+  <rect width="1440" height="880" fill="#ffffff"/>
+  
+  <g>
+    <rect x="24" y="16" width="5" height="44" rx="2.5" fill="#315d46"/>
+    <text x="38" y="37" font-size="20" font-weight="700" fill="#1e2b24">图 3  DeskMate 云边协同部署与硬件物理连接拓扑图</text>
+    <text x="38" y="57" font-size="12.5" fill="#6c7a70">现场 Edge 主动外连云端 WebSocket 解决无公网 IP 痛点；标注 6 款硬件型号、通信协议与容器部署拓扑</text>
+    <line x1="24" y1="74" x2="1416" y2="74" stroke="#c8d2ca" stroke-width="1"/>
+  </g>
+  <g>
+    <rect x="30" y="100" width="690" height="745" rx="12" fill="#f6faf7" stroke="#799c87" stroke-width="1.4" stroke-dasharray="6 4"/>
+    <rect x="42" y="89" width="444" height="22" rx="6" fill="#ffffff" stroke="#799c87" stroke-width="1"/>
+    <text x="54" y="104" font-size="12" font-weight="700" fill="#315d46">书桌现场节点（Windows 10/11 笔记本 + 局域网米家硬件）</text>
+  </g><g>
+    <rect x="52" y="138" width="646" height="315" rx="12" fill="#ffffff" stroke="#6f93aa" stroke-width="1.4" stroke-dasharray="6 4"/>
+    <rect x="64" y="127" width="228" height="22" rx="6" fill="#ffffff" stroke="#6f93aa" stroke-width="1"/>
+    <text x="76" y="142" font-size="12" font-weight="700" fill="#315d46">物理硬件与感知层（6 类实体设备）</text>
+  </g><g>
+    <rect x="74" y="168" width="195" height="86" rx="10" fill="#fff5e8" stroke="#d69f5c" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="171.5" y="195.375" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e2b24">米家台灯 1S (lamp)</text><text x="171.5" y="215.875" text-anchor="middle" font-size="11" fill="#4c5c52">yeelink.light.lamp4</text><text x="171.5" y="232.875" text-anchor="middle" font-size="11" fill="#4c5c52">2600~5000K · Wi-Fi 接入</text>
+  </g><g>
+    <rect x="286" y="168" width="195" height="86" rx="10" fill="#fff5e8" stroke="#d69f5c" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="383.5" y="195.375" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e2b24">米家智能插座 3 (plug)</text><text x="383.5" y="215.875" text-anchor="middle" font-size="11" fill="#4c5c52">cuco.plug.v3</text><text x="383.5" y="232.875" text-anchor="middle" font-size="11" fill="#4c5c52">通断控制+功率监测 · Wi-Fi</text>
+  </g><g>
+    <rect x="498" y="168" width="180" height="86" rx="10" fill="#edf3f7" stroke="#6f93aa" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="588" y="195.375" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e2b24">桌面/宿舍空调 (ac)</text><text x="588" y="215.875" text-anchor="middle" font-size="11" fill="#4c5c52">红外虚拟受控设备</text><text x="588" y="232.875" text-anchor="middle" font-size="11" fill="#4c5c52">无状态回传→推测态</text>
+  </g><g>
+    <rect x="74" y="342" width="185" height="86" rx="10" fill="#eef4ef" stroke="#799c87" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="166.5" y="369.2" text-anchor="middle" font-size="12" font-weight="700" fill="#1e2b24">人体传感器 2 (motion)</text><text x="166.5" y="389.2" text-anchor="middle" font-size="11" fill="#4c5c52">lumi.motion.bmgl01</text><text x="166.5" y="406.2" text-anchor="middle" font-size="11" fill="#4c5c52">移动+光照 · BLE 蓝牙</text>
+  </g><g>
+    <rect x="274" y="342" width="195" height="86" rx="10" fill="#eef4ef" stroke="#799c87" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="371.5" y="369.2" text-anchor="middle" font-size="12" font-weight="700" fill="#1e2b24">智能温湿度计 3 (climate)</text><text x="371.5" y="389.2" text-anchor="middle" font-size="11" fill="#4c5c52">miaomiaoce.t9</text><text x="371.5" y="406.2" text-anchor="middle" font-size="11" fill="#4c5c52">温度/湿度 · BLE 蓝牙</text>
+  </g><g>
+    <rect x="484" y="342" width="194" height="86" rx="10" fill="#f2eff9" stroke="#9d8ec4" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="581" y="369.2" text-anchor="middle" font-size="12" font-weight="700" fill="#1e2b24">小爱音箱 Play 增强版 (网关)</text><text x="581" y="389.2" text-anchor="middle" font-size="11" fill="#4c5c52">L05C · Wi-Fi + IR + BLE网关</text><text x="581" y="406.2" text-anchor="middle" font-size="11" fill="#4c5c52">语音桥 / TTS / 红外发射</text>
+  </g><g><path d="M 581 342 L 581 254" fill="none" stroke="#8c3943" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)" />
+      <rect x="526.25" y="286" width="109.5" height="17" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+      <text x="581" y="298" text-anchor="middle" font-size="11" font-weight="600" fill="#8c3943">38kHz 红外 IR</text>
+    </g><g><path d="M 259 385 L 274 385" fill="none" stroke="#2f5872" stroke-width="1"   /></g><g><path d="M 166 342 L 166 300 L 520 300 L 520 342" fill="none" stroke="#2f5872" stroke-width="1.6"  marker-end="url(#arrow)" />
+      <rect x="272.5" y="281" width="135" height="17" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+      <text x="340" y="293" text-anchor="middle" font-size="11" font-weight="600" fill="#2f5872">BLE 蓝牙 Mesh 上报</text>
+    </g><g>
+    <rect x="56" y="486" width="300" height="148" rx="10" fill="#edf3f7" stroke="#6f93aa" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="206" y="535.3" text-anchor="middle" font-size="13" font-weight="700" fill="#1e2b24">Home Assistant (Docker Desktop)</text><text x="206" y="556.3" text-anchor="middle" font-size="11.5" fill="#4c5c52">端口 :8123 · ha_xiaomi_home 官方集成</text><text x="206" y="573.8" text-anchor="middle" font-size="11.5" fill="#4c5c52">统一暴露 light / switch / sensor / notify 实体</text><text x="206" y="591.3" text-anchor="middle" font-size="11.5" fill="#4c5c52">提供 REST API + WS 事件推流与 Token 鉴权</text>
+  </g><g>
+    <rect x="386" y="486" width="312" height="148" rx="10" fill="#eef4ef" stroke="#799c87" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="542" y="535.3" text-anchor="middle" font-size="13" font-weight="700" fill="#1e2b24">Windows 笔记本 · Edge Agent</text><text x="542" y="556.3" text-anchor="middle" font-size="11.5" fill="#4c5c52">python -m deskmate_edge (DPI=2 感知)</text><text x="542" y="573.8" text-anchor="middle" font-size="11.5" fill="#4c5c52">VoiceBridge (1.2s 轮询) + InputMonitor (60s)</text><text x="542" y="591.3" text-anchor="middle" font-size="11.5" fill="#4c5c52">pywin32 窗口编排 / mss 截图 / pyperclip 剪贴板</text>
+  </g><g>
+    <rect x="56" y="676" width="642" height="142" rx="10" fill="#ffffff" stroke="#c8d2ca" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="70" y="722.3" text-anchor="start" font-size="13" font-weight="700" fill="#1e2b24">边缘侧安全与协议适配层 (edge/deskmate_edge/)</text><text x="70" y="743.3" text-anchor="start" font-size="11.5" fill="#4c5c52">• ToolRegistry: 动态上报 21 项 ToolSpec JSON Schema，执行 Pydantic 参数校验与超时熔断</text><text x="70" y="760.8" text-anchor="start" font-size="11.5" fill="#4c5c52">• PlatformBase 工厂隔离: platform_win (Windows API) vs platform_mock (跨平台单测)</text><text x="70" y="778.3" text-anchor="start" font-size="11.5" fill="#4c5c52">• 隐私与硬件保护: 严禁记录按键内容；色温强制钳位 2600K~5000K 防止 MIoT 属性越界</text>
+  </g><g><path d="M 356 560 L 386 560" fill="none" stroke="#2f5872" stroke-width="1.6"  marker-end="url(#arrowBlue)" marker-start="url(#arrowBlue)"/>
+      <rect x="346" y="533" width="50" height="17" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+      <text x="371" y="545" text-anchor="middle" font-size="11" font-weight="600" fill="#2f5872">REST</text>
+    </g><g><path d="M 170 453 L 170 486" fill="none" stroke="#9c5a14" stroke-width="1.6"  marker-end="url(#arrowAmber)" marker-start="url(#arrowAmber)"/></g><g>
+    <rect x="755" y="150" width="220" height="120" rx="10" fill="#fff9f2" stroke="#d69f5c" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="865" y="186.05" text-anchor="middle" font-size="13" font-weight="700" fill="#1e2b24">小米 IoT 云 &amp; 对话云</text><text x="865" y="207.05" text-anchor="middle" font-size="11" fill="#4c5c52">MIoT 设备状态同步</text><text x="865" y="224.05" text-anchor="middle" font-size="11" fill="#4c5c52">userprofile.mina.mi.com</text><text x="865" y="241.05" text-anchor="middle" font-size="11" fill="#4c5c52">对话历史拉取 (.mi.token)</text>
+  </g><g><path d="M 698 210 L 755 210" fill="none" stroke="#9c5a14" stroke-width="1.6"  marker-end="url(#arrowAmber)" marker-start="url(#arrowAmber)"/>
+      <rect x="697.25" y="186" width="58.5" height="17" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+      <text x="726.5" y="198" text-anchor="middle" font-size="11" font-weight="600" fill="#9c5a14">Wi-Fi</text>
+    </g><g><path d="M 755 248 L 728 248 L 728 520 L 698 520" fill="none" stroke="#9c5a14" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)" />
+      <rect x="671.75" y="368" width="126.5" height="17" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+      <text x="735" y="380" text-anchor="middle" font-size="11" font-weight="600" fill="#9c5a14">1.2s HTTPS 轮询</text>
+    </g><g>
+    <rect x="755" y="315" width="655" height="530" rx="12" fill="#f5f8fb" stroke="#6f93aa" stroke-width="1.4" stroke-dasharray="6 4"/>
+    <rect x="767" y="304" width="408" height="22" rx="6" fill="#ffffff" stroke="#6f93aa" stroke-width="1"/>
+    <text x="779" y="319" font-size="12" font-weight="700" fill="#315d46">云服务器节点（Docker Compose 部署 · 2C2G）</text>
+  </g><g>
+    <rect x="785" y="360" width="270" height="110" rx="10" fill="#ffffff" stroke="#6f93aa" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="920" y="390.3" text-anchor="middle" font-size="13" font-weight="700" fill="#1e2b24">Nginx 反向代理容器</text><text x="920" y="411.3" text-anchor="middle" font-size="11.5" fill="#4c5c52">HTTPS :443 / HTTP :8080</text><text x="920" y="428.8" text-anchor="middle" font-size="11.5" fill="#4c5c52">静态托管 frontend/dist</text><text x="920" y="446.3" text-anchor="middle" font-size="11.5" fill="#4c5c52">反代 /api · /ws · SSE 零缓冲</text>
+  </g><g>
+    <rect x="1095" y="360" width="285" height="110" rx="10" fill="#eef4ef" stroke="#799c87" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="1237.5" y="390.3" text-anchor="middle" font-size="13" font-weight="700" fill="#1e2b24">浏览器 Web 控制台</text><text x="1237.5" y="411.3" text-anchor="middle" font-size="11.5" fill="#4c5c52">PC 桌面端 (1440px)</text><text x="1237.5" y="428.8" text-anchor="middle" font-size="11.5" fill="#4c5c52">平板/手机响应式 (390px)</text><text x="1237.5" y="446.3" text-anchor="middle" font-size="11.5" fill="#4c5c52">前台控制台 + 后台管理原型</text>
+  </g><g>
+    <rect x="800" y="515" width="348" height="165" rx="10" fill="#ffffff" stroke="#799c87" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="814" y="564.05" text-anchor="start" font-size="13" font-weight="700" fill="#1e2b24">DeskMate Backend (FastAPI 容器)</text><text x="814" y="585.05" text-anchor="start" font-size="11.5" fill="#4c5c52">• 非 root Python 3.11 + Uvicorn 单 Worker</text><text x="814" y="602.55" text-anchor="start" font-size="11.5" fill="#4c5c52">• /ws/edge (EDGE_TOKEN) + /ws/web (JWT)</text><text x="814" y="620.05" text-anchor="start" font-size="11.5" fill="#4c5c52">• Orchestrator / WorkspaceExec / Presence / Focus</text><text x="814" y="637.55" text-anchor="start" font-size="11.5" fill="#4c5c52">• WellbeingEngine (5维疲劳打分 + 心流保护)</text>
+  </g><g>
+    <rect x="1175" y="515" width="205" height="76" rx="10" fill="#f2eff9" stroke="#9d8ec4" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="1277.5" y="537.375" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e2b24">VirtualEdge 模拟器</text><text x="1277.5" y="557.875" text-anchor="middle" font-size="11" fill="#4c5c52">demo 账号隔离沙盒</text><text x="1277.5" y="574.875" text-anchor="middle" font-size="11" fill="#4c5c52">内存模拟 21 项工具</text>
+  </g><g>
+    <rect x="1175" y="604" width="205" height="76" rx="10" fill="#fff5e8" stroke="#d69f5c" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="1277.5" y="626.375" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e2b24">SQLite 命名卷</text><text x="1277.5" y="646.875" text-anchor="middle" font-size="11" fill="#4c5c52">deskmate_data:/data</text><text x="1277.5" y="663.875" text-anchor="middle" font-size="11" fill="#4c5c52">12 表 ORM 持久化</text>
+  </g><g>
+    <rect x="800" y="718" width="580" height="98" rx="10" fill="#ffffff" stroke="#c8d2ca" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="814" y="742.875" text-anchor="start" font-size="12.5" font-weight="700" fill="#1e2b24">外部云端 AI 与搜索服务 (OpenAI 兼容接口)</text><text x="814" y="763.375" text-anchor="start" font-size="11" fill="#4c5c52">• 主推理模型 (LLM_MODEL=qwen-plus): 协调者与电脑 Agent 6 步 ReAct 工具规划</text><text x="814" y="780.375" text-anchor="start" font-size="11" fill="#4c5c52">• 快速模型 (LLM_FAST_MODEL=qwen-turbo) &amp; 视觉模型 (qwen-vl-plus): 话术、日报与内存截图分析</text><text x="814" y="797.375" text-anchor="start" font-size="11" fill="#4c5c52">• 联网搜索 (SEARCH_PROVIDER=llm_builtin / Bocha Web Search API)</text>
+  </g><g><path d="M 698 598 L 800 598" fill="none" stroke="#315d46" stroke-width="2.2"  marker-end="url(#arrowGreen)" marker-start="url(#arrowGreen)"/>
+      <rect x="690" y="568" width="118" height="17" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+      <text x="749" y="580" text-anchor="middle" font-size="11" font-weight="600" fill="#315d46">wss /ws/edge</text>
+    </g><g><path d="M 1095 415 L 1055 415" fill="none" stroke="#2f5872" stroke-width="1.6"  marker-end="url(#arrowBlue)" marker-start="url(#arrowBlue)"/>
+      <rect x="1028.75" y="388" width="92.5" height="17" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+      <text x="1075" y="400" text-anchor="middle" font-size="11" font-weight="600" fill="#2f5872">HTTPS+WSS</text>
+    </g><g><path d="M 920 470 L 920 515" fill="none" stroke="#2f5872" stroke-width="1.6"  marker-end="url(#arrowBlue)" marker-start="url(#arrowBlue)"/></g><g><path d="M 1145 553 L 1175 553" fill="none" stroke="#56477d" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)" marker-start="url(#arrow)"/></g><g><path d="M 1145 642 L 1175 642" fill="none" stroke="#9c5a14" stroke-width="1.6"  marker-end="url(#arrowAmber)" marker-start="url(#arrowAmber)"/></g><g><path d="M 1050 680 L 1050 718" fill="none" stroke="#495a50" stroke-width="1.6"  marker-end="url(#arrow)" marker-start="url(#arrow)"/></g>
+</svg>

@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="980" viewBox="0 0 1500 980">
+  <defs>
+    <style>
+      text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", -apple-system, sans-serif; }
+      .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+    </style>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1b2d23" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#495a50"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#315d46"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2f5872"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#9c5a14"/>
+    </marker>
+    <marker id="openArrow" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 11 5 L 1 8.5" fill="none" stroke="#495a50" stroke-width="1.6"/>
+    </marker>
+    <marker id="hollowTri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#ffffff" stroke="#495a50" stroke-width="1.5"/>
+    </marker>
+    <marker id="diamondSolid" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 7 1.5 L 13 5 L 7 8.5 z" fill="#495a50"/>
+    </marker>
+    <marker id="diamondHollow" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 7 1.5 L 13 5 L 7 8.5 z" fill="#ffffff" stroke="#495a50" stroke-width="1.4"/>
+    </marker>
+    
+  </defs>
+  <rect width="1500" height="980" fill="#ffffff"/>
+  
+  <g>
+    <rect x="24" y="16" width="5" height="44" rx="2.5" fill="#315d46"/>
+    <text x="38" y="37" font-size="20" font-weight="700" fill="#1e2b24">图 15  DeskMate 数据库完整概念 E-R 图（12 实体）</text>
+    <text x="38" y="57" font-size="12.5" fill="#6c7a70">严格区分 v1 已落库核心域（7 张实体表）与 v2 健康分析扩展域（5 张实体表），标明 PK/FK/UK 与联系基数</text>
+    <line x1="24" y1="74" x2="1476" y2="74" stroke="#c8d2ca" stroke-width="1"/>
+  </g>
+  <g>
+    <rect x="30" y="98" width="1440" height="485" rx="12" fill="#f6faf7" stroke="#799c87" stroke-width="1.4" stroke-dasharray="6 4"/>
+    <rect x="42" y="87" width="528" height="22" rx="6" fill="#ffffff" stroke="#799c87" stroke-width="1"/>
+    <text x="54" y="102" font-size="12" font-weight="700" fill="#315d46">v1 核心运行域（7 实体 · 已在 backend/app/db.py 落地实现）</text>
+  </g><g>
+    <rect x="30" y="608" width="1440" height="342" rx="12" fill="#f5f8fb" stroke="#6f93aa" stroke-width="1.4" stroke-dasharray="6 4"/>
+    <rect x="42" y="597" width="708" height="22" rx="6" fill="#ffffff" stroke="#6f93aa" stroke-width="1"/>
+    <text x="54" y="612" font-size="12" font-weight="700" fill="#315d46">v2 健康分析与复盘扩展域（5 实体 · 对应 ARCHITECTURE §6 与 wellbeing 模块规划）</text>
+  </g><g filter="url(#cardShadow)">
+    <rect x="55" y="130" width="235" height="68" rx="7" fill="#ffffff" stroke="#9d8ec4" stroke-width="1.5"/>
+    <rect x="55" y="130" width="235" height="40" rx="7" fill="#56477d"/>
+    <rect x="55" y="163" width="235" height="7" fill="#56477d"/>
+    <text x="67" y="149" font-size="12.5" font-weight="700" fill="#ffffff">schemaversion</text>
+    <text x="67" y="164" font-size="10.5" fill="#dcebe1">数据库迁移版本表</text>
+  <rect x="63" y="176" width="26" height="14" rx="3" fill="#9c5a14" fill-opacity="0.14"/><text x="76" y="186" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9c5a14">PK</text><text x="95" y="187" class="mono" font-size="11" font-weight="700" fill="#1e2b24">version</text><text x="280" y="187" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">INTEGER</text></g><g filter="url(#cardShadow)">
+    <rect x="340" y="130" width="270" height="128" rx="7" fill="#ffffff" stroke="#799c87" stroke-width="1.5"/>
+    <rect x="340" y="130" width="270" height="40" rx="7" fill="#315d46"/>
+    <rect x="340" y="163" width="270" height="7" fill="#315d46"/>
+    <text x="352" y="149" font-size="12.5" font-weight="700" fill="#ffffff">user</text>
+    <text x="352" y="164" font-size="10.5" fill="#dcebe1">系统用户表</text>
+  <rect x="348" y="176" width="26" height="14" rx="3" fill="#9c5a14" fill-opacity="0.14"/><text x="361" y="186" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9c5a14">PK</text><text x="380" y="187" class="mono" font-size="11" font-weight="700" fill="#1e2b24">id</text><text x="600" y="187" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">INTEGER</text><rect x="348" y="196" width="26" height="14" rx="3" fill="#56477d" fill-opacity="0.14"/><text x="361" y="206" text-anchor="middle" font-size="9.5" font-weight="700" fill="#56477d">UK</text><text x="380" y="207" class="mono" font-size="11" font-weight="700" fill="#1e2b24">username</text><text x="600" y="207" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">VARCHAR (IDX)</text><text x="380" y="227" class="mono" font-size="11" font-weight="500" fill="#1e2b24">password_hash</text><text x="600" y="227" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">VARCHAR (PBKDF2)</text><text x="380" y="247" class="mono" font-size="11" font-weight="500" fill="#1e2b24">is_demo</text><text x="600" y="247" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">BOOLEAN</text></g><g filter="url(#cardShadow)">
+    <rect x="685" y="130" width="265" height="88" rx="7" fill="#ffffff" stroke="#799c87" stroke-width="1.5"/>
+    <rect x="685" y="130" width="265" height="40" rx="7" fill="#315d46"/>
+    <rect x="685" y="163" width="265" height="7" fill="#315d46"/>
+    <text x="697" y="149" font-size="12.5" font-weight="700" fill="#ffffff">usersettings</text>
+    <text x="697" y="164" font-size="10.5" fill="#dcebe1">用户规则偏好表</text>
+  <rect x="693" y="176" width="26" height="14" rx="3" fill="#6c7a70" fill-opacity="0.14"/><text x="706" y="186" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6c7a70">PK/FK</text><text x="725" y="187" class="mono" font-size="11" font-weight="700" fill="#1e2b24">user_id</text><text x="940" y="187" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">INTEGER → user.id</text><text x="725" y="207" class="mono" font-size="11" font-weight="500" fill="#1e2b24">values</text><text x="940" y="207" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">JSON (Settings)</text></g><g filter="url(#cardShadow)">
+    <rect x="1020" y="130" width="280" height="88" rx="7" fill="#ffffff" stroke="#799c87" stroke-width="1.5"/>
+    <rect x="1020" y="130" width="280" height="40" rx="7" fill="#315d46"/>
+    <rect x="1020" y="163" width="280" height="7" fill="#315d46"/>
+    <text x="1032" y="149" font-size="12.5" font-weight="700" fill="#ffffff">focuscheckpoint</text>
+    <text x="1032" y="164" font-size="10.5" fill="#dcebe1">计时断点恢复表</text>
+  <rect x="1028" y="176" width="26" height="14" rx="3" fill="#9c5a14" fill-opacity="0.14"/><text x="1041" y="186" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9c5a14">PK</text><text x="1060" y="187" class="mono" font-size="11" font-weight="700" fill="#1e2b24">user_id</text><text x="1290" y="187" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">INTEGER</text><text x="1060" y="207" class="mono" font-size="11" font-weight="500" fill="#1e2b24">state</text><text x="1290" y="207" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">JSON (FocusState)</text></g><g filter="url(#cardShadow)">
+    <rect x="55" y="315" width="305" height="188" rx="7" fill="#ffffff" stroke="#799c87" stroke-width="1.5"/>
+    <rect x="55" y="315" width="305" height="40" rx="7" fill="#315d46"/>
+    <rect x="55" y="348" width="305" height="7" fill="#315d46"/>
+    <text x="67" y="334" font-size="12.5" font-weight="700" fill="#ffffff">workspaceprofile</text>
+    <text x="67" y="349" font-size="10.5" fill="#dcebe1">工作台预设配置表</text>
+  <rect x="63" y="361" width="26" height="14" rx="3" fill="#9c5a14" fill-opacity="0.14"/><text x="76" y="371" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9c5a14">PK</text><text x="95" y="372" class="mono" font-size="11" font-weight="700" fill="#1e2b24">id</text><text x="350" y="372" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">INTEGER</text><rect x="63" y="381" width="26" height="14" rx="3" fill="#2f5872" fill-opacity="0.14"/><text x="76" y="391" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2f5872">FK</text><text x="95" y="392" class="mono" font-size="11" font-weight="700" fill="#1e2b24">user_id</text><text x="350" y="392" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">INTEGER → user.id</text><text x="95" y="412" class="mono" font-size="11" font-weight="500" fill="#1e2b24">name / aliases</text><text x="350" y="412" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">VARCHAR / JSON</text><text x="95" y="432" class="mono" font-size="11" font-weight="500" fill="#1e2b24">focus_minutes</text><text x="350" y="432" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">INTEGER (45)</text><text x="95" y="452" class="mono" font-size="11" font-weight="500" fill="#1e2b24">lamp / ac</text><text x="350" y="452" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">JSON</text><text x="95" y="472" class="mono" font-size="11" font-weight="500" fill="#1e2b24">items / layout</text><text x="350" y="472" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">JSON / VARCHAR</text><text x="95" y="492" class="mono" font-size="11" font-weight="500" fill="#1e2b24">custom_layout</text><text x="350" y="492" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">JSON?</text></g><g filter="url(#cardShadow)">
+    <rect x="410" y="300" width="380" height="208" rx="7" fill="#ffffff" stroke="#799c87" stroke-width="1.5"/>
+    <rect x="410" y="300" width="380" height="40" rx="7" fill="#315d46"/>
+    <rect x="410" y="333" width="380" height="7" fill="#315d46"/>
+    <text x="422" y="319" font-size="12.5" font-weight="700" fill="#ffffff">focussession</text>
+    <text x="422" y="334" font-size="10.5" fill="#dcebe1">专注会话历史表</text>
+  <rect x="418" y="346" width="26" height="14" rx="3" fill="#9c5a14" fill-opacity="0.14"/><text x="431" y="356" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9c5a14">PK</text><text x="450" y="357" class="mono" font-size="11" font-weight="700" fill="#1e2b24">id</text><text x="780" y="357" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">INT</text><rect x="418" y="366" width="26" height="14" rx="3" fill="#2f5872" fill-opacity="0.14"/><text x="431" y="376" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2f5872">FK</text><text x="450" y="377" class="mono" font-size="11" font-weight="700" fill="#1e2b24">user_id</text><text x="780" y="377" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">INT → user.id</text><rect x="418" y="386" width="26" height="14" rx="3" fill="#2f5872" fill-opacity="0.14"/><text x="431" y="396" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2f5872">FK</text><text x="450" y="397" class="mono" font-size="11" font-weight="700" fill="#1e2b24">workspace_id</text><text x="780" y="397" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">INT?</text><text x="450" y="417" class="mono" font-size="11" font-weight="500" fill="#1e2b24">workspace_name / goal</text><text x="780" y="417" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">STR</text><text x="450" y="437" class="mono" font-size="11" font-weight="500" fill="#1e2b24">started_at / ended_at</text><text x="780" y="437" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">STR (UTC)</text><text x="450" y="457" class="mono" font-size="11" font-weight="500" fill="#1e2b24">focus_seconds</text><text x="780" y="457" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">INT</text><text x="450" y="477" class="mono" font-size="11" font-weight="500" fill="#1e2b24">pomodoros_done / pause_count</text><text x="780" y="477" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">INT</text><text x="450" y="497" class="mono" font-size="11" font-weight="500" fill="#1e2b24">flow_extensions / end_reason</text><text x="780" y="497" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">INT / STR</text></g><g filter="url(#cardShadow)">
+    <rect x="840" y="305" width="355" height="188" rx="7" fill="#ffffff" stroke="#799c87" stroke-width="1.5"/>
+    <rect x="840" y="305" width="355" height="40" rx="7" fill="#315d46"/>
+    <rect x="840" y="338" width="355" height="7" fill="#315d46"/>
+    <text x="852" y="324" font-size="12.5" font-weight="700" fill="#ffffff">voicelog</text>
+    <text x="852" y="339" font-size="10.5" fill="#dcebe1">语音与智能体交互审计表</text>
+  <rect x="848" y="351" width="26" height="14" rx="3" fill="#9c5a14" fill-opacity="0.14"/><text x="861" y="361" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9c5a14">PK</text><text x="880" y="362" class="mono" font-size="11" font-weight="700" fill="#1e2b24">id</text><text x="1185" y="362" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">INT</text><rect x="848" y="371" width="26" height="14" rx="3" fill="#6c7a70" fill-opacity="0.14"/><text x="861" y="381" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6c7a70">IDX</text><text x="880" y="382" class="mono" font-size="11" font-weight="700" fill="#1e2b24">user_id</text><text x="1185" y="382" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">INT</text><text x="880" y="402" class="mono" font-size="11" font-weight="500" fill="#1e2b24">at</text><text x="1185" y="402" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">STR (UTC)</text><text x="880" y="422" class="mono" font-size="11" font-weight="500" fill="#1e2b24">text / reply</text><text x="1185" y="422" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">STR</text><text x="880" y="442" class="mono" font-size="11" font-weight="500" fill="#1e2b24">route</text><text x="1185" y="442" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">fast|orchestrator|...</text><text x="880" y="462" class="mono" font-size="11" font-weight="500" fill="#1e2b24">trace</text><text x="1185" y="462" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">JSON (脱敏轨迹)</text><text x="880" y="482" class="mono" font-size="11" font-weight="500" fill="#1e2b24">latency_ms / ok</text><text x="1185" y="482" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">INT / BOOL</text></g><g filter="url(#cardShadow)">
+    <rect x="45" y="642" width="315" height="168" rx="7" fill="#ffffff" stroke="#6f93aa" stroke-width="1.5"/>
+    <rect x="45" y="642" width="315" height="40" rx="7" fill="#2f5872"/>
+    <rect x="45" y="675" width="315" height="7" fill="#2f5872"/>
+    <text x="57" y="661" font-size="12.5" font-weight="700" fill="#ffffff">inputminute</text>
+    <text x="57" y="676" font-size="10.5" fill="#dcebe1">每分钟键鼠节奏表 (禁存字符)</text>
+  <rect x="53" y="688" width="26" height="14" rx="3" fill="#9c5a14" fill-opacity="0.14"/><text x="66" y="698" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9c5a14">PK</text><text x="85" y="699" class="mono" font-size="11" font-weight="700" fill="#1e2b24">id</text><text x="350" y="699" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">INT</text><rect x="53" y="708" width="26" height="14" rx="3" fill="#2f5872" fill-opacity="0.14"/><text x="66" y="718" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2f5872">FK</text><text x="85" y="719" class="mono" font-size="11" font-weight="700" fill="#1e2b24">user_id</text><text x="350" y="719" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">INT → user.id</text><text x="85" y="739" class="mono" font-size="11" font-weight="500" fill="#1e2b24">minute</text><text x="350" y="739" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">STR (UTC)</text><text x="85" y="759" class="mono" font-size="11" font-weight="500" fill="#1e2b24">keys / clicks / scrolls</text><text x="350" y="759" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">INT</text><text x="85" y="779" class="mono" font-size="11" font-weight="500" fill="#1e2b24">active_seconds / app_switches</text><text x="350" y="779" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">INT</text><text x="85" y="799" class="mono" font-size="11" font-weight="500" fill="#1e2b24">top_category / activity_rate</text><text x="350" y="799" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">STR / FLOAT</text></g><g filter="url(#cardShadow)">
+    <rect x="382" y="642" width="315" height="148" rx="7" fill="#ffffff" stroke="#cf828b" stroke-width="1.5"/>
+    <rect x="382" y="642" width="315" height="40" rx="7" fill="#8c3943"/>
+    <rect x="382" y="675" width="315" height="7" fill="#8c3943"/>
+    <text x="394" y="661" font-size="12.5" font-weight="700" fill="#ffffff">fatigueevent</text>
+    <text x="394" y="676" font-size="10.5" fill="#dcebe1">疲劳分级介入事件表</text>
+  <rect x="390" y="688" width="26" height="14" rx="3" fill="#9c5a14" fill-opacity="0.14"/><text x="403" y="698" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9c5a14">PK</text><text x="422" y="699" class="mono" font-size="11" font-weight="700" fill="#1e2b24">id</text><text x="687" y="699" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">INT</text><rect x="390" y="708" width="26" height="14" rx="3" fill="#2f5872" fill-opacity="0.14"/><text x="403" y="718" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2f5872">FK</text><text x="422" y="719" class="mono" font-size="11" font-weight="700" fill="#1e2b24">user_id</text><text x="687" y="719" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">INT → user.id</text><rect x="390" y="728" width="26" height="14" rx="3" fill="#2f5872" fill-opacity="0.14"/><text x="403" y="738" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2f5872">FK</text><text x="422" y="739" class="mono" font-size="11" font-weight="700" fill="#1e2b24">session_id</text><text x="687" y="739" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">INT? → session</text><text x="422" y="759" class="mono" font-size="11" font-weight="500" fill="#1e2b24">at / level / score</text><text x="687" y="759" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">STR / INT / FLOAT</text><text x="422" y="779" class="mono" font-size="11" font-weight="500" fill="#1e2b24">reasons / action_taken</text><text x="687" y="779" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">JSON / STR</text></g><g filter="url(#cardShadow)">
+    <rect x="718" y="642" width="235" height="148" rx="7" fill="#ffffff" stroke="#d69f5c" stroke-width="1.5"/>
+    <rect x="718" y="642" width="235" height="40" rx="7" fill="#9c5a14"/>
+    <rect x="718" y="675" width="235" height="7" fill="#9c5a14"/>
+    <text x="730" y="661" font-size="12.5" font-weight="700" fill="#ffffff">presenceevent</text>
+    <text x="730" y="676" font-size="10.5" fill="#dcebe1">在座/离座变更记录表</text>
+  <rect x="726" y="688" width="26" height="14" rx="3" fill="#9c5a14" fill-opacity="0.14"/><text x="739" y="698" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9c5a14">PK</text><text x="758" y="699" class="mono" font-size="11" font-weight="700" fill="#1e2b24">id</text><text x="943" y="699" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">INT</text><rect x="726" y="708" width="26" height="14" rx="3" fill="#2f5872" fill-opacity="0.14"/><text x="739" y="718" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2f5872">FK</text><text x="758" y="719" class="mono" font-size="11" font-weight="700" fill="#1e2b24">user_id</text><text x="943" y="719" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">INT → user.id</text><text x="758" y="739" class="mono" font-size="11" font-weight="500" fill="#1e2b24">at</text><text x="943" y="739" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">STR (UTC)</text><text x="758" y="759" class="mono" font-size="11" font-weight="500" fill="#1e2b24">present</text><text x="943" y="759" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">BOOL</text><text x="758" y="779" class="mono" font-size="11" font-weight="500" fill="#1e2b24">trigger</text><text x="943" y="779" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">motion|lock|idle</text></g><g filter="url(#cardShadow)">
+    <rect x="974" y="642" width="230" height="148" rx="7" fill="#ffffff" stroke="#d69f5c" stroke-width="1.5"/>
+    <rect x="974" y="642" width="230" height="40" rx="7" fill="#9c5a14"/>
+    <rect x="974" y="675" width="230" height="7" fill="#9c5a14"/>
+    <text x="986" y="661" font-size="12.5" font-weight="700" fill="#ffffff">envreading</text>
+    <text x="986" y="676" font-size="10.5" fill="#dcebe1">工位温湿度时序表</text>
+  <rect x="982" y="688" width="26" height="14" rx="3" fill="#9c5a14" fill-opacity="0.14"/><text x="995" y="698" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9c5a14">PK</text><text x="1014" y="699" class="mono" font-size="11" font-weight="700" fill="#1e2b24">id</text><text x="1194" y="699" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">INT</text><rect x="982" y="708" width="26" height="14" rx="3" fill="#2f5872" fill-opacity="0.14"/><text x="995" y="718" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2f5872">FK</text><text x="1014" y="719" class="mono" font-size="11" font-weight="700" fill="#1e2b24">user_id</text><text x="1194" y="719" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">INT → user.id</text><text x="1014" y="739" class="mono" font-size="11" font-weight="500" fill="#1e2b24">at</text><text x="1194" y="739" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">STR (UTC)</text><text x="1014" y="759" class="mono" font-size="11" font-weight="500" fill="#1e2b24">temperature</text><text x="1194" y="759" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">FLOAT (℃)</text><text x="1014" y="779" class="mono" font-size="11" font-weight="500" fill="#1e2b24">humidity</text><text x="1194" y="779" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">FLOAT (%)</text></g><g filter="url(#cardShadow)">
+    <rect x="1225" y="642" width="235" height="148" rx="7" fill="#ffffff" stroke="#6f93aa" stroke-width="1.5"/>
+    <rect x="1225" y="642" width="235" height="40" rx="7" fill="#2f5872"/>
+    <rect x="1225" y="675" width="235" height="7" fill="#2f5872"/>
+    <text x="1237" y="661" font-size="12.5" font-weight="700" fill="#ffffff">dailyreport</text>
+    <text x="1237" y="676" font-size="10.5" fill="#dcebe1">AI 每日复盘报告表</text>
+  <rect x="1233" y="688" width="26" height="14" rx="3" fill="#9c5a14" fill-opacity="0.14"/><text x="1246" y="698" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9c5a14">PK</text><text x="1265" y="699" class="mono" font-size="11" font-weight="700" fill="#1e2b24">id</text><text x="1450" y="699" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">INT</text><rect x="1233" y="708" width="26" height="14" rx="3" fill="#2f5872" fill-opacity="0.14"/><text x="1246" y="718" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2f5872">FK</text><text x="1265" y="719" class="mono" font-size="11" font-weight="700" fill="#1e2b24">user_id</text><text x="1450" y="719" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">INT → user.id</text><rect x="1233" y="728" width="26" height="14" rx="3" fill="#56477d" fill-opacity="0.14"/><text x="1246" y="738" text-anchor="middle" font-size="9.5" font-weight="700" fill="#56477d">UK</text><text x="1265" y="739" class="mono" font-size="11" font-weight="700" fill="#1e2b24">day</text><text x="1450" y="739" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">DATE (YYYY-MM-DD)</text><text x="1265" y="759" class="mono" font-size="11" font-weight="500" fill="#1e2b24">stats</text><text x="1450" y="759" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">JSON</text><text x="1265" y="779" class="mono" font-size="11" font-weight="500" fill="#1e2b24">ai_comment</text><text x="1450" y="779" text-anchor="end" class="mono" font-size="10" fill="#6c7a70">TEXT (≤300字)</text></g><g><path d="M 610 175 L 685 175" fill="none" stroke="#495a50" stroke-width="1.6"   />
+      <rect x="618.25" y="154" width="58.5" height="17" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+      <text x="647.5" y="166" text-anchor="middle" font-size="11" font-weight="600" fill="#495a50">1 : 1</text>
+    </g><g><path d="M 950 175 L 1020 175" fill="none" stroke="#c8d2ca" stroke-width="1.6" stroke-dasharray="5 4"  /></g><g><path d="M 420 258 L 420 278 L 220 278 L 220 315" fill="none" stroke="#315d46" stroke-width="1.6"  marker-end="url(#arrow)" />
+      <rect x="258" y="258" width="84" height="17" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+      <text x="300" y="270" text-anchor="middle" font-size="11" font-weight="600" fill="#315d46">1 : N 拥有</text>
+    </g><g><path d="M 475 258 L 475 300" fill="none" stroke="#315d46" stroke-width="1.6"  marker-end="url(#arrow)" />
+      <rect x="468.75" y="268" width="58.5" height="17" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+      <text x="498" y="280" text-anchor="middle" font-size="11" font-weight="600" fill="#315d46">1 : N</text>
+    </g><g><path d="M 545 258 L 545 278 L 980 278 L 980 305" fill="none" stroke="#9c5a14" stroke-width="1.6"  marker-end="url(#arrow)" />
+      <rect x="733" y="258" width="84" height="17" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+      <text x="775" y="270" text-anchor="middle" font-size="11" font-weight="600" fill="#9c5a14">1 : N 审计</text>
+    </g><g><path d="M 360 415 L 410 415" fill="none" stroke="#2f5872" stroke-width="1.6"  marker-end="url(#arrow)" />
+      <rect x="343" y="393" width="84" height="17" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+      <text x="385" y="405" text-anchor="middle" font-size="11" font-weight="600" fill="#2f5872">0..1 : N</text>
+    </g><g><path d="M 540 530 L 540 642" fill="none" stroke="#8c3943" stroke-width="1.6"  marker-end="url(#arrow)" />
+      <rect x="533" y="583" width="84" height="17" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+      <text x="575" y="595" text-anchor="middle" font-size="11" font-weight="600" fill="#8c3943">1 : N 触发</text>
+    </g><g><path d="M 380 258 L 380 595 L 190 595 L 190 642" fill="none" stroke="#2f5872" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)" />
+      <rect x="1031.25" y="578" width="177.5" height="17" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+      <text x="1120" y="590" text-anchor="middle" font-size="11" font-weight="600" fill="#2f5872">User 1 : N (全表租户隔离)</text>
+    </g><g><path d="M 380 595 L 1342 595 L 1342 642" fill="none" stroke="#2f5872" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrowBlue)" /></g>
+</svg>

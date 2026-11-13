@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="900" viewBox="0 0 1420 900">
+  <defs>
+    <style>
+      text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", -apple-system, sans-serif; }
+      .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+    </style>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1b2d23" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#495a50"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#315d46"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2f5872"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#9c5a14"/>
+    </marker>
+    <marker id="openArrow" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 11 5 L 1 8.5" fill="none" stroke="#495a50" stroke-width="1.6"/>
+    </marker>
+    <marker id="hollowTri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#ffffff" stroke="#495a50" stroke-width="1.5"/>
+    </marker>
+    <marker id="diamondSolid" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 7 1.5 L 13 5 L 7 8.5 z" fill="#495a50"/>
+    </marker>
+    <marker id="diamondHollow" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 7 1.5 L 13 5 L 7 8.5 z" fill="#ffffff" stroke="#495a50" stroke-width="1.4"/>
+    </marker>
+    
+  </defs>
+  <rect width="1420" height="900" fill="#ffffff"/>
+  
+  <g>
+    <rect x="24" y="16" width="5" height="44" rx="2.5" fill="#315d46"/>
+    <text x="38" y="37" font-size="20" font-weight="700" fill="#1e2b24">图 9  UML 时序图：场景 1「工作台并发准备与容错算法」</text>
+    <text x="38" y="57" font-size="12.5" fill="#6c7a70">对应 backend/app/agent/workspace_exec.py：环境/电脑并行执行、部分失败不阻断、窗口后置编排</text>
+    <line x1="24" y1="74" x2="1396" y2="74" stroke="#c8d2ca" stroke-width="1"/>
+  </g>
+  <g>
+    <rect x="30" y="95" width="140" height="46" rx="8" fill="#eef4ef" stroke="#315d46" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="100" y="111.2" text-anchor="middle" font-size="12" font-weight="700" fill="#1e2b24">用户 / 小爱</text><text x="100" y="131.2" text-anchor="middle" font-size="10" fill="#4c5c52">Voice / Web</text>
+  </g><line x1="100" y1="141" x2="100" y2="845" stroke="#c8d2ca" stroke-width="1.6" stroke-dasharray="6 5"/><g>
+    <rect x="30" y="845" width="140" height="34" rx="6" fill="#eef4ef" stroke="#315d46" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="100" y="863.025" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e2b24">用户 / 小爱</text>
+  </g><g>
+    <rect x="227" y="95" width="146" height="46" rx="8" fill="#eef4ef" stroke="#315d46" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="300" y="111.2" text-anchor="middle" font-size="12" font-weight="700" fill="#1e2b24">VoiceRouter</text><text x="300" y="131.2" text-anchor="middle" font-size="10" fill="#4c5c52">快速路径过滤</text>
+  </g><line x1="300" y1="141" x2="300" y2="845" stroke="#c8d2ca" stroke-width="1.6" stroke-dasharray="6 5"/><g>
+    <rect x="227" y="845" width="146" height="34" rx="6" fill="#eef4ef" stroke="#315d46" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="300" y="863.025" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e2b24">VoiceRouter</text>
+  </g><g>
+    <rect x="434" y="95" width="152" height="46" rx="8" fill="#edf3f7" stroke="#2f5872" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="510" y="111.2" text-anchor="middle" font-size="12" font-weight="700" fill="#1e2b24">Orchestrator</text><text x="510" y="131.2" text-anchor="middle" font-size="10" fill="#4c5c52">协调者 + LLM</text>
+  </g><line x1="510" y1="141" x2="510" y2="845" stroke="#c8d2ca" stroke-width="1.6" stroke-dasharray="6 5"/><g>
+    <rect x="434" y="845" width="152" height="34" rx="6" fill="#edf3f7" stroke="#2f5872" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="510" y="863.025" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e2b24">Orchestrator</text>
+  </g><g>
+    <rect x="659" y="95" width="162" height="46" rx="8" fill="#edf3f7" stroke="#2f5872" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="740" y="111.2" text-anchor="middle" font-size="12" font-weight="700" fill="#1e2b24">WorkspaceExecutor</text><text x="740" y="131.2" text-anchor="middle" font-size="10" fill="#4c5c52">并发执行器</text>
+  </g><line x1="740" y1="141" x2="740" y2="845" stroke="#c8d2ca" stroke-width="1.6" stroke-dasharray="6 5"/><g>
+    <rect x="659" y="845" width="162" height="34" rx="6" fill="#edf3f7" stroke="#2f5872" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="740" y="863.025" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e2b24">WorkspaceExecutor</text>
+  </g><g>
+    <rect x="904" y="95" width="152" height="46" rx="8" fill="#fff5e8" stroke="#9c5a14" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="980" y="111.2" text-anchor="middle" font-size="12" font-weight="700" fill="#1e2b24">EdgeHub</text><text x="980" y="131.2" text-anchor="middle" font-size="10" fill="#4c5c52">RPC / VirtualEdge</text>
+  </g><line x1="980" y1="141" x2="980" y2="845" stroke="#c8d2ca" stroke-width="1.6" stroke-dasharray="6 5"/><g>
+    <rect x="904" y="845" width="152" height="34" rx="6" fill="#fff5e8" stroke="#9c5a14" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="980" y="863.025" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e2b24">EdgeHub</text>
+  </g><g>
+    <rect x="1130" y="95" width="160" height="46" rx="8" fill="#f2eff9" stroke="#56477d" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="1210" y="111.2" text-anchor="middle" font-size="12" font-weight="700" fill="#1e2b24">FocusEngine &amp; DB</text><text x="1210" y="131.2" text-anchor="middle" font-size="10" fill="#4c5c52">会话持久化</text>
+  </g><line x1="1210" y1="141" x2="1210" y2="845" stroke="#c8d2ca" stroke-width="1.6" stroke-dasharray="6 5"/><g>
+    <rect x="1130" y="845" width="160" height="34" rx="6" fill="#f2eff9" stroke="#56477d" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="1210" y="863.025" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e2b24">FocusEngine &amp; DB</text>
+  </g><g>
+    <line x1="100" y1="175" x2="300" y2="175" stroke="#1e2b24" stroke-width="1.6"  marker-end="url(#arrow)"/>
+    <rect x="101.75" y="155" width="196.5" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+    <text x="200" y="168" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e2b24">1. &quot;我要开始写软工作业，帮我准备一下&quot;</text>
+  </g><g>
+    <line x1="300" y1="212" x2="510" y2="212" stroke="#2f5872" stroke-width="1.6"  marker-end="url(#arrow)"/>
+    <rect x="302.5" y="192" width="205" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+    <text x="405" y="205" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2f5872">2. 未命中快速正则 → run(text)</text>
+  </g><g>
+      <path d="M 510 245 L 564 245 L 564 271 L 510 271" fill="none" stroke="#2f5872" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <rect x="570" y="247" width="484" height="20" rx="4" fill="#ffffff"/>
+      <text x="576" y="261" font-size="11.5" font-weight="600" fill="#2f5872">3. LLM Function Calling → start_work(workspace=&quot;软工&quot;)</text>
+    </g><g>
+    <line x1="510" y1="305" x2="740" y2="305" stroke="#1e2b24" stroke-width="1.6"  marker-end="url(#arrow)"/>
+    <rect x="420.5" y="285" width="409" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+    <text x="625" y="298" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e2b24">4. match_workspace(&quot;软工&quot;) 命中 → start(workspace)</text>
+  </g><g>
+    <rect x="240" y="328" width="820" height="68" rx="6" fill="none" stroke="#56477d" stroke-width="1.4" stroke-dasharray="5 3"/>
+    <path d="M 240 328 L 296 328 L 286 350 L 240 350 Z" fill="#56477d"/>
+    <text x="248" y="343" font-size="11" font-weight="700" fill="#ffffff">alt</text>
+    <text x="304" y="343" font-size="11.5" font-weight="700" fill="#56477d">工作台未配置时（Fuzzy Match 失败分支）</text>
+  </g><g>
+    <line x1="510" y1="368" x2="980" y2="368" stroke="#56477d" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#openArrow)"/>
+    <rect x="498" y="348" width="494" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+    <text x="745" y="361" text-anchor="middle" font-size="11.5" font-weight="600" fill="#56477d">find_files(keyword) → 若找到则 voice_expect_reply(30s) 等口头确认</text>
+  </g><g>
+    <rect x="580" y="412" width="510" height="260" rx="6" fill="none" stroke="#315d46" stroke-width="1.4" stroke-dasharray="5 3"/>
+    <path d="M 580 412 L 636 412 L 626 434 L 580 434 Z" fill="#315d46"/>
+    <text x="588" y="427" font-size="11" font-weight="700" fill="#ffffff">par</text>
+    <text x="644" y="427" font-size="11.5" font-weight="700" fill="#315d46">asyncio.gather(environment(), computer()) 并行执行且单项失败隔离</text>
+  </g><g>
+    <line x1="740" y1="462" x2="980" y2="462" stroke="#315d46" stroke-width="1.6"  marker-end="url(#arrow)"/>
+    <rect x="668.25" y="442" width="383.5" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+    <text x="860" y="455" text-anchor="middle" font-size="11.5" font-weight="600" fill="#315d46">5a. lamp_set(on=true, 80%, 4000K)  [≤3s 先行]</text>
+  </g><g>
+    <rect x="610" y="480" width="460" height="58" rx="6" fill="none" stroke="#9c5a14" stroke-width="1.4" stroke-dasharray="5 3"/>
+    <path d="M 610 480 L 666 480 L 656 502 L 610 502 Z" fill="#9c5a14"/>
+    <text x="618" y="495" font-size="11" font-weight="700" fill="#ffffff">opt</text>
+    <text x="674" y="495" font-size="11.5" font-weight="700" fill="#9c5a14">室温 ≥ 27.5℃ 且空调推测关闭 &amp; auto_rule=&quot;auto&quot;</text>
+  </g><g>
+    <line x1="740" y1="518" x2="980" y2="518" stroke="#9c5a14" stroke-width="1.6"  marker-end="url(#arrow)"/>
+    <rect x="676.75" y="498" width="366.5" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+    <text x="860" y="511" text-anchor="middle" font-size="11.5" font-weight="600" fill="#9c5a14">5b. ac_set(on=true, mode=&quot;cool&quot;, temp=26)</text>
+  </g><line x1="580" y1="554" x2="1090" y2="554" stroke="#315d46" stroke-width="1" stroke-dasharray="4 3"/><g>
+    <line x1="740" y1="585" x2="980" y2="585" stroke="#2f5872" stroke-width="1.6"  marker-end="url(#arrow)"/>
+    <rect x="668.25" y="565" width="383.5" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+    <text x="860" y="578" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2f5872">5c. gather(open_folder, open_url, open_app)</text>
+  </g><g>
+    <line x1="980" y1="618" x2="740" y2="618" stroke="#6c7a70" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#openArrow)"/>
+    <rect x="710.75" y="598" width="298.5" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+    <text x="860" y="611" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6c7a70">每项独立捕获 ToolError 并记录耗时 elapsed_ms</text>
+  </g><g>
+    <line x1="740" y1="654" x2="980" y2="654" stroke="#2f5872" stroke-width="1.6"  marker-end="url(#arrow)"/>
+    <rect x="617.25" y="634" width="485.5" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+    <text x="860" y="647" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2f5872">5d. arrange_windows(&quot;code_left_browser_right&quot;)  [启动完成后]</text>
+  </g><g>
+    <line x1="740" y1="706" x2="1210" y2="706" stroke="#56477d" stroke-width="1.6"  marker-end="url(#arrow)"/>
+    <rect x="753.5" y="686" width="443" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+    <text x="975" y="699" text-anchor="middle" font-size="11.5" font-weight="600" fill="#56477d">6. focus.start() 创建 FocusSession + FocusCheckpoint</text>
+  </g><g>
+    <line x1="740" y1="744" x2="510" y2="744" stroke="#1e2b24" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#openArrow)"/>
+    <rect x="424.75" y="724" width="400.5" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+    <text x="625" y="737" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e2b24">7. 返回汇总 {focus, branches, failed_list, reply}</text>
+  </g><g>
+    <line x1="510" y1="782" x2="980" y2="782" stroke="#315d46" stroke-width="1.6"  marker-end="url(#arrow)"/>
+    <rect x="583" y="762" width="324" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+    <text x="745" y="775" text-anchor="middle" font-size="11.5" font-weight="600" fill="#315d46">8. speaker_tts(&quot;工作台已配置…预计专注45分钟，加油&quot;)</text>
+  </g><g>
+    <line x1="510" y1="818" x2="100" y2="818" stroke="#315d46" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#openArrow)"/>
+    <rect x="185.5" y="798" width="239" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+    <text x="305" y="811" text-anchor="middle" font-size="11.5" font-weight="600" fill="#315d46">9. 小爱语音播报 + SSE 推送工具轨迹与完成态</text>
+  </g>
+</svg>

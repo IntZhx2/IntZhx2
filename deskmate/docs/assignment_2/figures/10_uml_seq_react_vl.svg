@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="900" viewBox="0 0 1420 900">
+  <defs>
+    <style>
+      text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", -apple-system, sans-serif; }
+      .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+    </style>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1b2d23" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#495a50"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#315d46"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2f5872"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#9c5a14"/>
+    </marker>
+    <marker id="openArrow" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 11 5 L 1 8.5" fill="none" stroke="#495a50" stroke-width="1.6"/>
+    </marker>
+    <marker id="hollowTri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#ffffff" stroke="#495a50" stroke-width="1.5"/>
+    </marker>
+    <marker id="diamondSolid" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 7 1.5 L 13 5 L 7 8.5 z" fill="#495a50"/>
+    </marker>
+    <marker id="diamondHollow" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 7 1.5 L 13 5 L 7 8.5 z" fill="#ffffff" stroke="#495a50" stroke-width="1.4"/>
+    </marker>
+    
+  </defs>
+  <rect width="1420" height="900" fill="#ffffff"/>
+  
+  <g>
+    <rect x="24" y="16" width="5" height="44" rx="2.5" fill="#315d46"/>
+    <text x="38" y="37" font-size="20" font-weight="700" fill="#1e2b24">图 10  UML 时序图：场景 2「ReAct 有界规划与内存零落盘视觉分析」</text>
+    <text x="38" y="57" font-size="12.5" fill="#6c7a70">对应 orchestrator.py + services.py：6 步有界循环、JSON Schema 双校验、截图内存用后即焚、三路输出</text>
+    <line x1="24" y1="74" x2="1396" y2="74" stroke="#c8d2ca" stroke-width="1"/>
+  </g>
+  <g>
+    <rect x="30" y="95" width="140" height="46" rx="8" fill="#eef4ef" stroke="#315d46" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="100" y="111.2" text-anchor="middle" font-size="12" font-weight="700" fill="#1e2b24">用户 / 小爱</text><text x="100" y="131.2" text-anchor="middle" font-size="10" fill="#4c5c52">语音/网页</text>
+  </g><line x1="100" y1="141" x2="100" y2="845" stroke="#c8d2ca" stroke-width="1.6" stroke-dasharray="6 5"/><g>
+    <rect x="30" y="845" width="140" height="34" rx="6" fill="#eef4ef" stroke="#315d46" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="100" y="863.025" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e2b24">用户 / 小爱</text>
+  </g><g>
+    <rect x="227" y="95" width="146" height="46" rx="8" fill="#eef4ef" stroke="#315d46" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="300" y="111.2" text-anchor="middle" font-size="12" font-weight="700" fill="#1e2b24">Runtime</text><text x="300" y="131.2" text-anchor="middle" font-size="10" fill="#4c5c52">2s超时安抚</text>
+  </g><line x1="300" y1="141" x2="300" y2="845" stroke="#c8d2ca" stroke-width="1.6" stroke-dasharray="6 5"/><g>
+    <rect x="227" y="845" width="146" height="34" rx="6" fill="#eef4ef" stroke="#315d46" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="300" y="863.025" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e2b24">Runtime</text>
+  </g><g>
+    <rect x="436" y="95" width="158" height="46" rx="8" fill="#edf3f7" stroke="#2f5872" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="515" y="111.2" text-anchor="middle" font-size="12" font-weight="700" fill="#1e2b24">Orchestrator</text><text x="515" y="131.2" text-anchor="middle" font-size="10" fill="#4c5c52">PC Agent (ReAct)</text>
+  </g><line x1="515" y1="141" x2="515" y2="845" stroke="#c8d2ca" stroke-width="1.6" stroke-dasharray="6 5"/><g>
+    <rect x="436" y="845" width="158" height="34" rx="6" fill="#edf3f7" stroke="#2f5872" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="515" y="863.025" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e2b24">Orchestrator</text>
+  </g><g>
+    <rect x="680" y="95" width="160" height="46" rx="8" fill="#f2eff9" stroke="#56477d" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="760" y="111.2" text-anchor="middle" font-size="12" font-weight="700" fill="#1e2b24">LLM / VL / Search</text><text x="760" y="131.2" text-anchor="middle" font-size="10" fill="#4c5c52">qwen-plus / vl-plus</text>
+  </g><line x1="760" y1="141" x2="760" y2="845" stroke="#c8d2ca" stroke-width="1.6" stroke-dasharray="6 5"/><g>
+    <rect x="680" y="845" width="160" height="34" rx="6" fill="#f2eff9" stroke="#56477d" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="760" y="863.025" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e2b24">LLM / VL / Search</text>
+  </g><g>
+    <rect x="927.5" y="95" width="155" height="46" rx="8" fill="#fff5e8" stroke="#9c5a14" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="1005" y="111.2" text-anchor="middle" font-size="12" font-weight="700" fill="#1e2b24">EdgeHub</text><text x="1005" y="131.2" text-anchor="middle" font-size="10" fill="#4c5c52">Schema 双重校验</text>
+  </g><line x1="1005" y1="141" x2="1005" y2="845" stroke="#c8d2ca" stroke-width="1.6" stroke-dasharray="6 5"/><g>
+    <rect x="927.5" y="845" width="155" height="34" rx="6" fill="#fff5e8" stroke="#9c5a14" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="1005" y="863.025" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e2b24">EdgeHub</text>
+  </g><g>
+    <rect x="1152.5" y="95" width="155" height="46" rx="8" fill="#eef4ef" stroke="#315d46" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="1230" y="111.2" text-anchor="middle" font-size="12" font-weight="700" fill="#1e2b24">Windows Edge &amp; Web</text><text x="1230" y="131.2" text-anchor="middle" font-size="10" fill="#4c5c52">截图/剪贴板/SSE</text>
+  </g><line x1="1230" y1="141" x2="1230" y2="845" stroke="#c8d2ca" stroke-width="1.6" stroke-dasharray="6 5"/><g>
+    <rect x="1152.5" y="845" width="155" height="34" rx="6" fill="#eef4ef" stroke="#315d46" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="1230" y="863.025" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e2b24">Windows Edge &amp; Web</text>
+  </g><g>
+    <line x1="100" y1="175" x2="300" y2="175" stroke="#1e2b24" stroke-width="1.6"  marker-end="url(#arrow)"/>
+    <rect x="76.25" y="155" width="247.5" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+    <text x="200" y="168" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e2b24">1. &quot;帮我分析桌面报错截图&quot; / &quot;写快排到剪贴板&quot;</text>
+  </g><g>
+    <line x1="300" y1="212" x2="1230" y2="212" stroke="#9c5a14" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#openArrow)"/>
+    <rect x="615.75" y="192" width="298.5" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+    <text x="765" y="205" text-anchor="middle" font-size="11.5" font-weight="600" fill="#9c5a14">2. 启动 2s 异步安抚定时器 → 若超时先播“好的，正在处理”</text>
+  </g><g>
+    <line x1="300" y1="248" x2="515" y2="248" stroke="#1e2b24" stroke-width="1.6"  marker-end="url(#arrow)"/>
+    <rect x="194.5" y="228" width="426" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+    <text x="407.5" y="241" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e2b24">3. orchestrator.run(text) → delegate(&quot;pc&quot;, task)</text>
+  </g><g>
+    <rect x="420" y="272" width="910" height="415" rx="6" fill="none" stroke="#2f5872" stroke-width="1.4" stroke-dasharray="5 3"/>
+    <path d="M 420 272 L 482 272 L 472 294 L 420 294 Z" fill="#2f5872"/>
+    <text x="428" y="287" font-size="11" font-weight="700" fill="#ffffff">loop</text>
+    <text x="490" y="287" font-size="11.5" font-weight="700" fill="#2f5872">ReAct 规划循环 [最多 6 步 (max_agent_steps=6)，防模型死循环]</text>
+  </g><g>
+    <line x1="515" y1="318" x2="760" y2="318" stroke="#56477d" stroke-width="1.6"  marker-end="url(#arrow)"/>
+    <rect x="403.25" y="298" width="468.5" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+    <text x="637.5" y="311" text-anchor="middle" font-size="11.5" font-weight="600" fill="#56477d">4. complete(messages, PC_TOOLS + PC_LOCAL, qwen-plus)</text>
+  </g><g>
+    <line x1="760" y1="354" x2="515" y2="354" stroke="#56477d" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#openArrow)"/>
+    <rect x="348" y="334" width="579" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+    <text x="637.5" y="347" text-anchor="middle" font-size="11.5" font-weight="600" fill="#56477d">5. 返回 tool_calls (如 analyze_screen / web_search / write_clipboard)</text>
+  </g><g>
+      <path d="M 515 386 L 569 386 L 569 412 L 515 412" fill="none" stroke="#9c5a14" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <rect x="575" y="388" width="322" height="20" rx="4" fill="#ffffff"/>
+      <text x="581" y="402" font-size="11.5" font-weight="600" fill="#9c5a14">6. Draft202012Validator 校验工具白名单与参数</text>
+    </g><g>
+    <rect x="445" y="442" width="860" height="142" rx="6" fill="none" stroke="#8c3943" stroke-width="1.4" stroke-dasharray="5 3"/>
+    <path d="M 445 442 L 501 442 L 491 464 L 445 464 Z" fill="#8c3943"/>
+    <text x="453" y="457" font-size="11" font-weight="700" fill="#ffffff">opt</text>
+    <text x="509" y="457" font-size="11.5" font-weight="700" fill="#8c3943">分支：多模态截图分析（严禁图像落盘与写入日志轨迹）</text>
+  </g><g>
+    <line x1="515" y1="482" x2="1005" y2="482" stroke="#9c5a14" stroke-width="1.6"  marker-end="url(#arrow)"/>
+    <rect x="572.5" y="462" width="375" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+    <text x="760" y="475" text-anchor="middle" font-size="11.5" font-weight="600" fill="#9c5a14">7a. take_screenshot(target, max_side=1280)</text>
+  </g><g>
+    <line x1="1005" y1="514" x2="1230" y2="514" stroke="#1e2b24" stroke-width="1.6"  marker-end="url(#arrow)"/>
+    <rect x="959.75" y="494" width="315.5" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+    <text x="1117.5" y="507" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e2b24">mss 截屏/取桌面最新图 → 缩放 JPEG Base64 内存返回</text>
+  </g><g>
+    <line x1="515" y1="548" x2="760" y2="548" stroke="#8c3943" stroke-width="1.6"  marker-end="url(#arrow)"/>
+    <rect x="403.25" y="528" width="468.5" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+    <text x="637.5" y="541" text-anchor="middle" font-size="11.5" font-weight="600" fill="#8c3943">7b. qwen-vl-plus 图像识别 → finally: image.clear() 立即释放内存</text>
+  </g><g>
+    <rect x="445" y="598" width="860" height="74" rx="6" fill="none" stroke="#315d46" stroke-width="1.4" stroke-dasharray="5 3"/>
+    <path d="M 445 598 L 501 598 L 491 620 L 445 620 Z" fill="#315d46"/>
+    <text x="453" y="613" font-size="11" font-weight="700" fill="#ffffff">opt</text>
+    <text x="509" y="613" font-size="11.5" font-weight="700" fill="#315d46">分支：代码类结果自动写入系统剪贴板并弹窗提示</text>
+  </g><g>
+    <line x1="515" y1="638" x2="1005" y2="638" stroke="#315d46" stroke-width="1.6"  marker-end="url(#arrow)"/>
+    <rect x="530" y="618" width="460" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+    <text x="760" y="631" text-anchor="middle" font-size="11.5" font-weight="600" fill="#315d46">8. write_clipboard(code) + show_win_toast(&quot;参考代码已复制&quot;)</text>
+  </g><g>
+    <line x1="515" y1="662" x2="1230" y2="662" stroke="#1e2b24" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#openArrow)"/>
+    <rect x="651" y="642" width="443" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+    <text x="872.5" y="655" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e2b24">9. trace 脱敏 (image_b64/text 替换为 [内容已省略]) → SSE 推前端</text>
+  </g><g>
+    <line x1="515" y1="722" x2="1230" y2="722" stroke="#315d46" stroke-width="1.6"  marker-end="url(#arrow)"/>
+    <rect x="583" y="702" width="579" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+    <text x="872.5" y="715" text-anchor="middle" font-size="11.5" font-weight="600" fill="#315d46">10. WebHub.publish(&quot;assist.result&quot;, {kind, title, markdown}) 推右侧抽屉</text>
+  </g><g>
+    <line x1="300" y1="760" x2="1005" y2="760" stroke="#315d46" stroke-width="1.6"  marker-end="url(#arrow)"/>
+    <rect x="409.75" y="740" width="485.5" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+    <text x="652.5" y="753" text-anchor="middle" font-size="11.5" font-weight="600" fill="#315d46">11. speech(reply) 剥离 Markdown 截断 ≤60 字 → speaker_tts 播报</text>
+  </g><g>
+    <line x1="300" y1="796" x2="1230" y2="796" stroke="#1e2b24" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#openArrow)"/>
+    <rect x="581.75" y="776" width="366.5" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+    <text x="765" y="789" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e2b24">12. VoiceLog 写入脱敏轨迹与耗时 → 推送 voice.log 到网页</text>
+  </g>
+</svg>

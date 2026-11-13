@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820">
+  <defs>
+    <style>
+      text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", -apple-system, sans-serif; }
+      .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+    </style>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1b2d23" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#495a50"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#315d46"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2f5872"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#9c5a14"/>
+    </marker>
+    <marker id="openArrow" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 11 5 L 1 8.5" fill="none" stroke="#495a50" stroke-width="1.6"/>
+    </marker>
+    <marker id="hollowTri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#ffffff" stroke="#495a50" stroke-width="1.5"/>
+    </marker>
+    <marker id="diamondSolid" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 7 1.5 L 13 5 L 7 8.5 z" fill="#495a50"/>
+    </marker>
+    <marker id="diamondHollow" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 7 1.5 L 13 5 L 7 8.5 z" fill="#ffffff" stroke="#495a50" stroke-width="1.4"/>
+    </marker>
+    
+  </defs>
+  <rect width="1400" height="820" fill="#ffffff"/>
+  
+  <g>
+    <rect x="24" y="16" width="5" height="44" rx="2.5" fill="#315d46"/>
+    <text x="38" y="37" font-size="20" font-weight="700" fill="#1e2b24">图 12  UML 协作图 A：多智能体调度与跨端消息交互</text>
+    <text x="38" y="57" font-size="12.5" fill="#6c7a70">展示对象间静态连接拓扑与带层次编号的动态消息传递（符合 UML 2.5 Communication Diagram 规范）</text>
+    <line x1="24" y1="74" x2="1376" y2="74" stroke="#c8d2ca" stroke-width="1"/>
+  </g>
+  <g filter="url(#cardShadow)">
+    <rect x="60" y="360" width="165" height="52" rx="8" fill="#eef4ef" stroke="#315d46" stroke-width="1.6"/>
+    <text x="142.5" y="382" text-anchor="middle" font-size="12.5" font-weight="700" text-decoration="underline" fill="#1e2b24">:User / 小爱</text>
+    <text x="142.5" y="399" text-anchor="middle" font-size="10.5" fill="#6c7a70">外部消息发起者</text>
+  </g><g filter="url(#cardShadow)">
+    <rect x="320" y="150" width="185" height="52" rx="8" fill="#fff5e8" stroke="#9c5a14" stroke-width="1.6"/>
+    <text x="412.5" y="172" text-anchor="middle" font-size="12.5" font-weight="700" text-decoration="underline" fill="#1e2b24">:EdgeWsClient</text>
+    <text x="412.5" y="189" text-anchor="middle" font-size="10.5" fill="#6c7a70">现场语音桥 / 工具执行</text>
+  </g><g filter="url(#cardShadow)">
+    <rect x="320" y="360" width="185" height="56" rx="8" fill="#eef4ef" stroke="#315d46" stroke-width="1.6"/>
+    <text x="412.5" y="382" text-anchor="middle" font-size="12.5" font-weight="700" text-decoration="underline" fill="#1e2b24">:Runtime</text>
+    <text x="412.5" y="399" text-anchor="middle" font-size="10.5" fill="#6c7a70">用户隔离调度中枢</text>
+  </g><g filter="url(#cardShadow)">
+    <rect x="620" y="150" width="175" height="52" rx="8" fill="#edf3f7" stroke="#2f5872" stroke-width="1.6"/>
+    <text x="707.5" y="172" text-anchor="middle" font-size="12.5" font-weight="700" text-decoration="underline" fill="#1e2b24">:VoiceRouter</text>
+    <text x="707.5" y="189" text-anchor="middle" font-size="10.5" fill="#6c7a70">确认窗与快速正则</text>
+  </g><g filter="url(#cardShadow)">
+    <rect x="620" y="360" width="185" height="56" rx="8" fill="#edf3f7" stroke="#2f5872" stroke-width="1.6"/>
+    <text x="712.5" y="382" text-anchor="middle" font-size="12.5" font-weight="700" text-decoration="underline" fill="#1e2b24">:Orchestrator</text>
+    <text x="712.5" y="399" text-anchor="middle" font-size="10.5" fill="#6c7a70">主协调智能体</text>
+  </g><g filter="url(#cardShadow)">
+    <rect x="620" y="585" width="185" height="52" rx="8" fill="#edf3f7" stroke="#2f5872" stroke-width="1.6"/>
+    <text x="712.5" y="607" text-anchor="middle" font-size="12.5" font-weight="700" text-decoration="underline" fill="#1e2b24">:WorkspaceExecutor</text>
+    <text x="712.5" y="624" text-anchor="middle" font-size="10.5" fill="#6c7a70">双分支并行执行器</text>
+  </g><g filter="url(#cardShadow)">
+    <rect x="980" y="150" width="185" height="52" rx="8" fill="#f2eff9" stroke="#56477d" stroke-width="1.6"/>
+    <text x="1072.5" y="172" text-anchor="middle" font-size="12.5" font-weight="700" text-decoration="underline" fill="#1e2b24">:LLMClient</text>
+    <text x="1072.5" y="189" text-anchor="middle" font-size="10.5" fill="#6c7a70">千问文本 / VL / 搜索</text>
+  </g><g filter="url(#cardShadow)">
+    <rect x="980" y="360" width="185" height="56" rx="8" fill="#fff5e8" stroke="#9c5a14" stroke-width="1.6"/>
+    <text x="1072.5" y="382" text-anchor="middle" font-size="12.5" font-weight="700" text-decoration="underline" fill="#1e2b24">:EdgeHub</text>
+    <text x="1072.5" y="399" text-anchor="middle" font-size="10.5" fill="#6c7a70">Future RPC 路由器</text>
+  </g><g filter="url(#cardShadow)">
+    <rect x="980" y="585" width="185" height="52" rx="8" fill="#eef4ef" stroke="#315d46" stroke-width="1.6"/>
+    <text x="1072.5" y="607" text-anchor="middle" font-size="12.5" font-weight="700" text-decoration="underline" fill="#1e2b24">:WebHub</text>
+    <text x="1072.5" y="624" text-anchor="middle" font-size="10.5" fill="#6c7a70">200ms 增量 &amp; SSE</text>
+  </g><g filter="url(#cardShadow)">
+    <rect x="320" y="585" width="185" height="52" rx="8" fill="#f2eff9" stroke="#56477d" stroke-width="1.6"/>
+    <text x="412.5" y="607" text-anchor="middle" font-size="12.5" font-weight="700" text-decoration="underline" fill="#1e2b24">:Database</text>
+    <text x="412.5" y="624" text-anchor="middle" font-size="10.5" fill="#6c7a70">VoiceLog &amp; Session</text>
+  </g><path d="M 225 386 L 320 386" fill="none" stroke="#495a50" stroke-width="1.4"/><path d="M 142 360 L 142 176 L 320 176" fill="none" stroke="#495a50" stroke-width="1.4"/><path d="M 412 202 L 412 360" fill="none" stroke="#495a50" stroke-width="1.4"/><path d="M 505 375 L 620 185" fill="none" stroke="#495a50" stroke-width="1.4"/><path d="M 505 388 L 620 388" fill="none" stroke="#495a50" stroke-width="1.4"/><path d="M 412 416 L 412 585" fill="none" stroke="#495a50" stroke-width="1.4"/><path d="M 712 202 L 712 360" fill="none" stroke="#495a50" stroke-width="1.4"/><path d="M 712 416 L 712 585" fill="none" stroke="#495a50" stroke-width="1.4"/><path d="M 805 372 L 980 182" fill="none" stroke="#495a50" stroke-width="1.4"/><path d="M 805 388 L 980 388" fill="none" stroke="#495a50" stroke-width="1.4"/><path d="M 805 611 L 980 611" fill="none" stroke="#495a50" stroke-width="1.4"/><path d="M 805 595 L 980 405" fill="none" stroke="#495a50" stroke-width="1.4"/><path d="M 1072 202 L 1072 360" fill="none" stroke="#495a50" stroke-width="1.4"/><path d="M 505 176 L 980 360" fill="none" stroke="#495a50" stroke-width="1.4"/><path d="M 505 405 L 980 595" fill="none" stroke="#495a50" stroke-width="1.4"/><line x1="235" y1="158" x2="261" y2="158" stroke="#1e2b24" stroke-width="2" marker-end="url(#arrow)"/><rect x="182.60000000000002" y="136" width="130.79999999999998" height="17" rx="4" fill="#ffffff" fill-opacity="0.94" stroke="#1e2b24" stroke-width="0.6"/><text x="248" y="148" text-anchor="middle" font-size="11" font-weight="700" fill="#1e2b24">1: 语音输入 / 网页提问</text><line x1="422" y1="270" x2="422" y2="294" stroke="#9c5a14" stroke-width="2" marker-end="url(#arrow)"/><rect x="432" y="274" width="196.39999999999998" height="17" rx="4" fill="#ffffff" fill-opacity="0.94" stroke="#9c5a14" stroke-width="0.6"/><text x="530.2" y="286" text-anchor="middle" font-size="11" font-weight="700" fill="#9c5a14">1.1: voice.heard(text)</text><line x1="525" y1="245" x2="545" y2="229" stroke="#2f5872" stroke-width="2" marker-end="url(#arrow)"/><rect x="545" y="229" width="220.99999999999997" height="17" rx="4" fill="#ffffff" fill-opacity="0.94" stroke="#2f5872" stroke-width="0.6"/><text x="655.5" y="241" text-anchor="middle" font-size="11" font-weight="700" fill="#2f5872">1.2: route(text, conv_id)</text><line x1="722" y1="275" x2="722" y2="299" stroke="#2f5872" stroke-width="2" marker-end="url(#arrow)"/><rect x="732" y="279" width="196.39999999999998" height="17" rx="4" fill="#ffffff" fill-opacity="0.94" stroke="#2f5872" stroke-width="0.6"/><text x="830.2" y="291" text-anchor="middle" font-size="11" font-weight="700" fill="#2f5872">1.2.1: [未命中快速路径] run()</text><line x1="890" y1="275" x2="912" y2="259" stroke="#56477d" stroke-width="2" marker-end="url(#arrow)"/><rect x="911" y="259" width="212.79999999999998" height="17" rx="4" fill="#ffffff" fill-opacity="0.94" stroke="#56477d" stroke-width="0.6"/><text x="1017.4" y="271" text-anchor="middle" font-size="11" font-weight="700" fill="#56477d">1.2.1.1: complete(tools)</text><line x1="640" y1="472" x2="640" y2="496" stroke="#2f5872" stroke-width="2" marker-end="url(#arrow)"/><rect x="650" y="476" width="278.4" height="17" rx="4" fill="#ffffff" fill-opacity="0.94" stroke="#2f5872" stroke-width="0.6"/><text x="789.2" y="488" text-anchor="middle" font-size="11" font-weight="700" fill="#2f5872">1.2.2: start_work() / delegate()</text><line x1="865" y1="375" x2="891" y2="375" stroke="#9c5a14" stroke-width="2" marker-end="url(#arrow)"/><rect x="775.7" y="353" width="204.6" height="17" rx="4" fill="#ffffff" fill-opacity="0.94" stroke="#9c5a14" stroke-width="0.6"/><text x="878" y="365" text-anchor="middle" font-size="11" font-weight="700" fill="#9c5a14">1.2.3: call(tool, args)</text><line x1="745" y1="222" x2="721" y2="208" stroke="#9c5a14" stroke-width="2" marker-end="url(#arrow)"/><rect x="743" y="207" width="262" height="17" rx="4" fill="#ffffff" fill-opacity="0.94" stroke="#9c5a14" stroke-width="0.6"/><text x="874" y="219" text-anchor="middle" font-size="11" font-weight="700" fill="#9c5a14">1.2.4: tool.call → tool.result</text><line x1="840" y1="542" x2="864" y2="556" stroke="#315d46" stroke-width="2" marker-end="url(#arrow)"/><rect x="862" y="541" width="303" height="17" rx="4" fill="#ffffff" fill-opacity="0.94" stroke="#315d46" stroke-width="0.6"/><text x="1013.5" y="553" text-anchor="middle" font-size="11" font-weight="700" fill="#315d46">1.3: publish(assist.result / patch)</text><line x1="422" y1="495" x2="422" y2="519" stroke="#56477d" stroke-width="2" marker-end="url(#arrow)"/><rect x="432" y="499" width="212.79999999999998" height="17" rx="4" fill="#ffffff" fill-opacity="0.94" stroke="#56477d" stroke-width="0.6"/><text x="538.4" y="511" text-anchor="middle" font-size="11" font-weight="700" fill="#56477d">1.4: save(VoiceLog) [脱敏]</text><line x1="242" y1="372" x2="218" y2="372" stroke="#315d46" stroke-width="2" marker-end="url(#arrow)"/><rect x="115.4" y="350" width="229.2" height="17" rx="4" fill="#ffffff" fill-opacity="0.94" stroke="#315d46" stroke-width="0.6"/><text x="230" y="362" text-anchor="middle" font-size="11" font-weight="700" fill="#315d46">2: speaker_tts(≤60字) + SSE</text><g>
+    <rect x="60" y="690" width="1280" height="92" rx="10" fill="#fafbf9" stroke="#c8d2ca" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="74" y="719.875" text-anchor="start" font-size="12.5" font-weight="700" fill="#1e2b24">UML 协作图（通信图）阅读说明</text><text x="74" y="740.375" text-anchor="start" font-size="11.5" fill="#4c5c52">• 矩形内带下划线文本为参与交互的运行时对象实例（如 :Runtime、:Orchestrator）；实线表示对象间的结构化关联链接。</text><text x="74" y="757.875" text-anchor="start" font-size="11.5" fill="#4c5c52">• 带箭头的层次编号（1 → 1.1 → 1.2 → 1.2.1 → 1.2.3 → 1.4 → 2）严格标示一次语音/对话指令在多智能体对象拓扑中的消息传递顺序与控制流。</text>
+  </g>
+</svg>

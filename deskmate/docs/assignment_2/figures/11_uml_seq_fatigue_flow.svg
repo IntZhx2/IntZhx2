@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="900" viewBox="0 0 1420 900">
+  <defs>
+    <style>
+      text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", -apple-system, sans-serif; }
+      .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+    </style>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1b2d23" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#495a50"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#315d46"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2f5872"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#9c5a14"/>
+    </marker>
+    <marker id="openArrow" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 11 5 L 1 8.5" fill="none" stroke="#495a50" stroke-width="1.6"/>
+    </marker>
+    <marker id="hollowTri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#ffffff" stroke="#495a50" stroke-width="1.5"/>
+    </marker>
+    <marker id="diamondSolid" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 7 1.5 L 13 5 L 7 8.5 z" fill="#495a50"/>
+    </marker>
+    <marker id="diamondHollow" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 7 1.5 L 13 5 L 7 8.5 z" fill="#ffffff" stroke="#495a50" stroke-width="1.4"/>
+    </marker>
+    
+  </defs>
+  <rect width="1420" height="900" fill="#ffffff"/>
+  
+  <g>
+    <rect x="24" y="16" width="5" height="44" rx="2.5" fill="#315d46"/>
+    <text x="38" y="37" font-size="20" font-weight="700" fill="#1e2b24">图 11  UML 时序图：场景 3「无摄像头疲劳打分、渐进介入与心流顺延算法」</text>
+    <text x="38" y="57" font-size="12.5" fill="#6c7a70">对应 runtime.py / focus.py / wellbeing 接口：个人基线比对、L1→L2→L3 渐进介入及心流反向保护</text>
+    <line x1="24" y1="74" x2="1396" y2="74" stroke="#c8d2ca" stroke-width="1"/>
+  </g>
+  <g>
+    <rect x="27.5" y="95" width="145" height="46" rx="8" fill="#eef4ef" stroke="#315d46" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="100" y="111.2" text-anchor="middle" font-size="12" font-weight="700" fill="#1e2b24">Edge 监听器</text><text x="100" y="131.2" text-anchor="middle" font-size="10" fill="#4c5c52">InputMonitor/传感器</text>
+  </g><line x1="100" y1="141" x2="100" y2="845" stroke="#c8d2ca" stroke-width="1.6" stroke-dasharray="6 5"/><g>
+    <rect x="27.5" y="845" width="145" height="34" rx="6" fill="#eef4ef" stroke="#315d46" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="100" y="863.025" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e2b24">Edge 监听器</text>
+  </g><g>
+    <rect x="242" y="95" width="146" height="46" rx="8" fill="#eef4ef" stroke="#315d46" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="315" y="111.2" text-anchor="middle" font-size="12" font-weight="700" fill="#1e2b24">Runtime</text><text x="315" y="131.2" text-anchor="middle" font-size="10" fill="#4c5c52">调度与事件总线</text>
+  </g><line x1="315" y1="141" x2="315" y2="845" stroke="#c8d2ca" stroke-width="1.6" stroke-dasharray="6 5"/><g>
+    <rect x="242" y="845" width="146" height="34" rx="6" fill="#eef4ef" stroke="#315d46" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="315" y="863.025" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e2b24">Runtime</text>
+  </g><g>
+    <rect x="462.5" y="95" width="165" height="46" rx="8" fill="#fdf0f1" stroke="#8c3943" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="545" y="111.2" text-anchor="middle" font-size="12" font-weight="700" fill="#1e2b24">WellbeingEngine</text><text x="545" y="131.2" text-anchor="middle" font-size="10" fill="#4c5c52">5维打分 + 心流算法</text>
+  </g><line x1="545" y1="141" x2="545" y2="845" stroke="#c8d2ca" stroke-width="1.6" stroke-dasharray="6 5"/><g>
+    <rect x="462.5" y="845" width="165" height="34" rx="6" fill="#fdf0f1" stroke="#8c3943" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="545" y="863.025" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e2b24">WellbeingEngine</text>
+  </g><g>
+    <rect x="710" y="95" width="150" height="46" rx="8" fill="#edf3f7" stroke="#2f5872" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="785" y="111.2" text-anchor="middle" font-size="12" font-weight="700" fill="#1e2b24">FocusEngine</text><text x="785" y="131.2" text-anchor="middle" font-size="10" fill="#4c5c52">番茄状态机</text>
+  </g><line x1="785" y1="141" x2="785" y2="845" stroke="#c8d2ca" stroke-width="1.6" stroke-dasharray="6 5"/><g>
+    <rect x="710" y="845" width="150" height="34" rx="6" fill="#edf3f7" stroke="#2f5872" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="785" y="863.025" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e2b24">FocusEngine</text>
+  </g><g>
+    <rect x="940" y="95" width="150" height="46" rx="8" fill="#fff5e8" stroke="#9c5a14" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="1015" y="111.2" text-anchor="middle" font-size="12" font-weight="700" fill="#1e2b24">EdgeHub</text><text x="1015" y="131.2" text-anchor="middle" font-size="10" fill="#4c5c52">灯/音箱/空调</text>
+  </g><line x1="1015" y1="141" x2="1015" y2="845" stroke="#c8d2ca" stroke-width="1.6" stroke-dasharray="6 5"/><g>
+    <rect x="940" y="845" width="150" height="34" rx="6" fill="#fff5e8" stroke="#9c5a14" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="1015" y="863.025" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e2b24">EdgeHub</text>
+  </g><g>
+    <rect x="1160" y="95" width="150" height="46" rx="8" fill="#eef4ef" stroke="#315d46" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="1235" y="111.2" text-anchor="middle" font-size="12" font-weight="700" fill="#1e2b24">WebHub &amp; DB</text><text x="1235" y="131.2" text-anchor="middle" font-size="10" fill="#4c5c52">推送与落库</text>
+  </g><line x1="1235" y1="141" x2="1235" y2="845" stroke="#c8d2ca" stroke-width="1.6" stroke-dasharray="6 5"/><g>
+    <rect x="1160" y="845" width="150" height="34" rx="6" fill="#eef4ef" stroke="#315d46" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="1235" y="863.025" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e2b24">WebHub &amp; DB</text>
+  </g><g>
+    <line x1="100" y1="175" x2="315" y2="175" stroke="#1e2b24" stroke-width="1.6"  marker-end="url(#arrow)"/>
+    <rect x="32.75" y="155" width="349.5" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+    <text x="207.5" y="168" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e2b24">1. 每 60s 上报 pc.input_stats (无按键内容) + 室温</text>
+  </g><g>
+    <line x1="315" y1="212" x2="545" y2="212" stroke="#8c3943" stroke-width="1.6"  marker-end="url(#arrow)"/>
+    <rect x="221.25" y="192" width="417.5" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+    <text x="430" y="205" text-anchor="middle" font-size="11.5" font-weight="600" fill="#8c3943">2. on_minute_stats(stat, focus_state, env_temp)</text>
+  </g><g>
+      <path d="M 545 244 L 599 244 L 599 270 L 545 270" fill="none" stroke="#8c3943" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <rect x="605" y="246" width="313" height="20" rx="4" fill="#ffffff"/>
+      <text x="611" y="260" font-size="11.5" font-weight="600" fill="#8c3943">3. 查个人7天中位数基线 → 计算 5 维疲劳分 (0~100)</text>
+    </g><g>
+    <rect x="250" y="305" width="1080" height="260" rx="6" fill="none" stroke="#8c3943" stroke-width="1.4" stroke-dasharray="5 3"/>
+    <path d="M 250 305 L 306 305 L 296 327 L 250 327 Z" fill="#8c3943"/>
+    <text x="258" y="320" font-size="11" font-weight="700" fill="#ffffff">alt</text>
+    <text x="314" y="320" font-size="11.5" font-weight="700" fill="#8c3943">渐进式分级干预状态机（带 15 分钟同级冷却防抖）</text>
+  </g><g>
+    <line x1="545" y1="344" x2="315" y2="344" stroke="#315d46" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#openArrow)"/>
+    <rect x="200" y="324" width="460" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+    <text x="430" y="337" text-anchor="middle" font-size="11.5" font-weight="600" fill="#315d46">4a. [score ≥ 40 且未在心流] 返回 action_type=&quot;lamp_breathe&quot;</text>
+  </g><g>
+    <line x1="315" y1="376" x2="1015" y2="376" stroke="#315d46" stroke-width="1.6"  marker-end="url(#arrow)"/>
+    <rect x="439.25" y="356" width="451.5" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+    <text x="665" y="369" text-anchor="middle" font-size="11.5" font-weight="600" fill="#315d46">lamp_effect(effect=&quot;breathe&quot;, duration_s=10) 无声物理提示</text>
+  </g><line x1="250" y1="398" x2="1330" y2="398" stroke="#8c3943" stroke-width="1" stroke-dasharray="4 3"/><g>
+    <line x1="545" y1="428" x2="315" y2="428" stroke="#9c5a14" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#openArrow)"/>
+    <rect x="149" y="408" width="562" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+    <text x="430" y="421" text-anchor="middle" font-size="11.5" font-weight="600" fill="#9c5a14">4b. [score ≥ 55 或 L1 持续 10min] 返回 voice_care (qwen-turbo 生成≤40字)</text>
+  </g><g>
+    <line x1="315" y1="460" x2="1015" y2="460" stroke="#9c5a14" stroke-width="1.6"  marker-end="url(#arrow)"/>
+    <rect x="426.5" y="440" width="477" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+    <text x="665" y="453" text-anchor="middle" font-size="11.5" font-weight="600" fill="#9c5a14">speaker_tts(&quot;房间有点闷，要调低一度吗？&quot;) + voice_expect_reply(30s)</text>
+  </g><g>
+    <line x1="100" y1="492" x2="315" y2="492" stroke="#9c5a14" stroke-width="1.6"  marker-end="url(#arrow)"/>
+    <rect x="24.25" y="472" width="366.5" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+    <text x="207.5" y="485" text-anchor="middle" font-size="11.5" font-weight="600" fill="#9c5a14">用户在 30s 内回答 &quot;好&quot; → ac_set(temperature - 1)</text>
+  </g><line x1="250" y1="510" x2="1330" y2="510" stroke="#8c3943" stroke-width="1" stroke-dasharray="4 3"/><g>
+    <line x1="545" y1="542" x2="315" y2="542" stroke="#8c3943" stroke-width="1.6"  marker-end="url(#arrow)"/>
+    <rect x="136.25" y="522" width="587.5" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+    <text x="430" y="535" text-anchor="middle" font-size="11.5" font-weight="600" fill="#8c3943">4c. [score ≥ 75] 返回 force_break → 切 short_break + rest_overlay + 暖光</text>
+  </g><g>
+    <rect x="250" y="585" width="1080" height="175" rx="6" fill="none" stroke="#56477d" stroke-width="1.4" stroke-dasharray="5 3"/>
+    <path d="M 250 585 L 306 585 L 296 607 L 250 607 Z" fill="#56477d"/>
+    <text x="258" y="600" font-size="11" font-weight="700" fill="#ffffff">alt</text>
+    <text x="314" y="600" font-size="11.5" font-weight="700" fill="#56477d">番茄钟到点：心流保护判定 (focus_state == focusing 且 remaining == 0)</text>
+  </g><g>
+    <line x1="785" y1="626" x2="545" y2="626" stroke="#56477d" stroke-width="1.6"  marker-end="url(#arrow)"/>
+    <rect x="507.25" y="606" width="315.5" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+    <text x="665" y="619" text-anchor="middle" font-size="11.5" font-weight="600" fill="#56477d">5. check_flow_extension(session_id)</text>
+  </g><g>
+    <line x1="545" y1="662" x2="785" y2="662" stroke="#56477d" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#openArrow)"/>
+    <rect x="477.5" y="642" width="375" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+    <text x="665" y="655" text-anchor="middle" font-size="11.5" font-weight="600" fill="#56477d">6. [近10m活动率 ≥ 基线×1.1 且 ≤L1 且 次数&lt;2] 返回 True</text>
+  </g><g>
+    <line x1="785" y1="698" x2="1015" y2="698" stroke="#315d46" stroke-width="1.6"  marker-end="url(#arrow)"/>
+    <rect x="772" y="678" width="256" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+    <text x="900" y="691" text-anchor="middle" font-size="11.5" font-weight="600" fill="#315d46">7. 顺延 10 分钟，触发一次轻呼吸灯 (不打断思路)</text>
+  </g><g>
+    <line x1="785" y1="736" x2="1235" y2="736" stroke="#2f5872" stroke-width="1.6"  marker-end="url(#arrow)"/>
+    <rect x="788.5" y="716" width="443" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+    <text x="1010" y="729" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2f5872">8. 持久化 flow_extensions+1 &amp; 推送 state.patch(&quot;心流保护中&quot;)</text>
+  </g><g>
+    <line x1="545" y1="800" x2="1235" y2="800" stroke="#1e2b24" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#openArrow)"/>
+    <rect x="681.25" y="780" width="417.5" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+    <text x="890" y="793" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e2b24">9. 记录 InputMinute / FatigueEvent 至 SQLite 供日报分析</text>
+  </g>
+</svg>

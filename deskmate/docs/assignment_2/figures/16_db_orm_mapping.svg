@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="820" viewBox="0 0 1440 820">
+  <defs>
+    <style>
+      text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", -apple-system, sans-serif; }
+      .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+    </style>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1b2d23" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#495a50"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#315d46"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2f5872"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#9c5a14"/>
+    </marker>
+    <marker id="openArrow" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 11 5 L 1 8.5" fill="none" stroke="#495a50" stroke-width="1.6"/>
+    </marker>
+    <marker id="hollowTri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#ffffff" stroke="#495a50" stroke-width="1.5"/>
+    </marker>
+    <marker id="diamondSolid" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 7 1.5 L 13 5 L 7 8.5 z" fill="#495a50"/>
+    </marker>
+    <marker id="diamondHollow" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 7 1.5 L 13 5 L 7 8.5 z" fill="#ffffff" stroke="#495a50" stroke-width="1.4"/>
+    </marker>
+    
+  </defs>
+  <rect width="1440" height="820" fill="#ffffff"/>
+  
+  <g>
+    <rect x="24" y="16" width="5" height="44" rx="2.5" fill="#315d46"/>
+    <text x="38" y="37" font-size="20" font-weight="700" fill="#1e2b24">图 16  对象关系映射（ORM）与隐私数据分级存储架构图</text>
+    <text x="38" y="57" font-size="12.5" fill="#6c7a70">展示 Python SQLModel 实体类 ↔ SQLAlchemy JSON/外键映射 ↔ SQLite 物理表及内存零落盘红线</text>
+    <line x1="24" y1="74" x2="1416" y2="74" stroke="#c8d2ca" stroke-width="1"/>
+  </g>
+  <g>
+    <rect x="40" y="102" width="410" height="685" rx="12" fill="#eef4ef" stroke="#799c87" stroke-width="1.4" />
+    <rect x="52" y="91" width="396" height="22" rx="6" fill="#ffffff" stroke="#799c87" stroke-width="1"/>
+    <text x="64" y="106" font-size="12" font-weight="700" fill="#315d46">第 1 层：API 契约校验 &amp; Python ORM 实体类</text>
+  </g><g>
+    <rect x="515" y="102" width="410" height="685" rx="12" fill="#edf3f7" stroke="#6f93aa" stroke-width="1.4" />
+    <rect x="527" y="91" width="276" height="22" rx="6" fill="#ffffff" stroke="#6f93aa" stroke-width="1"/>
+    <text x="539" y="106" font-size="12" font-weight="700" fill="#315d46">第 2 层：ORM 映射桥 &amp; 序列化规则</text>
+  </g><g>
+    <rect x="990" y="102" width="410" height="685" rx="12" fill="#fff5e8" stroke="#d69f5c" stroke-width="1.4" />
+    <rect x="1002" y="91" width="420" height="22" rx="6" fill="#ffffff" stroke="#d69f5c" stroke-width="1"/>
+    <text x="1014" y="106" font-size="12" font-weight="700" fill="#315d46">第 3 层：SQLite / PostgreSQL 物理表与内存态</text>
+  </g><g>
+    <rect x="60" y="145" width="370" height="98" rx="10" fill="#ffffff" stroke="#799c87" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="245" y="178.375" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e2b24">User / UserSettings</text><text x="245" y="198.875" text-anchor="middle" font-size="11" fill="#4c5c52">app/db.py (SQLModel, table=True)</text><text x="245" y="215.875" text-anchor="middle" font-size="11" fill="#4c5c52">id, username, password_hash, values</text>
+  </g><g>
+    <rect x="535" y="145" width="370" height="98" rx="10" fill="#ffffff" stroke="#6f93aa" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="720" y="178.2" text-anchor="middle" font-size="12" font-weight="700" fill="#1e2b24">PBKDF2 26万轮加盐 · 写前 StrictModel</text><text x="720" y="198.2" text-anchor="middle" font-size="11" fill="#4c5c52">values: dict ↔ Column(JSON)</text><text x="720" y="215.2" text-anchor="middle" font-size="11" fill="#4c5c52">对外响应排除 password_hash</text>
+  </g><g>
+    <rect x="1010" y="145" width="370" height="98" rx="10" fill="#ffffff" stroke="#d69f5c" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="1195" y="178.375" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e2b24">user / usersettings 表</text><text x="1195" y="198.875" text-anchor="middle" font-size="11" fill="#4c5c52">UK(username) · PK/FK(user_id)</text><text x="1195" y="215.875" text-anchor="middle" font-size="11" fill="#4c5c52">启动幂等预置 admin &amp; demo 隔离</text>
+  </g><g><path d="M 430 194 L 535 194" fill="none" stroke="#315d46" stroke-width="1.6"  marker-end="url(#arrow)" /></g><g><path d="M 905 194 L 1010 194" fill="none" stroke="#2f5872" stroke-width="1.6"  marker-end="url(#arrow)" /></g><g>
+    <rect x="60" y="262" width="370" height="108" rx="10" fill="#ffffff" stroke="#799c87" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="245" y="300.375" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e2b24">WorkspaceProfile</text><text x="245" y="320.875" text-anchor="middle" font-size="11" fill="#4c5c52">app/db.py + schemas/contracts.py</text><text x="245" y="337.875" text-anchor="middle" font-size="11" fill="#4c5c52">aliases, lamp, ac, items, custom_layout</text>
+  </g><g>
+    <rect x="535" y="262" width="370" height="108" rx="10" fill="#ffffff" stroke="#6f93aa" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="720" y="300.2" text-anchor="middle" font-size="12" font-weight="700" fill="#1e2b24">list[str] / dict ↔ Column(JSON)</text><text x="720" y="320.2" text-anchor="middle" font-size="11" fill="#4c5c52">WorkspaceIn 校验 URL 与字段范围</text><text x="720" y="337.2" text-anchor="middle" font-size="11" fill="#4c5c52">响应 exclude={&quot;user_id&quot;} 租户隔离</text>
+  </g><g>
+    <rect x="1010" y="262" width="370" height="108" rx="10" fill="#ffffff" stroke="#d69f5c" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="1195" y="300.375" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e2b24">workspaceprofile 表</text><text x="1195" y="320.875" text-anchor="middle" font-size="11" fill="#4c5c52">INDEX(user_id) · 预置默认工作台</text><text x="1195" y="337.875" text-anchor="middle" font-size="11" fill="#4c5c52">消除多对多子表 Join 开销</text>
+  </g><g><path d="M 430 316 L 535 316" fill="none" stroke="#315d46" stroke-width="1.6"  marker-end="url(#arrow)" /></g><g><path d="M 905 316 L 1010 316" fill="none" stroke="#2f5872" stroke-width="1.6"  marker-end="url(#arrow)" /></g><g>
+    <rect x="60" y="388" width="370" height="108" rx="10" fill="#ffffff" stroke="#799c87" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="245" y="426.375" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e2b24">FocusSession &amp; FocusCheckpoint</text><text x="245" y="446.875" text-anchor="middle" font-size="11" fill="#4c5c52">app/db.py + engine/focus.py</text><text x="245" y="463.875" text-anchor="middle" font-size="11" fill="#4c5c52">started_at(UTC), focus_seconds, state</text>
+  </g><g>
+    <rect x="535" y="388" width="370" height="108" rx="10" fill="#ffffff" stroke="#6f93aa" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="720" y="426.2" text-anchor="middle" font-size="12" font-weight="700" fill="#1e2b24">整数微秒累计防误差 · 时区转换</text><text x="720" y="446.2" text-anchor="middle" font-size="11" fill="#4c5c52">FocusCheckpoint.state ↔ JSON</text><text x="720" y="463.2" text-anchor="middle" font-size="11" fill="#4c5c52">重启恢复自动置为 paused 保守态</text>
+  </g><g>
+    <rect x="1010" y="388" width="370" height="108" rx="10" fill="#ffffff" stroke="#d69f5c" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="1195" y="426.375" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e2b24">focussession / focuscheckpoint 表</text><text x="1195" y="446.875" text-anchor="middle" font-size="11" fill="#4c5c52">INDEX(user_id) · PK(user_id)</text><text x="1195" y="463.875" text-anchor="middle" font-size="11" fill="#4c5c52">跨本地午夜自动清零今日累计</text>
+  </g><g><path d="M 430 442 L 535 442" fill="none" stroke="#315d46" stroke-width="1.6"  marker-end="url(#arrow)" /></g><g><path d="M 905 442 L 1010 442" fill="none" stroke="#2f5872" stroke-width="1.6"  marker-end="url(#arrow)" /></g><g>
+    <rect x="60" y="514" width="370" height="108" rx="10" fill="#ffffff" stroke="#799c87" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="245" y="552.375" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e2b24">VoiceLog &amp; Wellbeing v2 实体</text><text x="245" y="572.875" text-anchor="middle" font-size="11" fill="#4c5c52">VoiceLog / InputMinute / DailyReport</text><text x="245" y="589.875" text-anchor="middle" font-size="11" fill="#4c5c52">trace, reasons, stats, ai_comment</text>
+  </g><g>
+    <rect x="535" y="514" width="370" height="108" rx="10" fill="#ffffff" stroke="#6f93aa" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="720" y="552.2" text-anchor="middle" font-size="12" font-weight="700" fill="#1e2b24">Runtime.trace() 自动脱敏剪贴板/图片</text><text x="720" y="572.2" text-anchor="middle" font-size="11" fill="#4c5c52">stats/trace ↔ Column(JSON)</text><text x="720" y="589.2" text-anchor="middle" font-size="11" fill="#4c5c52">SchemaVersion 版本显式迁移防降级</text>
+  </g><g>
+    <rect x="1010" y="514" width="370" height="108" rx="10" fill="#ffffff" stroke="#d69f5c" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="1195" y="552.375" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e2b24">voicelog + 5 张 v2 扩展表</text><text x="1195" y="572.875" text-anchor="middle" font-size="11" fill="#4c5c52">INDEX(user_id) · UK(day)</text><text x="1195" y="589.875" text-anchor="middle" font-size="11" fill="#4c5c52">每小时清理 &gt;30 天 VoiceLog</text>
+  </g><g><path d="M 430 568 L 535 568" fill="none" stroke="#315d46" stroke-width="1.6"  marker-end="url(#arrow)" /></g><g><path d="M 905 568 L 1010 568" fill="none" stroke="#2f5872" stroke-width="1.6"  marker-end="url(#arrow)" /></g><g>
+    <rect x="60" y="640" width="370" height="122" rx="10" fill="#ffffff" stroke="#8c3943" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="245" y="685.375" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e2b24">非持久化运行时状态对象</text><text x="245" y="705.875" text-anchor="middle" font-size="11" fill="#4c5c52">StateStore (devices/presence/focus/fatigue)</text><text x="245" y="722.875" text-anchor="middle" font-size="11" fill="#4c5c52">截图 image_b64 · 键盘击键实时计数</text>
+  </g><g>
+    <rect x="535" y="640" width="370" height="122" rx="10" fill="#ffffff" stroke="#8c3943" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="720" y="685.2" text-anchor="middle" font-size="12" font-weight="700" fill="#1e2b24">严格禁止落库（隐私与安全红线）</text><text x="720" y="705.2" text-anchor="middle" font-size="11" fill="#4c5c52">仅驻留进程内存 · 200ms 增量推 Web</text><text x="720" y="722.2" text-anchor="middle" font-size="11" fill="#4c5c52">分析完毕 finally: image.clear()</text>
+  </g><g>
+    <rect x="1010" y="640" width="370" height="122" rx="10" fill="#fdf0f1" stroke="#8c3943" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="1195" y="685.375" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e2b24">进程内存 + 显式禁存清单</text><text x="1195" y="705.875" text-anchor="middle" font-size="11" fill="#4c5c52">✗ 禁用摄像头画面  ✗ 禁存按键字符</text><text x="1195" y="722.875" text-anchor="middle" font-size="11" fill="#4c5c52">✗ 禁存截图文件  ✗ 禁存完整窗口标题</text>
+  </g><g><path d="M 430 701 L 535 701" fill="none" stroke="#8c3943" stroke-width="1.6"  marker-end="url(#arrow)" /></g><g><path d="M 905 701 L 1010 701" fill="none" stroke="#8c3943" stroke-width="1.6"  marker-end="url(#arrow)" /></g>
+</svg>

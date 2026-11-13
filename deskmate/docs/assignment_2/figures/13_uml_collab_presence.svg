@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="760" viewBox="0 0 1360 760">
+  <defs>
+    <style>
+      text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", -apple-system, sans-serif; }
+      .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+    </style>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1b2d23" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#495a50"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#315d46"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2f5872"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#9c5a14"/>
+    </marker>
+    <marker id="openArrow" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 11 5 L 1 8.5" fill="none" stroke="#495a50" stroke-width="1.6"/>
+    </marker>
+    <marker id="hollowTri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#ffffff" stroke="#495a50" stroke-width="1.5"/>
+    </marker>
+    <marker id="diamondSolid" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 7 1.5 L 13 5 L 7 8.5 z" fill="#495a50"/>
+    </marker>
+    <marker id="diamondHollow" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 1 5 L 7 1.5 L 13 5 L 7 8.5 z" fill="#ffffff" stroke="#495a50" stroke-width="1.4"/>
+    </marker>
+    
+  </defs>
+  <rect width="1360" height="760" fill="#ffffff"/>
+  
+  <g>
+    <rect x="24" y="16" width="5" height="44" rx="2.5" fill="#315d46"/>
+    <text x="38" y="37" font-size="20" font-weight="700" fill="#1e2b24">图 13  UML 协作图 B：在座感知、健康判定与级联节能对象协作</text>
+    <text x="38" y="57" font-size="12.5" fill="#6c7a70">展示后端引擎层与通信枢纽层在状态感知、离座暂停及硬件节能中的消息协同关系</text>
+    <line x1="24" y1="74" x2="1336" y2="74" stroke="#c8d2ca" stroke-width="1"/>
+  </g>
+  <g filter="url(#cardShadow)">
+    <rect x="60" y="200" width="195" height="54" rx="8" fill="#fff5e8" stroke="#9c5a14" stroke-width="1.6"/>
+    <text x="157.5" y="222" text-anchor="middle" font-size="12.5" font-weight="700" text-decoration="underline" fill="#1e2b24">:InputActivityMonitor</text>
+    <text x="157.5" y="239" text-anchor="middle" font-size="10.5" fill="#6c7a70">键鼠计数 &amp; 锁屏感知</text>
+  </g><g filter="url(#cardShadow)">
+    <rect x="60" y="450" width="195" height="54" rx="8" fill="#fff5e8" stroke="#9c5a14" stroke-width="1.6"/>
+    <text x="157.5" y="472" text-anchor="middle" font-size="12.5" font-weight="700" text-decoration="underline" fill="#1e2b24">:Motion / Climate</text>
+    <text x="157.5" y="489" text-anchor="middle" font-size="10.5" fill="#6c7a70">人体移动 &amp; 温湿度</text>
+  </g><g filter="url(#cardShadow)">
+    <rect x="370" y="325" width="185" height="54" rx="8" fill="#eef4ef" stroke="#315d46" stroke-width="1.6"/>
+    <text x="462.5" y="347" text-anchor="middle" font-size="12.5" font-weight="700" text-decoration="underline" fill="#1e2b24">:Runtime</text>
+    <text x="462.5" y="364" text-anchor="middle" font-size="10.5" fill="#6c7a70">调度循环 (1s tick)</text>
+  </g><g filter="url(#cardShadow)">
+    <rect x="680" y="150" width="195" height="54" rx="8" fill="#edf3f7" stroke="#2f5872" stroke-width="1.6"/>
+    <text x="777.5" y="172" text-anchor="middle" font-size="12.5" font-weight="700" text-decoration="underline" fill="#1e2b24">:PresenceEngine</text>
+    <text x="777.5" y="189" text-anchor="middle" font-size="10.5" fill="#6c7a70">在座融合与离座阶梯</text>
+  </g><g filter="url(#cardShadow)">
+    <rect x="680" y="330" width="195" height="54" rx="8" fill="#edf3f7" stroke="#2f5872" stroke-width="1.6"/>
+    <text x="777.5" y="352" text-anchor="middle" font-size="12.5" font-weight="700" text-decoration="underline" fill="#1e2b24">:FocusEngine</text>
+    <text x="777.5" y="369" text-anchor="middle" font-size="10.5" fill="#6c7a70">计时暂停 / 恢复 / 顺延</text>
+  </g><g filter="url(#cardShadow)">
+    <rect x="680" y="510" width="195" height="54" rx="8" fill="#fdf0f1" stroke="#8c3943" stroke-width="1.6"/>
+    <text x="777.5" y="532" text-anchor="middle" font-size="12.5" font-weight="700" text-decoration="underline" fill="#1e2b24">:IWellbeingEngine</text>
+    <text x="777.5" y="549" text-anchor="middle" font-size="10.5" fill="#6c7a70">疲劳评分 &amp; 重置状态</text>
+  </g><g filter="url(#cardShadow)">
+    <rect x="1030" y="220" width="205" height="54" rx="8" fill="#f2eff9" stroke="#56477d" stroke-width="1.6"/>
+    <text x="1132.5" y="242" text-anchor="middle" font-size="12.5" font-weight="700" text-decoration="underline" fill="#1e2b24">:StateStore &amp; WebHub</text>
+    <text x="1132.5" y="259" text-anchor="middle" font-size="10.5" fill="#6c7a70">快照与增量广播</text>
+  </g><g filter="url(#cardShadow)">
+    <rect x="1030" y="440" width="205" height="54" rx="8" fill="#fff5e8" stroke="#9c5a14" stroke-width="1.6"/>
+    <text x="1132.5" y="462" text-anchor="middle" font-size="12.5" font-weight="700" text-decoration="underline" fill="#1e2b24">:EdgeHub</text>
+    <text x="1132.5" y="479" text-anchor="middle" font-size="10.5" fill="#6c7a70">伴眠/关灯/关空调</text>
+  </g><path d="M 255 227 L 370 340" fill="none" stroke="#495a50" stroke-width="1.4"/><path d="M 255 477 L 370 365" fill="none" stroke="#495a50" stroke-width="1.4"/><path d="M 555 340 L 680 177" fill="none" stroke="#495a50" stroke-width="1.4"/><path d="M 555 355 L 680 355" fill="none" stroke="#495a50" stroke-width="1.4"/><path d="M 555 370 L 680 537" fill="none" stroke="#495a50" stroke-width="1.4"/><path d="M 875 177 L 1030 240" fill="none" stroke="#495a50" stroke-width="1.4"/><path d="M 875 195 L 1030 455" fill="none" stroke="#495a50" stroke-width="1.4"/><path d="M 875 355 L 1030 255" fill="none" stroke="#495a50" stroke-width="1.4"/><path d="M 777 204 L 777 330" fill="none" stroke="#495a50" stroke-width="1.4"/><path d="M 777 384 L 777 510" fill="none" stroke="#495a50" stroke-width="1.4"/><line x1="270" y1="255" x2="294" y2="279" stroke="#9c5a14" stroke-width="2" marker-end="url(#arrow)"/><rect x="118" y="243" width="328" height="17" rx="4" fill="#ffffff" fill-opacity="0.95" stroke="#9c5a14" stroke-width="0.6"/><text x="282" y="255" text-anchor="middle" font-size="11" font-weight="700" fill="#9c5a14">1a: pc.session(locked) / pc.input_stats</text><line x1="275" y1="440" x2="299" y2="418" stroke="#9c5a14" stroke-width="2" marker-end="url(#arrow)"/><rect x="151" y="405" width="272" height="17" rx="4" fill="#ffffff" fill-opacity="0.95" stroke="#9c5a14" stroke-width="0.6"/><text x="287" y="417" text-anchor="middle" font-size="11" font-weight="700" fill="#9c5a14">1b: device.state(motion/climate)</text><line x1="560" y1="248" x2="582" y2="228" stroke="#2f5872" stroke-width="2" marker-end="url(#arrow)"/><rect x="463" y="214" width="216" height="17" rx="4" fill="#ffffff" fill-opacity="0.95" stroke="#2f5872" stroke-width="0.6"/><text x="571" y="226" text-anchor="middle" font-size="11" font-weight="700" fill="#2f5872">2: presence.tick() [每秒调度]</text><line x1="788" y1="260" x2="788" y2="284" stroke="#2f5872" stroke-width="2" marker-end="url(#arrow)"/><rect x="648" y="248" width="280" height="17" rx="4" fill="#ffffff" fill-opacity="0.95" stroke="#2f5872" stroke-width="0.6"/><text x="788" y="260" text-anchor="middle" font-size="11" font-weight="700" fill="#2f5872">2.1: [离座] pause() / [回座] resume()</text><line x1="788" y1="432" x2="788" y2="456" stroke="#8c3943" stroke-width="2" marker-end="url(#arrow)"/><rect x="600" y="420" width="376" height="17" rx="4" fill="#ffffff" fill-opacity="0.95" stroke="#8c3943" stroke-width="0.6"/><text x="788" y="432" text-anchor="middle" font-size="11" font-weight="700" fill="#8c3943">2.2: on_user_left(locked) / on_minute_stats()</text><line x1="965" y1="192" x2="989" y2="202" stroke="#56477d" stroke-width="2" marker-end="url(#arrow)"/><rect x="837" y="173" width="280" height="17" rx="4" fill="#ffffff" fill-opacity="0.95" stroke="#56477d" stroke-width="0.6"/><text x="977" y="185" text-anchor="middle" font-size="11" font-weight="700" fill="#56477d">2.3: store.update(presence/focus)</text><line x1="970" y1="382" x2="994" y2="406" stroke="#9c5a14" stroke-width="2" marker-end="url(#arrow)"/><rect x="826" y="370" width="312" height="17" rx="4" fill="#ffffff" fill-opacity="0.95" stroke="#9c5a14" stroke-width="0.6"/><text x="982" y="382" text-anchor="middle" font-size="11" font-weight="700" fill="#9c5a14">2.4: call(sleep_lamp/plug_off/ac_off)</text><line x1="965" y1="300" x2="989" y2="288" stroke="#315d46" stroke-width="2" marker-end="url(#arrow)"/><rect x="861" y="270" width="232" height="17" rx="4" fill="#ffffff" fill-opacity="0.95" stroke="#315d46" stroke-width="0.6"/><text x="977" y="282" text-anchor="middle" font-size="11" font-weight="700" fill="#315d46">3: state.patch (200ms 节流推送)</text><g>
+    <rect x="60" y="620" width="1200" height="86" rx="10" fill="#fafbf9" stroke="#c8d2ca" stroke-width="1.5"  filter="url(#cardShadow)"/>
+    
+    <text x="74" y="646.875" text-anchor="start" font-size="12.5" font-weight="700" fill="#1e2b24">关键协作约束说明</text><text x="74" y="667.375" text-anchor="start" font-size="11.5" fill="#4c5c52">• PresenceEngine 是唯一决策离座与回座阶梯的控制对象：检测到锁屏立即发 2.1 pause() 与 2.4 sleep_lamp；失败的设备动作写入 completed 集合外的重试队列。</text><text x="74" y="684.875" text-anchor="start" font-size="11.5" fill="#4c5c52">• FocusEngine 与 IWellbeingEngine 通过抽象接口解耦，确保健康模块未接入或异常时仍可保持正常的番茄计时与节能控制。</text>
+  </g>
+</svg>

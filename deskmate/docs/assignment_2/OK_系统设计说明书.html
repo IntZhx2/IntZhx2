@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<title>OK_系统设计说明书</title>
+<style>
+  @page {
+    size: A4;
+    margin: 20mm 16mm 20mm 16mm;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+    color: #1d2621;
+    font-size: 9.8pt;
+    line-height: 1.65;
+    margin: 0;
+  }
+  .cover {
+    min-height: 248mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 18mm 10mm 10mm;
+    border-top: 6px solid #315d46;
+    page-break-after: always;
+  }
+  .cover-top { display: flex; justify-content: space-between; font-size: 9.5pt; color: #58655c; border-bottom: 1px solid #d7e0d9; padding-bottom: 4mm; }
+  .cover-main { margin: 22mm 0; }
+  .cover-kicker { font-size: 10pt; letter-spacing: 1.5px; color: #315d46; font-weight: 700; margin-bottom: 5mm; }
+  .cover-title { font-size: 26pt; font-weight: 800; line-height: 1.3; color: #16221b; margin: 0 0 6mm; }
+  .cover-sub { font-size: 12pt; color: #4d5b52; line-height: 1.6; max-width: 150mm; }
+  .cover-meta { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin-top: 10mm; }
+  .cover-meta th, .cover-meta td { border: 0.6pt solid #cfd8d1; padding: 3mm 4mm; text-align: left; }
+  .cover-meta th { background: #eef4ef; width: 32%; color: #214231; font-weight: 700; }
+  .cover-foot { text-align: center; font-size: 9pt; color: #6c7a70; border-top: 1px solid #d7e0d9; padding-top: 4mm; }
+
+  .toc-page { page-break-after: always; }
+  .toc-title { font-size: 16pt; font-weight: 700; color: #214231; border-bottom: 2px solid #315d46; padding-bottom: 2.5mm; margin: 0 0 5mm; }
+  .toc-item { line-height: 1.75; }
+  .toc-l2 { font-weight: 700; font-size: 10pt; margin-top: 2mm; color: #1d2621; }
+  .toc-l3 { padding-left: 6mm; font-size: 9.2pt; color: #4c5c52; }
+  .toc-item a { color: inherit; text-decoration: none; }
+
+  h1 { display: none; }
+  h2 {
+    font-size: 15pt; font-weight: 700; color: #1c3a2a;
+    border-bottom: 1.5pt solid #315d46; padding-bottom: 2mm; margin: 8mm 0 4mm;
+    break-after: avoid;
+  }
+  h2.chapter-start { page-break-before: always; margin-top: 0; }
+  h3 { font-size: 12pt; font-weight: 700; color: #244736; margin: 5mm 0 2.5mm; break-after: avoid; }
+  h4 { font-size: 10.5pt; font-weight: 700; color: #2f5872; margin: 4mm 0 2mm; break-after: avoid; }
+  p { margin: 0 0 2.8mm; orphans: 3; widows: 3; text-align: justify; }
+  ul, ol { margin: 1.5mm 0 3.5mm; padding-left: 6.5mm; }
+  li { margin-bottom: 1.2mm; }
+  blockquote {
+    margin: 3mm 0; padding: 2.5mm 4mm; background: #f3f7f4;
+    border-left: 3pt solid #315d46; font-size: 9.2pt; color: #36453c; break-inside: avoid;
+  }
+  blockquote p { margin: 0 0 1mm; }
+  table { border-collapse: collapse; width: 100%; font-size: 8.6pt; margin: 3mm 0 5mm; table-layout: auto; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  th, td { border: 0.5pt solid #cfd8d1; padding: 1.8mm 2.3mm; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+  th { background: #eaf1ec; color: #1c3a2a; font-weight: 700; }
+  code { font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 8.4pt; background: #f1f4f1; padding: 0.3mm 1mm; border-radius: 2pt; overflow-wrap: anywhere; }
+  .code-wrap { margin: 3mm 0 4.5mm; border: 0.6pt solid #d4ddd6; border-radius: 4pt; overflow: hidden; break-inside: avoid; }
+  .code-lang { background: #eef3ef; color: #315d46; font-size: 7.8pt; font-weight: 700; padding: 1mm 3mm; border-bottom: 0.5pt solid #d4ddd6; text-transform: uppercase; }
+  pre { margin: 0; padding: 2.8mm 3.2mm; background: #fafbfa; font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 7.8pt; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+  pre code { background: none; padding: 0; }
+  figure { margin: 4mm 0 5mm; text-align: center; break-inside: avoid; }
+  figure img { max-width: 100%; max-height: 185mm; width: auto; height: auto; border: 0.5pt solid #dce3dd; border-radius: 4pt; background: #fff; }
+  figcaption { font-size: 8.8pt; color: #4c5c52; font-weight: 600; margin-top: 2mm; }
+  hr { border: none; border-top: 0.6pt solid #dce3dd; margin: 4mm 0; }
+  a { color: #2f5872; text-decoration: none; }
+  .page-break { page-break-after: always; }
+</style>
+</head>
+<body>
+  <section class="cover">
+    <div class="cover-top">
+      <span>广东工业大学计算机学院 · 2024 级软件工程</span>
+      <span>文档编号：DM-SDD-001 · 版本 V1.0</span>
+    </div>
+    <div class="cover-main">
+      <div class="cover-kicker">DESKMATE 桌伴智能桌面助手 · GB/T 8567-2006 规范文档</div>
+      <h1 style="display:block;" class="cover-title">OK_系统设计说明书</h1>
+      <p class="cover-sub">DeskMate 桌伴桌面智能体系统概要设计与原型架构说明书（含 UML 用例/活动/类/时序/协作建模与接口契约规范）</p>
+      <table class="cover-meta">
+        <tr><th>项目名称</th><td>DeskMate 桌伴（Desktop OS Copilot）</td></tr>
+        <tr><th>团队名称</th><td>OK 团队</td></tr>
+        <tr><th>团队成员</th><td>赵海翔（3124004113 · 硬件与边缘端）<br/>何卓文（3124004132 · 前端与健康算法）<br/>吴与同（3124004108 · 后端平台与多智能体）</td></tr>
+        <tr><th>编制依据</th><td>GB/T 8567-2006《计算机软件文档编制规范》、PRD v0.2、ARCHITECTURE v0.2、CONTRACTS v2</td></tr>
+        <tr><th>编制日期</th><td>2026 年 11 月 19 日</td></tr>
+      </table>
+    </div>
+    <div class="cover-foot">OK 团队 · 课程项目设计文档 · 仓库地址：github.com/IntZhx2/IntZhx2/tree/main/deskmate</div>
+  </section>
+  <section class="toc-page">
+    <div class="toc-title">目 录</div>
+    <div class="toc-item toc-l2"><a href="#sec-1">文档控制与修订记录</a></div>
+<div class="toc-item toc-l2"><a href="#sec-2">1 引言</a></div>
+<div class="toc-item toc-l3"><a href="#sec-3">1.1 编写目的</a></div>
+<div class="toc-item toc-l3"><a href="#sec-4">1.2 项目背景与系统范围</a></div>
+<div class="toc-item toc-l3"><a href="#sec-5">1.3 术语与缩略语定义</a></div>
+<div class="toc-item toc-l3"><a href="#sec-6">1.4 参考资料与冲突裁决原则</a></div>
+<div class="toc-item toc-l2"><a href="#sec-7">2 总体设计（L1 系统架构层）</a></div>
+<div class="toc-item toc-l3"><a href="#sec-8">2.1 需求规定与功能追踪矩阵</a></div>
+<div class="toc-item toc-l3"><a href="#sec-9">2.2 功能架构思维导图</a></div>
+<div class="toc-item toc-l3"><a href="#sec-10">2.3 六层总体软件架构</a></div>
+<div class="toc-item toc-l3"><a href="#sec-11">2.4 云边协同部署与硬件物理连接设计</a></div>
+<div class="toc-item toc-l3"><a href="#sec-12">2.5 运行环境与外部依赖约束</a></div>
+<div class="toc-item toc-l2"><a href="#sec-13">3 系统 UML 建模设计（L2 逻辑与行为层）</a></div>
+<div class="toc-item toc-l3"><a href="#sec-14">3.1 用例建模（需求分析视图）</a></div>
+<div class="toc-item toc-l3"><a href="#sec-15">3.2 业务流程活动建模（UML 泳道活动图）</a></div>
+<div class="toc-item toc-l3"><a href="#sec-16">3.3 系统静态结构与类设计（UML 类图）</a></div>
+<div class="toc-item toc-l3"><a href="#sec-17">3.4 重要算法模块动态时序设计（UML 时序图）</a></div>
+<div class="toc-item toc-l3"><a href="#sec-18">3.5 对象协作关系设计（UML 通信/协作图）</a></div>
+<div class="toc-item toc-l3"><a href="#sec-19">3.6 核心状态机设计</a></div>
+<div class="toc-item toc-l2"><a href="#sec-20">4 子系统与模块分层详细设计（L3 组件层）</a></div>
+<div class="toc-item toc-l3"><a href="#sec-21">4.1 后端平台子系统 (`backend/app/`)</a></div>
+<div class="toc-item toc-l3"><a href="#sec-22">4.2 Windows 边缘端子系统 (`edge/deskmate_edge/`)</a></div>
+<div class="toc-item toc-l3"><a href="#sec-23">4.3 健康算法与复盘子系统 (`backend/app/wellbeing/`)</a></div>
+<div class="toc-item toc-l3"><a href="#sec-24">4.4 前台 Web 控制台与后台管理原型设计</a></div>
+<div class="toc-item toc-l2"><a href="#sec-25">5 接口设计（L4 契约层）</a></div>
+<div class="toc-item toc-l3"><a href="#sec-26">5.1 WebSocket 双向信封协议（契约 v2）</a></div>
+<div class="toc-item toc-l3"><a href="#sec-27">5.2 RESTful API 与 SSE 路由规范</a></div>
+<div class="toc-item toc-l3"><a href="#sec-28">5.3 进程内模块接口规范</a></div>
+<div class="toc-item toc-l2"><a href="#sec-29">6 数据结构与数据库设计概要</a></div>
+<div class="toc-item toc-l2"><a href="#sec-30">7 系统安全、隐私、容错与运维设计</a></div>
+  </section>
+  <article>
+    <h1 id="sec-1">OK_系统设计说明书</h1>
+<h2 id="sec-1">文档控制与修订记录</h2>
+<table><thead><tr><th>文档编号</th><th><code>DM-SDD-001</code></th><th>文档版本</th><th><code>V1.0</code></th></tr></thead><tbody><tr><td><strong>编制团队</strong></td><td>OK 团队</td><td><strong>编制日期</strong></td><td>2026 年 11 月 19 日</td></tr><tr><td><strong>编制依据</strong></td><td>GB/T 8567-2006《计算机软件文档编制规范》（软件设计说明 SDD）</td><td><strong>基线来源</strong></td><td><code>PRD v0.2</code>、<code>ARCHITECTURE v0.2</code>、<code>CONTRACTS v2</code></td></tr><tr><td><strong>主笔与审核</strong></td><td>吴与同（后端架构/UML）、赵海翔（硬件/边缘端）、何卓文（前端原型/健康引擎）</td><td><strong>适用阶段</strong></td><td>第二次团队作业（原型设计 + 概要设计）及后续开发实施</td></tr></tbody></table>
+<table><thead><tr><th>版本</th><th>修订日期</th><th>修订人</th><th>修订内容说明</th></tr></thead><tbody><tr><td><code>V0.1</code></td><td>2026-11-12</td><td>吴与同、赵海翔</td><td>确定自顶向下六层架构、云边 WebSocket 拓扑与硬件实体映射</td></tr><tr><td><code>V0.2</code></td><td>2026-11-15</td><td>吴与同、何卓文</td><td>完成 5 类 UML 建模（用例图、活动图、类图、时序图、协作图）与状态机设计</td></tr><tr><td><code>V1.0</code></td><td>2026-11-19</td><td>OK 团队全员</td><td>对齐真实工程源码与 <code>CONTRACTS v2</code>，补全前后台高保真原型规范并定稿</td></tr></tbody></table>
+<h2 id="sec-2" class="chapter-start">1 引言</h2>
+<h3 id="sec-3">1.1 编写目的</h3>
+<p>本系统设计说明书依据国家标准 <strong>GB/T 8567-2006《计算机软件文档编制规范》</strong> 中《软件设计说明（SDD）》的结构要求编制，旨在将《DeskMate 桌伴软件需求规格说明书（SRS）》中的功能目标与非功能约束转化为清晰、完整、分层的软件体系结构与接口设计蓝图。</p>
+<p>本说明书采用<strong>自顶向下、逐层细化（L1 系统总体层 → L2 UML 逻辑与行为层 → L3 子系统组件与算法层 → L4 外部与内部接口契约层）</strong>的描述方法，为以下工作提供统一设计依据：</p>
+<ol><li>为成员 A（赵海翔）、成员 B（吴与同）、成员 C（何卓文）在 Sprint 1~Sprint 3 的编码联调提供一致的模块边界与通信协议；</li><li>为数据库详细设计与前端/后台高保真原型实现提供准确的业务规则与状态转换约束；</li><li>为课程教师与助教评审团队概要设计、UML 建模规范性及软硬件协同深度提供依据。</li></ol>
+<h3 id="sec-4">1.2 项目背景与系统范围</h3>
+<p><strong>DeskMate（桌伴）</strong> 是一款面向高校学生与程序员学习办公场景的桌面智能体系统（Desktop OS Copilot）。系统围绕<strong>三大核心痛点场景</strong>展开：</p>
+<ul><li><strong>场景 1（一句话唤醒工作台）</strong>：用户语音或文本下发学习指令后，系统并行驱动台灯、空调与 Windows 桌面应用/文件夹打开及自适应分屏，并自动开启专注番茄钟；</li><li><strong>场景 2（隔空声控电脑助手）</strong>：通过多智能体 6 步有界规划，支持屏幕/桌面最新报错截图内存视觉分析、后台联网搜索总结及参考代码自动写入剪贴板；</li><li><strong>场景 3（无摄像头多维疲劳检测与心流保护）</strong>：在严格禁用摄像头和禁用键盘字符记录的前提下，融合人体移动、键鼠计数节奏、发呆时长、室温与深夜时段，实施“L1 呼吸灯 → L2 语音关心 → L3 建议休息”渐进干预、心流自动顺延及离座阶梯节能。</li></ul>
+<p>系统功能边界严格遵循项目基线分层：</p>
+<ul><li><strong>P0 核心范围（本次设计主干，F-01 ~ F-12）</strong>：工作台唤醒、隔空声控电脑助手、多维疲劳检测与渐进干预、心流保护、在座感知与离座响应、专注会话番茄钟、环境联动、语音通道、Web 实时控制台、网页对话、每日 AI 复盘报告、线上演示沙盒与后台运维治理原型。</li><li><strong>P1 规划扩展（预留接口，F-13 ~ F-16）</strong>：工作台窗口记忆抓取、收工模式一键总结、分心守护提醒、周报趋势分析。</li><li><strong>P2 远期展望（F-17）</strong>：DDL（截止时间）与学习计划拆解智能体。</li></ul>
+<h3 id="sec-5">1.3 术语与缩略语定义</h3>
+<p>为满足国标文档“所有缩写须事先定义”的要求，下文首次出现的所有英文缩略语与专有术语均在此表统一定义：</p>
+<table><thead><tr><th>缩写 / 术语</th><th>英文全称 / 源名称</th><th>中文定义与在本系统中的含义</th></tr></thead><tbody><tr><td><strong>AC</strong></td><td>Air Conditioner</td><td>空调设备，本系统中指经小爱红外通道控制的宿舍/书房空调</td></tr><tr><td><strong>API</strong></td><td>Application Programming Interface</td><td>应用程序编程接口</td></tr><tr><td><strong>BLE</strong></td><td>Bluetooth Low Energy</td><td>低功耗蓝牙协议，小米人体传感器 2 与温湿度计 3 的本地通信方式</td></tr><tr><td><strong>CPU</strong></td><td>Central Processing Unit</td><td>中央处理器</td></tr><tr><td><strong>CRUD</strong></td><td>Create, Read, Update, Delete</td><td>增加、读取、更新、删除四类基本数据操作</td></tr><tr><td><strong>DB / DBDD</strong></td><td>Database / Database Design Description</td><td>数据库 / 数据库设计说明书（配套文档 <code>OK_数据库设计说明书.pdf</code>）</td></tr><tr><td><strong>DDL</strong></td><td>Data Definition Language / Deadline</td><td>数据库定义语言（建表语句）；在 F-17 中指任务截止时间</td></tr><tr><td><strong>DPI</strong></td><td>Dots Per Inch</td><td>每英寸像素点数，Windows 高分屏缩放因子（本项目实测 150% 缩放即 <code>dpi_scale=1.5</code>）</td></tr><tr><td><strong>Edge</strong></td><td>Edge Agent</td><td>运行于用户本地 Windows 笔记本的边缘端守护进程，只负责感知上报与受限工具执行</td></tr><tr><td><strong>ER</strong></td><td>Entity-Relationship</td><td>实体-联系模型，用于数据库概念结构设计</td></tr><tr><td><strong>Fast Path</strong></td><td>Fast Path Regex Router</td><td>快速路径正则匹配器，命中后不调用大模型，3 秒内直达执行</td></tr><tr><td><strong>FK / PK / UK</strong></td><td>Foreign Key / Primary Key / Unique Key</td><td>外键 / 主键 / 唯一键</td></tr><tr><td><strong>GB/T</strong></td><td>Guobiao / Tuijian</td><td>中华人民共和国推荐性国家标准</td></tr><tr><td><strong>HA</strong></td><td>Home Assistant</td><td>开源智能家居本地控制中枢（运行于本地 Docker 容器 <code>8123</code> 端口）</td></tr><tr><td><strong>HTTP / HTTPS</strong></td><td>Hypertext Transfer Protocol (Secure)</td><td>超文本传输协议（安全加密版）</td></tr><tr><td><strong>IDE</strong></td><td>Integrated Development Environment</td><td>集成开发环境（如 VS Code）</td></tr><tr><td><strong>IR</strong></td><td>Infrared</td><td>红外线遥控信号（小爱音箱 Play 增强版发射 38kHz 红外控制空调）</td></tr><tr><td><strong>ISO 8601</strong></td><td>International Organization for Standardization 8601</td><td>国际日期与时间表示标准，本系统统一采用带时区格式（如 <code>2026-11-20T21:30:00+08:00</code>）</td></tr><tr><td><strong>JSON</strong></td><td>JavaScript Object Notation</td><td>轻量级数据交换格式</td></tr><tr><td><strong>JWT</strong></td><td>JSON Web Token</td><td>基于 JSON 的开放鉴权令牌标准，本系统采用 <code>HS256</code> 算法</td></tr><tr><td><strong>LLM</strong></td><td>Large Language Model</td><td>大语言模型（如 <code>qwen-plus</code> 主模型、<code>qwen-turbo</code> 快速模型）</td></tr><tr><td><strong>MIoT</strong></td><td>Xiaomi IoT</td><td>小米物联网设备通信协议规范</td></tr><tr><td><strong>Orchestrator</strong></td><td>Multi-Agent Orchestrator</td><td>多智能体协调者，负责复杂意图理解、任务分解与子智能体委派</td></tr><tr><td><strong>ORM</strong></td><td>Object-Relational Mapping</td><td>对象关系映射（本系统基于 SQLModel 实现）</td></tr><tr><td><strong>PBKDF2</strong></td><td>Password-Based Key Derivation Function 2</td><td>基于口令的密钥派生哈希算法（本项目采用 SHA-256 迭代 260,000 次）</td></tr><tr><td><strong>PC</strong></td><td>Personal Computer</td><td>个人计算机（本系统现场演示端为 Windows 10/11 笔记本）</td></tr><tr><td><strong>PRD</strong></td><td>Product Requirements Document</td><td>产品需求文档</td></tr><tr><td><strong>ReAct</strong></td><td>Reasoning and Acting</td><td>推理与行动交替循环的智能体规划范式（本系统上限 6 步）</td></tr><tr><td><strong>REST</strong></td><td>Representational State Transfer</td><td>表述性状态转移架构风格的 HTTP 接口</td></tr><tr><td><strong>RPC</strong></td><td>Remote Procedure Call</td><td>远程过程调用（后端通过 WebSocket 向 Edge 下发 <code>tool.call</code> 并等待 <code>tool.result</code>）</td></tr><tr><td><strong>SDD</strong></td><td>Software Design Description</td><td>软件设计说明 / 系统设计说明书</td></tr><tr><td><strong>SRS</strong></td><td>Software Requirements Specification</td><td>软件需求规格说明书</td></tr><tr><td><strong>SSE</strong></td><td>Server-Sent Events</td><td>服务器发送事件流，用于 <code>/api/chat</code> 实时流式推送回复与工具轨迹</td></tr><tr><td><strong>ToolSpec</strong></td><td>Tool Specification</td><td>符合 OpenAI Function Calling 规范的工具 JSON Schema 描述</td></tr><tr><td><strong>TTS</strong></td><td>Text-to-Speech</td><td>文本转语音合成播报</td></tr><tr><td><strong>UI</strong></td><td>User Interface</td><td>用户界面</td></tr><tr><td><strong>UML</strong></td><td>Unified Modeling Language</td><td>统一建模语言（遵循 UML 2.5 规范）</td></tr><tr><td><strong>UNC</strong></td><td>Universal Naming Convention</td><td>通用命名约定网络路径（如 <code>\\server\share</code>，本系统安全策略禁止打开）</td></tr><tr><td><strong>URL</strong></td><td>Uniform Resource Locator</td><td>统一资源定位符</td></tr><tr><td><strong>UTC</strong></td><td>Coordinated Universal Time</td><td>协调世界时，后端数据库持久化统一基准时间</td></tr><tr><td><strong>VirtualEdge</strong></td><td>Virtual Edge Simulator</td><td>云端内置虚拟边缘模拟器，用于脱离真实硬件的自测与 demo 演示</td></tr><tr><td><strong>VL</strong></td><td>Vision-Language Model</td><td>视觉语言多模态大模型（如 <code>qwen-vl-plus</code>）</td></tr><tr><td><strong>WS / WSS</strong></td><td>WebSocket / WebSocket Secure</td><td>全双工长连接通信协议及其 TLS 加密版本</td></tr></tbody></table>
+<h3 id="sec-6">1.4 参考资料与冲突裁决原则</h3>
+<ol><li><code>deskmate/docs/CONTRACTS.md</code>（契约版本 v2）：<strong>系统唯一接口真相源</strong>，通信字段、默认阈值与内部接口签名以此为准；</li><li><code>deskmate/docs/ARCHITECTURE.md</code>（v0.2）：系统分层、多智能体设计与数据模型基线；</li><li><code>deskmate/docs/PRD.md</code>（v0.2）与 <code>deskmate/docs/assignment_b/SRS.md</code>（V1.0）：功能场景与验收指标来源；</li><li><code>deskmate/docs/hardware/entities.md</code> 与 <code>deskmate/edge/config/devices.yaml</code>：真实物理设备映射清单；</li><li>GB/T 8567-2006《计算机软件文档编制规范》：本文档章节组织与符号规范依据。</li></ol>
+<h2 id="sec-7" class="chapter-start">2 总体设计（L1 系统架构层）</h2>
+<h3 id="sec-8">2.1 需求规定与功能追踪矩阵</h3>
+<p>本阶段设计完整覆盖全部 P0 功能（F-01 至 F-12）与后台治理需求，下表建立“需求编号 → 核心设计模块 → 架构承载层”的双向可追踪映射：</p>
+<table><thead><tr><th>功能编号</th><th>功能名称</th><th>负责成员</th><th>核心设计组件</th><th>对应原型视图</th></tr></thead><tbody><tr><td><strong>F-01</strong></td><td>工作台一句话唤醒</td><td>赵海翔 / 吴与同 / 何卓文</td><td><code>Orchestrator</code>、<code>WorkspaceExecutor</code>、<code>desktop_tools</code>、<code>Workspaces</code></td><td><code>F-P03</code></td></tr><tr><td><strong>F-02</strong></td><td>隔空声控电脑助手</td><td>吴与同 / 赵海翔</td><td><code>Orchestrator(PC Agent)</code>、<code>services(web_search/analyze_screen)</code></td><td><code>F-P04</code></td></tr><tr><td><strong>F-03</strong></td><td>多维疲劳检测与渐进干预</td><td>何卓文 / 赵海翔</td><td><code>InputActivityMonitor</code>、<code>IWellbeingEngine</code>、<code>Runtime.apply_wellbeing_action</code></td><td><code>F-P02</code> / <code>F-P05</code></td></tr><tr><td><strong>F-04</strong></td><td>心流保护（智能顺延）</td><td>何卓文 / 吴与同</td><td><code>FocusEngine.tick()</code>、<code>WellbeingEngine.check_flow_extension()</code></td><td><code>F-P02</code></td></tr><tr><td><strong>F-05</strong></td><td>在座感知与离座阶梯响应</td><td>吴与同 / 赵海翔</td><td><code>PresenceEngine</code>、<code>device_tools</code>（伴眠/断电/关空调）</td><td><code>F-P02</code></td></tr><tr><td><strong>F-06</strong></td><td>专注会话 / 番茄钟</td><td>吴与同</td><td><code>FocusEngine</code>、<code>FocusSession</code>、<code>FocusCheckpoint</code></td><td><code>F-P02</code></td></tr><tr><td><strong>F-07</strong></td><td>环境联动（灯/空调/插座）</td><td>赵海翔 / 吴与同</td><td><code>device_tools</code>、HA REST API、小爱红外静默指令</td><td><code>F-P02</code> / <code>F-P07</code></td></tr><tr><td><strong>F-08</strong></td><td>双通道语音交互与确认窗</td><td>赵海翔 / 吴与同</td><td><code>VoiceBridge</code>、<code>VoiceRouter</code>、<code>Runtime.expect_confirmation</code></td><td><code>F-P04</code></td></tr><tr><td><strong>F-09</strong></td><td>Web 实时控制台</td><td>何卓文</td><td><code>WebHub</code>、<code>StateStore</code>、<code>Dashboard.vue</code>（含手机端）</td><td><code>F-P02</code> / <code>F-P08</code></td></tr><tr><td><strong>F-10</strong></td><td>网页对话与协同轨迹</td><td>何卓文 / 吴与同</td><td><code>/api/chat</code> SSE、<code>assist.result</code>、<code>Chat.vue</code></td><td><code>F-P04</code></td></tr><tr><td><strong>F-11</strong></td><td>每日学习/工作 AI 复盘</td><td>何卓文</td><td><code>WellbeingEngine.generate_daily_report</code>、<code>Reports.vue</code></td><td><code>F-P05</code></td></tr><tr><td><strong>F-12</strong></td><td>线上演示沙盒模式</td><td>吴与同 / 何卓文</td><td><code>VirtualEdge</code>、<code>/api/demo/inject</code>、<code>Demo.vue</code></td><td><code>F-P06</code></td></tr><tr><td><strong>A-01~05</strong></td><td>后台运维与规则审计</td><td>全员协同</td><td><code>health</code>、<code>User</code>、<code>TOOL_SCHEMAS</code>、<code>VoiceLog</code>、<code>FAST_PATH</code></td><td><code>A-P01</code> ~ <code>A-P05</code></td></tr></tbody></table>
+<h3 id="sec-9">2.2 功能架构思维导图</h3>
+<p>自顶向下将系统拆解为<strong>多源状态感知、语音路由与多智能体规划、软硬件协同执行、无摄像头健康关怀、前台 Web 控制台、后台运维与演示沙盒</strong> 6 大功能域、18 项子能力：</p>
+<figure><img src="file:///Users/intz/IntZhx2/deskmate/docs/assignment_2/figures/01_mindmap.svg" alt="图 1 DeskMate 桌伴系统功能架构思维导图"/><figcaption>图 1 DeskMate 桌伴系统功能架构思维导图</figcaption></figure>
+<h3 id="sec-10">2.3 六层总体软件架构</h3>
+<p>系统遵循“控制面集中于云端、执行与感知下沉至边缘、状态变更由中心单向广播”的原则，划分为自顶向下的六层体系结构：</p>
+<figure><img src="file:///Users/intz/IntZhx2/deskmate/docs/assignment_2/figures/02_layered_arch.svg" alt="图 2 DeskMate 系统六层总体架构图"/><figcaption>图 2 DeskMate 系统六层总体架构图</figcaption></figure>
+<p>各层核心职责与关键设计决策如下：</p>
+<ol><li><strong>L1 表现与交互层</strong>：包含 Vue 3 + TypeScript 前台控制台（支持 1440px 桌面与 390px 移动端响应式）、后台运维审计原型，以及小爱音箱自然语言语音通道（辅以浏览器 Web Speech API 兜底）。</li><li><strong>L2 网关与通信层</strong>：Nginx 承担静态资源托管、HTTPS 终止及 <code>/api</code>、<code>/ws</code> 反向代理（显式关闭 SSE 缓冲 <code>X-Accel-Buffering: no</code>）；后端 FastAPI 暴露 RESTful API、SSE 对话流以及 <code>/ws/web</code>（JWT 鉴权）与 <code>/ws/edge</code>（Edge Token 鉴权）双 WebSocket 枢纽。</li><li><strong>L3 业务与多智能体层</strong>：坚持<strong>“需要可靠的地方用确定性代码，需要理解与表达的地方用大模型”</strong>——工作台并发启动、11 条快速路径正则、离座阶梯规则与疲劳融合打分均由确定性引擎实现；复杂意图分解、开放式电脑规划、关心话术与日报点评交由多智能体协同大模型完成。</li><li><strong>L4 数据与状态层</strong>：<code>StateStore</code> 维护进程内存中的实时运行态，通过 <code>WebHub</code> 以 200ms 节流合并增量广播；SQLModel ORM 驱动 SQLite 持久化业务实体（v1 已落库 7 表 + v2 规划 5 表），并严格守住截图与按键明文零落盘红线。</li><li><strong>L5 边缘适配与模拟层</strong>：现场端 <code>EdgeWsClient</code> 通过 <code>PlatformBase</code> 抽象工厂隔离 Windows API 与跨平台 Mock；云端内置 <code>VirtualEdge</code> 实现与真实 Edge 完全一致的 21 项工具契约，支撑无硬件开发与 <code>demo</code> 账号隔离演示。</li><li><strong>L6 物理硬件与外部服务层</strong>：整合 6 类书桌物理硬件（米家台灯 1S、智能插座 3、人体传感器 2、温湿度计 3、小爱 Play 增强版、红外空调）与云端大模型/联网搜索服务。</li></ol>
+<h3 id="sec-11">2.4 云边协同部署与硬件物理连接设计</h3>
+<p>针对校园宿舍及个人书桌无公网固定 IP 的网络约束，系统设计为<strong>现场 Edge 主动向云端发起 <code>wss://.../ws/edge</code> 长连接外连</strong>，彻底避免内网穿透配置与端口暴露风险。</p>
+<figure><img src="file:///Users/intz/IntZhx2/deskmate/docs/assignment_2/figures/03_deployment_hw.svg" alt="图 3 DeskMate 云边协同部署与硬件物理连接拓扑图"/><figcaption>图 3 DeskMate 云边协同部署与硬件物理连接拓扑图</figcaption></figure>
+<p>硬件子系统物理连接与接口适配规范（对照 <code>edge/config/devices.yaml</code>）：</p>
+<table><thead><tr><th>逻辑设备名</th><th>真实硬件型号</th><th>Home Assistant 物理实体 / 通道</th><th>物理连接链路</th><th>核心控制参数与保护边界</th></tr></thead><tbody><tr><td><code>lamp</code></td><td>米家台灯 1S (<code>lamp4</code>)</td><td><code>light.yeelink_cn_313523278_lamp4_s_2_light</code></td><td>Wi-Fi → 小米云 / HA</td><td>亮度 <code>1~100%</code>；<strong>色温强制保护 <code>2600K~5000K</code></strong></td></tr><tr><td><code>plug</code></td><td>米家智能插座 3 (<code>v3</code>)</td><td><code>switch.cuco_cn_945537660_v3_on_p_2_1</code></td><td>Wi-Fi → 小米云 / HA</td><td>开关控制 + 实时功率监测 (<code>W</code>)</td></tr><tr><td><code>motion</code></td><td>小米人体传感器 2 (<code>bmgl01</code>)</td><td><code>event.lumi_..._bmgl01_motion_detected_e_2_1</code></td><td>BLE 蓝牙 → 小爱网关</td><td>移动事件 + 光照强度 (<code>Weak</code>/<code>Strong</code>)，只读</td></tr><tr><td><code>climate</code></td><td>米家温湿度计 3 (<code>t9</code>)</td><td><code>sensor.miaomiaoc_..._t9_temperature_p_3_1001</code></td><td>BLE 蓝牙 → 小爱网关</td><td>实时温度 (<code>℃</code>)、湿度 (<code>%</code>)，只读</td></tr><tr><td><code>speaker</code></td><td>小爱音箱 Play 增强版 (<code>L05C</code>)</td><td><code>media_player.xiaomi_cn_567257618_l05c</code></td><td>Wi-Fi + 红外 + BLE 网关</td><td>1.2s 云端对话轮询 + HA TTS 播报 + 红外发射</td></tr><tr><td><code>ac</code></td><td>宿舍/书房空调</td><td><code>notify.xiaomi_..._execute_text_directive_a_5_4</code></td><td>小爱 38kHz 红外 IR</td><td>静默文本指令调温 (<code>16~30℃</code>)；<strong>无回传→维护推测态</strong></td></tr></tbody></table>
+<h3 id="sec-12">2.5 运行环境与外部依赖约束</h3>
+<ol><li><strong>云端服务器</strong>：2 核 2 GB 容器化部署（<code>deploy/docker-compose.yml</code>），运行非 root Python 3.11 + Uvicorn <strong>单 Worker</strong>（因 <code>EdgeHub</code> 的 WebSocket 连接、<code>asyncio.Future</code> 挂起表与 <code>StateStore</code> 驻留进程内存）。</li><li><strong>现场 Windows 端</strong>：Windows 10/11 笔记本，与米家设备同一 Wi-Fi 局域网，运行 Docker Desktop（Home Assistant + <code>ha_xiaomi_home</code> 官方集成）及 <code>python -m deskmate_edge</code>。</li><li><strong>尚未接入/待联调模块边界</strong>：后端 <code>app/wellbeing/</code>（任务卡 C-11、C-15）采用 <code>IWellbeingEngine</code> 依赖注入与预留路由方式接入；未注入前，REST 健康报告接口明确返回 HTTP <code>503</code>，前端只展示真实专注会话统计，不伪造虚假疲劳结论。</li></ol>
+<h2 id="sec-13" class="chapter-start">3 系统 UML 建模设计（L2 逻辑与行为层）</h2>
+<p>本章严格按照 UML 2.5 规范，通过<strong>用例图、活动图、类图、时序图、协作图（通信图）与状态机图</strong>六大视图，由静到动、从需求到对象协作完整刻画 DeskMate 的软件逻辑结构。</p>
+<h3 id="sec-14">3.1 用例建模（需求分析视图）</h3>
+<p>系统识别出 6 类外部参与者：</p>
+<ul><li><strong>主要人机参与者</strong>：<code>学生用户 (admin)</code>、<code>演示评审员 (demo)</code>、<code>系统管理员</code>；</li><li><strong>系统协作参与者</strong>：<code>Windows Edge 端</code>、<code>米家设备与小爱</code>、<code>外部 LLM 与搜索</code>。</li></ul>
+<figure><img src="file:///Users/intz/IntZhx2/deskmate/docs/assignment_2/figures/04_uml_usecase.svg" alt="图 4 DeskMate 系统 UML 用例图"/><figcaption>图 4 DeskMate 系统 UML 用例图</figcaption></figure>
+<p>关键用例规约摘要：</p>
+<table><thead><tr><th>用例编号</th><th>用例名称</th><th>参与者</th><th>包含/扩展关系</th><th>前置与后置条件摘要</th></tr></thead><tbody><tr><td><code>UC-01</code></td><td>一句话唤醒工作台</td><td>学生用户、Edge、米家</td><td><code>&lt;&lt;include&gt;&gt;</code> 专注番茄钟管理、离座感知</td><td>成功后硬件进入专注光、Windows 分屏排窗、FocusSession 入库</td></tr><tr><td><code>UC-02</code></td><td>隔空声控电脑助手</td><td>学生用户、Edge、LLM</td><td><code>&lt;&lt;extend&gt;&gt;</code> 30s 语音多轮确认</td><td>最多 6 步 ReAct；结论 ≤60 字语音播报，完整图文推 <code>assist.result</code></td></tr><tr><td><code>UC-03</code></td><td>疲劳检测与渐进介入</td><td>Edge、米家</td><td><code>&lt;&lt;extend&gt;&gt;</code> 心流保护顺延</td><td>个人基线比对；L1 呼吸灯 / L2 语音关心 / L3 强休息，心流期间抑制 L1</td></tr><tr><td><code>UC-04</code></td><td>演示事件注入（沙盒）</td><td>演示评审员</td><td>—</td><td>校验 <code>is_demo=true</code>，通过 <code>VirtualEdge</code> 在内存仿真全流程，隔离真实硬件</td></tr><tr><td><code>UC-05</code></td><td>后台节点与规则审计</td><td>系统管理员</td><td>—</td><td>监控 Edge 心跳、治理 21 项 ToolSpec、审计 <code>VoiceLog</code> 脱敏合规性</td></tr></tbody></table>
+<h3 id="sec-15">3.2 业务流程活动建模（UML 泳道活动图）</h3>
+<h4 id="sec-16">3.2.1 语音交互与工作台/电脑助手主流程（场景 1 &amp; 2）</h4>
+<figure><img src="file:///Users/intz/IntZhx2/deskmate/docs/assignment_2/figures/05_uml_activity_work.svg" alt="图 5 UML 泳道活动图（语音交互与工作台/电脑助手核心流程）"/><figcaption>图 5 UML 泳道活动图（语音交互与工作台/电脑助手核心流程）</figcaption></figure>
+<p>流程关键控制节点说明：</p>
+<ol><li><strong>确认窗口优先机制</strong>：Edge 捕获 <code>voice.heard</code> 后，<code>VoiceRouter</code> 首先检查是否存在未过期的 30 秒确认窗口（如“要我把空调调低一度吗？”→ 用户答“好”），命中则直接执行待确认工具；</li><li><strong>快速路径分流</strong>：未命中确认窗则按 <code>CONTRACTS §7</code> 顺序匹配 11 条正则，命中则在 3 秒内无 LLM 直达设备；</li><li><strong>并发 Fork / Join</strong>：协调者解析出 <code>start_work</code> 后进入 <code>WorkspaceExecutor</code>，通过同步分叉条（Fork）并行触发环境分支与电脑分支，并在电脑启动项完成后串行调用 <code>arrange_windows</code>，最终汇合（Join）汇总结果与单项失败详情；</li><li><strong>三路规范输出</strong>：所有智能体回复统一归集为“小爱 ≤60 字口语 TTS + 网页 SSE/抽屉 + 仅代码写剪贴板与通知”。</li></ol>
+<h4 id="sec-16">3.2.2 无摄像头疲劳检测、心流保护与离座节能流程（场景 3）</h4>
+<figure><img src="file:///Users/intz/IntZhx2/deskmate/docs/assignment_2/figures/06_uml_activity_wellbeing.svg" alt="图 6 UML 泳道活动图（无摄像头疲劳介入、心流保护与离座节能）"/><figcaption>图 6 UML 泳道活动图（无摄像头疲劳介入、心流保护与离座节能）</figcaption></figure>
+<p>流程关键隐私与节能规则：</p>
+<ul><li><strong>隐私硬约束</strong>：<code>InputActivityMonitor</code> 后台线程仅累加 <code>keys</code>、<code>clicks</code>、<code>scrolls</code>、<code>active_seconds</code> 与前台分类，绝不读取按键具体字符；</li><li><strong>离座分级节能</strong>：Windows 锁屏（<code>Win+L</code>）立即确认离座并暂停番茄钟、切换 <code>10%/2500K</code> 伴眠光；非锁屏需“传感器无移动且键鼠空闲 ≥3 分钟”才确认离座；离座 ≥15 分钟关闭台灯和插座，≥30 分钟关闭空调；回座时精确恢复离开前灯光与插座状态并播报剩余分钟。</li></ul>
+<h3 id="sec-16">3.3 系统静态结构与类设计（UML 类图）</h3>
+<h4 id="sec-17">3.3.1 后端平台核心类图 (<code>backend/app/</code>)</h4>
+<figure><img src="file:///Users/intz/IntZhx2/deskmate/docs/assignment_2/figures/07_uml_class_backend.svg" alt="图 7 后端平台核心类图"/><figcaption>图 7 后端平台核心类图</figcaption></figure>
+<p>核心类职责说明（精确对应后端源码）：</p>
+<ul><li><strong><code>Runtime</code></strong>：按 <code>user_id</code> 隔离的运行时聚合根，组合 <code>StateStore</code>、<code>EdgeHub</code>、<code>WebHub</code>、<code>FocusEngine</code>、<code>PresenceEngine</code>、<code>VoiceRouter</code>、<code>Orchestrator</code>，并持有 <code>asyncio.Lock</code> 防止并发对话冲突。</li><li><strong><code>EdgeHub</code> &amp; <code>VirtualEdge</code></strong>：<code>EdgeHub</code> 管理真实 Edge 单连接与基于 <code>asyncio.Future</code> 的 RPC 关联表 <code>pending</code>；当真实 Edge 离线或用户为 <code>demo</code> 账号时透明委派 <code>VirtualEdge</code>，且<strong>严格保证 RPC 执行中断线不自动重放</strong>。</li><li><strong><code>IWellbeingEngine</code></strong>：采用 Python <code>Protocol</code> 定义成员 C 健康模块与成员 B 平台之间的进程内依赖注入契约，包含 <code>on_minute_stats</code>、<code>check_flow_extension</code>、<code>on_user_left</code>、<code>generate_daily_report</code> 四个接口方法。</li></ul>
+<h4 id="sec-17">3.3.2 边缘端跨平台抽象与数据实体类图 (<code>edge/</code> &amp; <code>db.py</code>)</h4>
+<figure><img src="file:///Users/intz/IntZhx2/deskmate/docs/assignment_2/figures/08_uml_class_edge_orm.svg" alt="图 8 Edge 跨平台抽象层与后端 SQLModel 实体类图"/><figcaption>图 8 Edge 跨平台抽象层与后端 SQLModel 实体类图</figcaption></figure>
+<p>边缘端采用<strong>抽象工厂 + 适配器模式</strong>：<code>PlatformBase</code> 定义了 <code>set_dpi_awareness</code>、<code>arrange_windows</code>、<code>take_screenshot</code>、<code>read_clipboard</code>、<code>write_clipboard</code> 等 11 个抽象方法；运行时根据系统平台由 <code>platform_factory.py</code> 返回 <code>WinPlatformImpl</code>（调用 <code>pywin32</code> / <code>mss</code> / <code>pynput</code>）或 <code>MockPlatformImpl</code>（供 macOS/Linux CI 环境跑通单元测试）。</p>
+<h3 id="sec-17">3.4 重要算法模块动态时序设计（UML 时序图）</h3>
+<h4 id="sec-18">3.4.1 算法模块一：场景 1「工作台双分支并发与单项容错算法」</h4>
+<figure><img src="file:///Users/intz/IntZhx2/deskmate/docs/assignment_2/figures/09_uml_seq_workspace.svg" alt="图 9 UML 时序图：场景 1 工作台并发准备与容错算法"/><figcaption>图 9 UML 时序图：场景 1 工作台并发准备与容错算法</figcaption></figure>
+<p>该算法位于 <code>backend/app/agent/workspace_exec.py</code>，核心设计保证：</p>
+<ol><li><strong>双分支并发（<code>asyncio.gather</code>）</strong>：台灯设置、空调 <code>27.5℃</code> 条件判定（支持 <code>auto</code>/<code>ask</code>/<code>off</code> 三种策略）与电脑软件/网页打开并行发出，确保说完话 <strong>≤3 秒台灯先行变化</strong>；</li><li><strong>单项异常隔离</strong>：每个边缘调用均被独立 <code>try...except ToolError</code> 包裹并记录 <code>elapsed_ms</code>，单个网址或应用打开失败不会取消其余任务，并在最终语音汇总中告知用户；</li><li><strong>后置窗口编排</strong>：仅当所有启动项返回后才执行 <code>arrange_windows</code>，避免窗口尚未创建完成时布局失败。</li></ol>
+<h4 id="sec-18">3.4.2 算法模块二：场景 2「6 步有界 ReAct 规划与内存零落盘视觉分析算法」</h4>
+<figure><img src="file:///Users/intz/IntZhx2/deskmate/docs/assignment_2/figures/10_uml_seq_react_vl.svg" alt="图 10 UML 时序图：场景 2 ReAct 有界规划与内存零落盘视觉分析"/><figcaption>图 10 UML 时序图：场景 2 ReAct 有界规划与内存零落盘视觉分析</figcaption></figure>
+<p>该算法位于 <code>orchestrator.py</code> 与 <code>services.py</code>，包含四重工程防护：</p>
+<ol><li><strong>2 秒首响安抚</strong>：<code>Runtime.handle()</code> 启动异步定时器，若模型规划超过 <code>acknowledgement_s=2s</code>，先通过 <code>speaker_tts</code> 播报“好的，正在为你处理，稍等片刻”；</li><li><strong>6 步规划上限</strong>：<code>max_agent_steps=6</code>，单轮及累计调用步数超限立即以 <code>STEP_LIMIT</code> 中断，防止大模型陷入死循环；</li><li><strong>JSON Schema 双重校验</strong>：模型返回的每个工具名称与参数均先由平台 <code>Draft202012Validator</code> 校验，再到 Edge <code>RegisteredTool.execute</code> 二次校验；</li><li><strong>截图用后即焚</strong>：<code>take_screenshot</code> 返回 JPEG Base64 仅在内存中拼接进 <code>qwen-vl-plus</code> 请求体，<code>finally</code> 块中调用 <code>messages.clear()</code> 与 <code>image.clear()</code> 立即清除，且 <code>Runtime.trace()</code> 自动将 <code>image_b64</code> 与剪贴板 <code>text</code> 脱敏为 <code>[内容已省略]</code>。</li></ol>
+<h4 id="sec-18">3.4.3 算法模块三：场景 3「无摄像头 5 维疲劳融合评分与心流顺延算法」</h4>
+<figure><img src="file:///Users/intz/IntZhx2/deskmate/docs/assignment_2/figures/11_uml_seq_fatigue_flow.svg" alt="图 11 UML 时序图：场景 3 无摄像头疲劳打分、渐进介入与心流顺延算法"/><figcaption>图 11 UML 时序图：场景 3 无摄像头疲劳打分、渐进介入与心流顺延算法</figcaption></figure>
+<p>算法融合设计规范：</p>
+<ul><li><strong>个人基线</strong>：统计近 7 天专注会话中“活跃分钟”综合活动率（<code>activity_rate = keys + 0.8*clicks + 0.5*scrolls</code>）的中位数，冷启动采用本次会话前 15 分钟均值，最低下限 <code>20 次/分钟</code>；</li><li><strong>5 维疲劳评分（满分 100 分）</strong>：</li></ul>
+<p><code>Score = W_presence (0~30) + W_drop (0~30) + W_idle (0~15) + W_hot (0~15) + W_night (0~10)</code> 其中，各分项依次对应在座时长加权、键鼠节奏相对基线下降加权、在座发呆无操作加权、环境闷热加权与深夜时段加权；若前台分类为阅读/文档类且存在滚动操作，节奏下降权重减半，避免静坐看文献误判疲劳；</p>
+<ul><li><strong>心流反向保护</strong>：番茄钟到期时调用 <code>check_flow_extension(session_id)</code>，若最近 10 分钟平均活动率 <code>≥ 个人基线 × 1.1</code> 且当前疲劳等级 <code>≤ L1</code> 且本会话顺延次数 <code>&lt; 2</code>，则自动顺延 10 分钟并仅用一次轻微呼吸灯提示，不打断用户思路。</li></ul>
+<h3 id="sec-18">3.5 对象协作关系设计（UML 通信/协作图）</h3>
+<h4 id="sec-19">3.5.1 协作图 A：多智能体调度与跨端消息交互</h4>
+<figure><img src="file:///Users/intz/IntZhx2/deskmate/docs/assignment_2/figures/12_uml_collab_agent.svg" alt="图 12 UML 协作图 A：多智能体调度与跨端消息交互"/><figcaption>图 12 UML 协作图 A：多智能体调度与跨端消息交互</figcaption></figure>
+<p>图中严格遵循 UML 协作图（Communication Diagram）规范，以带下划线对象框标识运行时实例，实线表示对象间关联，带箭头的层次序号（<code>1 → 1.1 → 1.2 → 1.2.1 → 1.2.3 → 1.4 → 2</code>）清晰刻画了语音指令从 <code>:EdgeWsClient</code> 进入 <code>:Runtime</code>，经 <code>:VoiceRouter</code> 过滤后由 <code>:Orchestrator</code> 协同 <code>:LLMClient</code>、<code>:WorkspaceExecutor</code> 与 <code>:EdgeHub</code> 完成执行，最终同步写入 <code>:Database</code>（<code>VoiceLog</code>）并推送至 <code>:WebHub</code> 的完整交互拓扑。</p>
+<h4 id="sec-19">3.5.2 协作图 B：在座感知、健康判定与级联节能对象协作</h4>
+<figure><img src="file:///Users/intz/IntZhx2/deskmate/docs/assignment_2/figures/13_uml_collab_presence.svg" alt="图 13 UML 协作图 B：在座感知、健康判定与级联节能对象协作"/><figcaption>图 13 UML 协作图 B：在座感知、健康判定与级联节能对象协作</figcaption></figure>
+<p>每秒调度周期（<code>scheduler_interval_s=1s</code>）中，<code>:Runtime</code> 驱动 <code>:PresenceEngine</code> 聚合 <code>:InputActivityMonitor</code> 与 <code>:Motion/Climate</code> 状态；一旦确认离座，<code>:PresenceEngine</code> 协同 <code>:FocusEngine</code> 暂停计时（<code>2.1</code>）、通知 <code>:IWellbeingEngine</code> 清零疲劳累计（<code>2.2</code>）、更新 <code>:StateStore</code> 推送前端（<code>2.3</code>），并向 <code>:EdgeHub</code> 发送节能指令（<code>2.4</code>），任一硬件执行失败会在后续 <code>tick</code> 中自动幂等重试。</p>
+<h3 id="sec-19">3.6 核心状态机设计</h3>
+<figure><img src="file:///Users/intz/IntZhx2/deskmate/docs/assignment_2/figures/14_uml_state_machines.svg" alt="图 14 核心业务状态机全景图"/><figcaption>图 14 核心业务状态机全景图</figcaption></figure>
+<p>三套状态机均引入了<strong>滞回防抖区间</strong>（如疲劳升级需连续 60 秒超阈值，降级需连续 3 分钟低于回落阈值 <code>L1→L0 &lt; 30</code>、<code>L2→L1 &lt; 45</code>），防止传感器抖动或单分钟短暂停顿引起频繁告警。</p>
+<h2 id="sec-20" class="chapter-start">4 子系统与模块分层详细设计（L3 组件层）</h2>
+<h3 id="sec-21">4.1 后端平台子系统 (<code>backend/app/</code>)</h3>
+<table><thead><tr><th>子包 / 模块</th><th>核心文件</th><th>详细设计职责</th></tr></thead><tbody><tr><td><strong>应用入口与鉴权</strong></td><td><code>main.py</code>、<code>auth.py</code>、<code>config.py</code></td><td>FastAPI 生命周期管理、请求体 64KB 上限拦截中间件、PBKDF2 恒时登录校验与 60s/10次限流、JWT 签发解析、<code>Config</code> 安全种子校验（Token ≥ 32 字符，密码 ≥ 10 字符）</td></tr><tr><td><strong>跨端通信枢纽</strong></td><td><code>ws/edge_hub.py</code>、<code>ws/web_hub.py</code>、<code>ws/envelope.py</code></td><td>契约 v2 信封校验；<code>EdgeHub</code> 管理 Future RPC 超时（Tool 默认超时 <code>3~15s</code>）与断线清理；<code>WebHub</code> 维护 128 容量有界发送队列（防慢客户端内存溢出）与 200ms 增量节流</td></tr><tr><td><strong>规则与计时引擎</strong></td><td><code>engine/focus.py</code>、<code>engine/presence.py</code>、<code>engine/state_store.py</code></td><td><code>FocusEngine</code> 采用整数微秒累计防浮点误差，支持跨本地午夜清零当日统计，重启后从 <code>FocusCheckpoint</code> 保守恢复为 <code>paused</code>；<code>PresenceEngine</code> 实现离开前设备状态快照保存与回座精准还原</td></tr><tr><td><strong>多智能体协同</strong></td><td><code>agent/voice_router.py</code>、<code>orchestrator.py</code>、<code>workspace_exec.py</code>、<code>llm.py</code>、<code>services.py</code>、<code>tools.py</code></td><td>11 条正则快速路径、LRU 限制 50 个会话 × 12 轮对话历史、OpenAI 兼容流式客户端、Bocha/内建联网搜索与内存图像分析、双层工具安全校验</td></tr><tr><td><strong>虚拟仿真沙盒</strong></td><td><code>sim/virtual_edge.py</code></td><td>内存中完整注册 6 类虚拟设备与 21 项契约工具，支持 <code>/api/demo/inject</code> 六类事件注入</td></tr></tbody></table>
+<h3 id="sec-22">4.2 Windows 边缘端子系统 (<code>edge/deskmate_edge/</code>)</h3>
+<ul><li><strong>高分屏适配</strong>：<code>__main__.py</code> 启动首步调用 <code>SetProcessDpiAwareness(2)</code>（Per-Monitor DPI Aware），确保 150% 缩放屏幕下 <code>arrange_windows</code> 窗口分屏坐标误差 <code>≤ 20px</code>。</li><li><strong>语音监听桥 (<code>voice_bridge.py</code>)</strong>：加载 <code>.mi.token</code> 与小爱设备 ID（<code>f91bfdb1-8b3a-427b-8a47-ce85269c6ca1</code>），在线程池中以 <code>1.2s</code> 间隔轮询小米云对话记录接口，识别新增自然语言后上报 <code>voice.heard</code>。</li><li><strong>硬件与桌面工具集 (<code>tools/device_tools.py</code>、<code>desktop_tools.py</code>)</strong>：基于 <code>@registry.register</code> 装饰器自动生成 JSON Schema 供 <code>edge.hello</code> 握手上报；封装 <code>lamp_set</code>、<code>lamp_effect</code>、<code>plug_set</code>、<code>ac_set</code>、<code>speaker_tts</code>、<code>open_app</code>、<code>open_folder</code>、<code>arrange_windows</code>、<code>take_screenshot</code>、<code>read/write_clipboard</code>、<code>show_win_toast</code> 等 21 个标准工具。</li></ul>
+<h3 id="sec-23">4.3 健康算法与复盘子系统 (<code>backend/app/wellbeing/</code>)</h3>
+<p>模块通过 <code>create_app(wellbeing_factory=..., wellbeing_router=...)</code> 注入主应用，核心包含：</p>
+<ul><li><code>baseline.py</code>：近 7 天个人活跃度基准线计算；</li><li><code>fatigue.py</code>：5 维疲劳评分计算与 <code>L0~L3</code> 滞回状态机；</li><li><code>flow.py</code>：番茄钟到期心流状态评估；</li><li><code>copywriter.py</code>：调用 <code>qwen-turbo</code> 生成 ≤40 字结合上下文的关心话术（2 秒超时降级本地模板）；</li><li><code>report.py</code> &amp; <code>router.py</code>：日/周统计聚合、AI 点评生成及 <code>/api/reports/*</code>、<code>/api/timeline</code> 路由实现。</li></ul>
+<h3 id="sec-24">4.4 前台 Web 控制台与后台管理原型设计</h3>
+<p>本阶段已完成涵盖 <strong>前台 7 页 + 移动端（<code>390×844</code>）+ 后台管理 5 模块</strong> 的全套高保真交互原型（<a href="prototype/index.html"><code>prototype/index.html</code></a>）及完整交互说明书（<a href="PROTOTYPE_SPEC.md"><code>PROTOTYPE_SPEC.md</code></a>）。核心代表界面如下：</p>
+<figure><img src="file:///Users/intz/IntZhx2/deskmate/docs/assignment_2/figures/proto_front_02_dashboard.png" alt="图 17 前台核心控制台原型 F-P02 我的工位"/><figcaption>图 17 前台核心控制台原型 F-P02 我的工位</figcaption></figure>
+<figure><img src="file:///Users/intz/IntZhx2/deskmate/docs/assignment_2/figures/proto_front_04_chat.png" alt="图 18 前台多智能体对话与结果抽屉原型 F-P04"/><figcaption>图 18 前台多智能体对话与结果抽屉原型 F-P04</figcaption></figure>
+<figure><img src="file:///Users/intz/IntZhx2/deskmate/docs/assignment_2/figures/proto_admin_04_voicelog.png" alt="图 19 后台运维总览原型 A-P01 与 VoiceLog 隐私审计原型 A-P04"/><figcaption>图 19 后台运维总览原型 A-P01 与 VoiceLog 隐私审计原型 A-P04</figcaption></figure>
+<h2 id="sec-25" class="chapter-start">5 接口设计（L4 契约层）</h2>
+<h3 id="sec-26">5.1 WebSocket 双向信封协议（契约 v2）</h3>
+<p>所有 <code>/ws/edge?token=&lt;EDGE_TOKEN&gt;</code> 与 <code>/ws/web?token=&lt;JWT&gt;</code> 均采用统一 JSON 信封：</p>
+<div class="code-wrap"><div class="code-lang">json</div><pre><code>{
+  &quot;v&quot;: 2,
+  &quot;type&quot;: &quot;event | cmd | result | ping | pong&quot;,
+  &quot;id&quot;: &quot;uuid4-string&quot;,
+  &quot;ts&quot;: &quot;2026-11-20T21:30:00+08:00&quot;,
+  &quot;name&quot;: &quot;消息名，如 device.state / tool.call / state.patch&quot;,
+  &quot;payload&quot;: {}
+}</code></pre></div>
+<ul><li><strong>保活与断线重连</strong>：每 20 秒发送 <code>ping</code>，60 秒无任何通信判定断线；Edge 端执行 <code>1s → 2s → 4s → 8s → 16s → 30s</code> 指数退避重连。</li><li><strong>错误码规范</strong>：<code>BAD_ARGS</code>、<code>DEVICE_OFFLINE</code>、<code>NOT_ALLOWED</code>、<code>PERMISSION_DENIED</code>、<code>TIMEOUT</code>、<code>INTERNAL</code>。</li></ul>
+<h3 id="sec-27">5.2 RESTful API 与 SSE 路由规范</h3>
+<table><thead><tr><th>路由分组</th><th>方法与路径</th><th>核心输入 / 输出</th><th>鉴权与隔离</th></tr></thead><tbody><tr><td><strong>健康与登录</strong></td><td><code>GET /api/health</code>、<code>POST /api/auth/login</code></td><td>健康状态 / 返回 JWT 与 <code>{id, username, is_demo}</code></td><td>公开（login 限流 10 次/分）</td></tr><tr><td><strong>状态与设备</strong></td><td><code>GET /api/state</code>、<code>POST /api/devices/{dev}/command</code></td><td>快照 / 仅允许 <code>lamp</code>、<code>plug</code>、<code>ac</code> 写入</td><td>Bearer JWT，demo 走 VirtualEdge</td></tr><tr><td><strong>工作台管理</strong></td><td><code>GET/POST /api/workspaces</code>、<code>PUT/DELETE /api/workspaces/{id}</code></td><td><code>WorkspaceIn</code> 校验 URL 与布局 / 越权返回 404</td><td>按 <code>user_id</code> 严格隔离</td></tr><tr><td><strong>专注会话</strong></td><td><code>POST /api/focus/start|stop</code>、<code>GET /api/focus/sessions</code></td><td><code>FocusState</code> / 按本地时区日期筛选会话</td><td>按 <code>user_id</code> 严格隔离</td></tr><tr><td><strong>对话与日志</strong></td><td><code>POST /api/chat</code> (SSE)、<code>GET /api/logs/voice</code></td><td>流式 <code>delta</code>/<code>tool</code>/<code>done</code>/<code>error</code>；最近 50 条日志</td><td>断开 SSE 即取消后台任务</td></tr><tr><td><strong>设置与演示</strong></td><td><code>GET/PUT /api/settings</code>、<code>POST /api/demo/inject</code></td><td>配置深合并并下发 <code>edge_config_update</code> / 6 类事件注入</td><td><code>/demo/inject</code> 仅允许 <code>is_demo=true</code></td></tr><tr><td><strong>报告与时序</strong></td><td><code>GET /api/reports/daily|weekly</code>、<code>GET /api/timeline</code></td><td>日报/周报/分钟级时序曲线（未接入时返回 503）</td><td>Bearer JWT</td></tr></tbody></table>
+<h3 id="sec-28">5.3 进程内模块接口规范</h3>
+<p><code>IWellbeingEngine</code>（<code>backend/app/integrations.py</code> 与 <code>CONTRACTS §8</code>）核心签名：</p>
+<ul><li><code>on_minute_stats(stat: dict, current_focus: dict | None, env_temp: float) -&gt; WellbeingAction | None</code></li><li><code>check_flow_extension(focus_session_id: int) -&gt; bool</code></li><li><code>on_user_left(is_locked: bool) -&gt; None</code></li><li><code>generate_daily_report(date_str: str) -&gt; dict</code></li></ul>
+<h2 id="sec-29" class="chapter-start">6 数据结构与数据库设计概要</h2>
+<p>系统持久化数据由 SQLModel + SQLite 承载，清晰划分为 <strong>v1 已实现核心域（7 张表）</strong> 与 <strong>v2 健康分析扩展域（5 张表）</strong>，而实时设备态、在座态、专注倒计时及截图图像流均驻留内存 <code>StateStore</code>（计时检查点异步落库 <code>FocusCheckpoint</code>）。全部 E-R 模型、规范化关系模式、索引策略、SQLite 建表 DDL 及 SQLModel 对象关系映射细节详见配套文档 <strong>《OK_数据库设计说明书.pdf》</strong>。</p>
+<h2 id="sec-30" class="chapter-start">7 系统安全、隐私、容错与运维设计</h2>
+<ol><li><strong>三项隐私绝对红线</strong>：</li></ol>
+<ul><li>彻底<strong>不使用摄像头</strong>，疲劳特征全部来自无侵入物理传感器与键鼠统计；</li><li><code>InputActivityMonitor</code> 严禁记录按键具体字符，只上传汇总计数；</li><li>截图仅在内存中经由多模态请求流转，禁止落盘、禁止进入 <code>VoiceLog.trace</code> 或长对话历史。</li></ul>
+<ol><li><strong>工具调用安全围栏</strong>：应用启动校验白名单；网址仅允许 <code>http://</code>/<code>https://</code>（禁带用户名信息）；本地路径正则校验盘符绝对路径并拒绝 <code>..</code> 父目录跳转；绝不向 LLM 暴露任意 shell 执行或文件删除工具。</li><li><strong>容错与故障隔离</strong>：单分支/单设备故障仅记入结果列表，不阻断工作台其余动作与调度循环；网页端断线使用上次快照并禁用写入按钮，防止误操作。</li><li><strong>日志脱敏与部署安全</strong>：<code>Nginx</code> 反代禁止将 URL query 中的 <code>?token=&lt;JWT&gt;</code> 原样写入公开访问日志；生产部署使用非 root Docker 容器与绑定挂载的持久卷存储 SQLite 数据库。</li></ol>
+
+  </article>
+</body>
+</html>

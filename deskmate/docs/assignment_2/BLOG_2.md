@@ -20,7 +20,7 @@
 - **统一视觉规范**：延续 DeskMate 极简护眼设计语言——主色采用深墨绿 `#315d46`、画布暖白 `#f6f7f4`、卡片纯白 `#ffffff` 配合 `1px` 低饱和边框；倒计时统一使用等宽数字 `tabular-nums`；告警与状态信息均配备文字标签与图标，不单纯依赖颜色区分。
 - **在线原型预览链接**：
   - **墨刀（Modao）公开在线预览链接**：[DeskMate 墨刀公开在线原型（#deskmate-分享）](https://modao.cc/proto/KJG9ZZpNtos1mtmId8PUBD/sharing?view_mode=read_only&screen=rbpVbTNgLXnZrU3KN)
-  - **硬件原型在线说明**：见下文第 1.4 节物理连接拓扑图与硬件实拍区。
+  - **硬件原型在线说明**：见下文第 1.4 节云边硬件物理连接拓扑图与硬件实测通信说明。
 
 ---
 
@@ -38,7 +38,7 @@
   - 主控制台采用四层信息架构：**第一视觉层**为当前工作台（名称、目标、等宽番茄倒计时、今日专注累计）与「最近执行回执」卡；**第二视觉层**为专注关怀状态条（当前疲劳等级 `L0~L3`、实时活动率与个人基线对比）；**第三视觉层**为米家台灯 1S、红外空调、智能插座 3 与温湿度计控制卡；**第四视觉层**为每分钟工作节奏折线图。
 - **核心业务规则**：
   - 空调卡片强制展示 **“红外控制 · 推测状态”** 橙色标签，因小爱红外通道无物理设备回读，避免误导用户；
-  - 台灯色温滑块范围锁定在 `2600K~5000K`（规避米家 1S 硬件越界错误）；WebSocket 断网时保留上次快照、弹出恢复提示并禁用下发控件。
+  - 台灯边缘硬件端色温钳位在 `2600K~5000K`（规避米家 1S MIoT 硬件越界错误，平台契约校验 `2500K~4800K`）；WebSocket 断网时保留上次快照、弹出恢复提示并禁用下发控件。
 
 #### （2）`F-P03` 工作台配置管理页 & `F-P04` 桌伴多智能体对话页
 ![前台原型 F-P03 工作台配置管理](figures/proto_front_03_workspaces.png)
@@ -147,8 +147,8 @@
 ![图 6 UML 泳道活动图：无摄像头疲劳介入与离座节能](figures/06_uml_activity_wellbeing.png)
 
 #### （3）UML 类图（系统静态结构）
-- **图 7（后端核心类图）** 精确映射 `backend/app/` 源码结构：`Runtime` 组合 `StateStore`、`EdgeHub`、`WebHub`、`FocusEngine`、`PresenceEngine`、`VoiceRouter`、`Orchestrator`；`EdgeHub` 在离线或演示态委派 `VirtualEdge`；健康引擎通过 `IWellbeingEngine` Protocol 依赖注入；
-- **图 8（边缘跨平台工厂与数据实体类图）** 展示 `edge/` 通过 `PlatformBase` 抽象出 `WinPlatformImpl` 与 `MockPlatformImpl`，使边缘端单测可脱离 Windows 在 macOS/Linux 运行；右侧展示 SQLModel 数据实体层。
+- **图 7（后端核心类图）** 精确映射 `backend/app/` 源码结构：`Runtime` 组合 `StateStore`、`EdgeHub`、`WebHub`、`FocusEngine`、`PresenceEngine`、`VoiceRouter`、`Orchestrator`；`EdgeHub` 在离线或演示态委派 `VirtualEdge`；健康引擎通过 `WellbeingEngine` Protocol（`CONTRACTS §8` 中记为 `IWellbeingEngine`）依赖注入；
+- **图 8（边缘跨平台工厂与数据实体类图）** 展示 `edge/` 通过 `PlatformBase` 抽象出 `WindowsPlatform` 与 `MockPlatform`，使边缘端单测可脱离 Windows 在 macOS/Linux 运行；右侧展示 SQLModel 数据实体层。
 
 ![图 7 后端平台核心类图](figures/07_uml_class_backend.png)
 
@@ -251,8 +251,12 @@
 ### 3.3 本次作业团队协作过程记录与项目管理实践
 
 - **项目管理平台与契约驱动协作**：
-  - 团队使用 **GitHub 团队仓库 + 任务卡看板（`docs/tasks/`）+ 唯一接口真相源（`docs/CONTRACTS.md`）** 进行异步协同管理：任何跨端字段修改均遵循契约版本控制流程，确保成员 A/B/C 并行开发零接口冲突。
-  - 本次第二次作业拆分为 3 条并行工作流：**吴与同** 主导后端 UML 建模、12 表数据库设计及《系统设计/数据库设计说明书》统稿；**何卓文** 主导前台规范复核、后台管理原型补充与墨刀在线原型组装；**赵海翔** 主导硬件连接拓扑验证、实机参数核对与博客统筹发布。
+  - 团队采用 **GitHub 团队仓库 + 任务卡看板（[`docs/tasks/`](https://github.com/IntZhx2/IntZhx2/tree/main/deskmate/docs/tasks)）+ 唯一接口真相源（[`docs/CONTRACTS.md`](https://github.com/IntZhx2/IntZhx2/blob/main/deskmate/docs/CONTRACTS.md)）** 进行异步协同管理：所有跨端协议字段、WebSocket 信封与数据库模型均先在契约文档冻结，确保 A/B/C 三端并行推进零接口冲突。
+- **本次作业阶段性协作流水记录（2026-11-09 ~ 2026-11-20）**：
+  1. **11/09 ~ 11/12（建模基线对齐）**：吴与同在确认 `backend/app/` 与 `db.py` 源码后构建矢量绘图组件库（`cb17de2`），并与赵海翔核对 `entities.md` / `devices.yaml` 物理映射参数；
+  2. **11/13 ~ 11/16（设计图纸与原型并行制作）**：吴与同完成架构图、UML 五大核心图及 12 实体 E-R/ORM 图（`ef1f121`、`6d664d7`）；何卓文同步补齐后台 5 模块与前台 8 视图高保真交互原型（`d073bed`、`355d22c`）并组装墨刀公开预览版；赵海翔绘制并核验云边物理部署拓扑图（`f22b612`）；
+  3. **11/17 ~ 11/20（国标文档编审与交叉验收）**：吴与同主笔完成两份符合 GB/T 8567-2006 的设计说明书定稿（`def5d1c`、`474d3f8`）；赵海翔编写自动化渲染脚本（`8d6900f`）统一导出高清图集与正式 PDF，全员完成图文交叉核对、原型界面走查与博客汇总发布。
+- **团队成员协同合影与环境基线**：团队线下分工讨论合影已在[第一次团队作业博客](../../BLOG.md)展示；本次硬件探针与跨平台代码均已在仓库 `deskmate/` 中留痕可查。
 
 ### 3.4 GitHub 团队全员贡献记录
 

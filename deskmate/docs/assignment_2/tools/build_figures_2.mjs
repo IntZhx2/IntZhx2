@@ -422,14 +422,14 @@ export async function buildFiguresPart2(outDir) {
       fields: [['PK', 'user_id', 'INTEGER'], ['', 'state', 'JSON (FocusState)']]
     });
     const tWs = erEntity({
-      x: 55, y: 315, w: 305, name: 'workspaceprofile', subtitle: '工作台预设配置表',
+      x: 45, y: 315, w: 295, name: 'workspaceprofile', subtitle: '工作台预设配置表',
       fields: [
         ['PK', 'id', 'INTEGER'], ['FK', 'user_id', 'INTEGER → user.id'], ['', 'name / aliases', 'VARCHAR / JSON'],
         ['', 'focus_minutes', 'INTEGER (45)'], ['', 'lamp / ac', 'JSON'], ['', 'items / layout', 'JSON / VARCHAR'], ['', 'custom_layout', 'JSON?']
       ]
     });
     const tSess = erEntity({
-      x: 410, y: 300, w: 380, name: 'focussession', subtitle: '专注会话历史表',
+      x: 425, y: 300, w: 375, name: 'focussession', subtitle: '专注会话历史表',
       fields: [
         ['PK', 'id', 'INT'], ['FK', 'user_id', 'INT → user.id'], ['FK', 'workspace_id', 'INT?'],
         ['', 'workspace_name / goal', 'STR'], ['', 'started_at / ended_at', 'STR (UTC)'],
@@ -437,7 +437,7 @@ export async function buildFiguresPart2(outDir) {
       ]
     });
     const tVoice = erEntity({
-      x: 840, y: 305, w: 355, name: 'voicelog', subtitle: '语音与智能体交互审计表',
+      x: 845, y: 305, w: 355, name: 'voicelog', subtitle: '语音与智能体交互审计表',
       fields: [
         ['PK', 'id', 'INT'], ['IDX', 'user_id', 'INT'], ['', 'at', 'STR (UTC)'],
         ['', 'text / reply', 'STR'], ['', 'route', 'fast|orchestrator|...'],
@@ -472,14 +472,14 @@ export async function buildFiguresPart2(outDir) {
 
     // 联系连线与基数标注
     body += arrowLine({ points: [[610, 175], [685, 175]], label: '1 : 1', labelY: 166, markerEnd: '' });
-    body += arrowLine({ points: [[950, 175], [1020, 175]], color: PALETTE.lineLight, dashed: true, markerEnd: '' });
-    body += arrowLine({ points: [[420, 258], [420, 278], [220, 278], [220, 315]], label: '1 : N 拥有', labelX: 300, labelY: 270, color: PALETTE.green });
-    body += arrowLine({ points: [[475, 258], [475, 300]], label: '1 : N', labelX: 498, labelY: 280, color: PALETTE.green });
+    body += arrowLine({ points: [[475, 130], [475, 114], [1160, 114], [1160, 130]], label: '1 : 1 断点', labelX: 820, labelY: 110, color: PALETTE.amber, markerEnd: '' });
+    body += arrowLine({ points: [[420, 258], [420, 278], [200, 278], [200, 315]], label: '1 : N 拥有', labelX: 295, labelY: 270, color: PALETTE.green });
+    body += arrowLine({ points: [[475, 258], [475, 300]], label: '1 : N', labelX: 500, labelY: 280, color: PALETTE.green });
     body += arrowLine({ points: [[545, 258], [545, 278], [980, 278], [980, 305]], label: '1 : N 审计', labelX: 775, labelY: 270, color: PALETTE.amber });
-    body += arrowLine({ points: [[360, 415], [410, 415]], label: '0..1 : N', labelX: 385, labelY: 405, color: PALETTE.blue });
-    body += arrowLine({ points: [[540, 530], [540, 642]], label: '1 : N 触发', labelX: 575, labelY: 595, color: PALETTE.rose });
-    body += arrowLine({ points: [[380, 258], [380, 595], [190, 595], [190, 642]], dashed: true, label: 'User 1 : N (全表租户隔离)', labelX: 1120, labelY: 590, color: PALETTE.blue });
-    body += arrowLine({ points: [[380, 595], [1342, 595], [1342, 642]], dashed: true, markerEnd: 'url(#arrowBlue)', color: PALETTE.blue });
+    body += arrowLine({ points: [[340, 415], [425, 415]], label: '0..1 : N', labelX: 382, labelY: 403, color: PALETTE.blue });
+    body += arrowLine({ points: [[540, 508], [540, 642]], label: '1 : N 触发', labelX: 575, labelY: 572, color: PALETTE.rose });
+    body += arrowLine({ points: [[610, 232], [822, 232], [822, 595], [190, 595], [190, 642]], dashed: true, label: 'User 1 : N (全表租户隔离)', labelX: 1120, labelY: 590, color: PALETTE.blue });
+    body += arrowLine({ points: [[822, 595], [1342, 595], [1342, 642]], dashed: true, markerEnd: 'url(#arrowBlue)', color: PALETTE.blue });
 
     await fs.writeFile(
       path.join(outDir, '15_db_er.svg'),

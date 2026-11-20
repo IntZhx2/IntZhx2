@@ -40,7 +40,9 @@ DeskMate 需要管理两类生命周期截然不同的数据：
 | :--- | :--- | :--- |
 | **3NF** | Third Normal Form | 第三范式，关系数据库消除传递依赖的规范化标准 |
 | **AC** | Air Conditioner | 空调设备逻辑实体名 |
+| **AI** | Artificial Intelligence | 人工智能（用于每日 AI 复盘点评与智能体推理） |
 | **API** | Application Programming Interface | 应用程序编程接口 |
+| **CRUD** | Create, Read, Update, Delete | 增加、读取、更新、删除四类基本数据操作 |
 | **DB / DBDD** | Database / Database Design Description | 数据库 / 数据库设计说明书 |
 | **DBMS** | Database Management System | 数据库管理系统（本项目默认为 SQLite 3，兼容 PostgreSQL） |
 | **DDL** | Data Definition Language | 数据定义语言（如 `CREATE TABLE`、`CREATE INDEX`） |
@@ -49,6 +51,7 @@ DeskMate 需要管理两类生命周期截然不同的数据：
 | **ER** | Entity-Relationship | 实体-联系模型，概念结构设计核心工具 |
 | **FK / PK / UK** | Foreign Key / Primary Key / Unique Key | 外键 / 主键 / 唯一键约束 |
 | **GB/T** | Guobiao / Tuijian | 中华人民共和国推荐性国家标准 |
+| **HTTP / WS** | Hypertext Transfer Protocol / WebSocket | 超文本传输协议 / 全双工长连接协议 |
 | **IDX** | Index | 数据库普通索引或复合查询索引 |
 | **ISO 8601** | International Organization for Standardization 8601 | 国际标准时间格式，本库持久化时间统一为带时区 UTC ISO 字符串 |
 | **JSON** | JavaScript Object Notation | 半结构化对象交换格式（映射为 SQLAlchemy `Column(JSON)`） |

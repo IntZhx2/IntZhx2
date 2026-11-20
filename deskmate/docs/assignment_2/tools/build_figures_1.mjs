@@ -286,21 +286,19 @@ export async function buildFiguresPart1(outDir) {
       admRule: { cx: 830, cy: 820, rx: 98, ry: 25, lines: ['快速路径正则与阈值配置'], fill: PALETTE.blueSoft, stroke: PALETTE.blue },
     };
 
-    for (const u of Object.values(ucs)) {
-      body += useCase(u);
-    }
-
-    // 关联线：用户 -> 前台用例
-    [ucs.login, ucs.ws, ucs.voiceFast, ucs.focus, ucs.report].forEach(u => {
-      body += arrowLine({ points: [[148, 225], [u.cx - u.rx, u.cy]], markerEnd: '', color: PALETTE.green });
+    // 关联线先绘制（位于用例椭圆底层），并沿行间走廊走线避免穿越文本
+    // 用户 -> 前台用例
+    [ucs.login, ucs.ws, ucs.voiceFast, ucs.focus].forEach(u => {
+      body += arrowLine({ points: [[148, 220], [u.cx - u.rx, u.cy]], markerEnd: '', color: PALETTE.green });
     });
-    body += arrowLine({ points: [[148, 240], [315, 310], [560, 358]], markerEnd: '', color: PALETTE.green });
-    body += arrowLine({ points: [[148, 210], [558, 205]], markerEnd: '', color: PALETTE.green });
+    body += arrowLine({ points: [[148, 205], [295, 165], [535, 165], [568, 195]], markerEnd: '', color: PALETTE.green });
+    body += arrowLine({ points: [[148, 228], [295, 326], [535, 326], [568, 355]], markerEnd: '', color: PALETTE.green });
+    body += arrowLine({ points: [[148, 238], [282, 515], [535, 515], [575, 550]], markerEnd: '', color: PALETTE.green });
 
     // 演示评审员
-    [ucs.login, ucs.demoSandbox, ucs.report].forEach(u => {
-      body += arrowLine({ points: [[148, 490], [u.cx - u.rx, u.cy]], markerEnd: '', color: PALETTE.purple });
-    });
+    body += arrowLine({ points: [[148, 478], [282, 205], [324, 205]], markerEnd: '', color: PALETTE.purple });
+    body += arrowLine({ points: [[148, 492], [ucs.demoSandbox.cx - ucs.demoSandbox.rx, ucs.demoSandbox.cy]], markerEnd: '', color: PALETTE.purple });
+    body += arrowLine({ points: [[148, 502], [285, 612], [545, 612], [585, 585]], markerEnd: '', color: PALETTE.purple });
 
     // 管理员
     [ucs.admNode, ucs.admUser, ucs.admLog].forEach(u => {
@@ -311,11 +309,15 @@ export async function buildFiguresPart1(outDir) {
 
     // 右侧系统参与者关联
     body += arrowLine({ points: [[1288, 235], [1014, 285]], markerEnd: '', color: PALETTE.amber });
-    body += arrowLine({ points: [[1288, 250], [745, 365]], markerEnd: '', color: PALETTE.amber });
+    body += arrowLine({ points: [[1288, 250], [1055, 326], [735, 326], [715, 350]], markerEnd: '', color: PALETTE.amber });
     body += arrowLine({ points: [[1288, 495], [1014, 290]], markerEnd: '', color: PALETTE.green });
-    body += arrowLine({ points: [[1288, 505], [502, 375]], markerEnd: '', color: PALETTE.green });
-    body += arrowLine({ points: [[1288, 755], [745, 380]], markerEnd: '', color: PALETTE.rose });
+    body += arrowLine({ points: [[1288, 505], [1045, 418], [525, 418], [485, 388]], markerEnd: '', color: PALETTE.green });
+    body += arrowLine({ points: [[1288, 755], [1055, 515], [765, 515], [718, 392]], markerEnd: '', color: PALETTE.rose });
     body += arrowLine({ points: [[1288, 765], [742, 565]], markerEnd: '', color: PALETTE.rose });
+
+    for (const u of Object.values(ucs)) {
+      body += useCase(u);
+    }
 
     // <<include>> 与 <<extend>> 关系
     body += arrowLine({ points: [[502, 285], [826, 285]], dashed: true, label: '<<include>>', color: PALETTE.blue, markerEnd: 'url(#openArrow)' });
@@ -519,25 +521,25 @@ export async function buildFiguresPart1(outDir) {
     });
 
     const cVoice = umlClass({
-      x: 60, y: 115, w: 360, title: 'VoiceRouter', headerFill: PALETTE.blueSoft, stroke: PALETTE.blue,
+      x: 95, y: 115, w: 335, title: 'VoiceRouter', headerFill: PALETTE.blueSoft, stroke: PALETTE.blue,
       attrs: ['- rt: Runtime', '+ FAST_PATH: list[tuple]'],
       methods: ['+ route(text, conv_id): tuple', '+ execute_fast(action, match): tuple']
     });
 
     const cOrch = umlClass({
-      x: 60, y: 310, w: 360, title: 'Orchestrator', headerFill: PALETTE.blueSoft, stroke: PALETTE.blue,
+      x: 95, y: 310, w: 335, title: 'Orchestrator', headerFill: PALETTE.blueSoft, stroke: PALETTE.blue,
       attrs: ['- rt: Runtime', '+ histories: OrderedDict'],
       methods: ['+ run(text, conv_id): tuple', '+ delegate(agent, task): str', '+ loop(agent, messages, tools): str', '+ dispatch(agent, name, args): Any']
     });
 
     const cWork = umlClass({
-      x: 60, y: 535, w: 360, title: 'WorkspaceExecutor', headerFill: PALETTE.blueSoft, stroke: PALETTE.blue,
+      x: 95, y: 535, w: 335, title: 'WorkspaceExecutor', headerFill: PALETTE.blueSoft, stroke: PALETTE.blue,
       attrs: ['- runtime: Runtime', '- lock: asyncio.Lock'],
       methods: ['+ start(workspace, goal, min): dict']
     });
 
     const cLLM = umlClass({
-      x: 60, y: 695, w: 360, title: 'LLMClient', headerFill: PALETTE.purpleSoft, stroke: PALETTE.purple,
+      x: 95, y: 695, w: 335, title: 'LLMClient', headerFill: PALETTE.purpleSoft, stroke: PALETTE.purple,
       attrs: ['- config: Config', '- http: httpx.AsyncClient'],
       methods: ['+ complete(msgs, tools, model, on_delta): dict']
     });
@@ -579,7 +581,7 @@ export async function buildFiguresPart1(outDir) {
     });
 
     const cWB = umlClass({
-      x: 765, y: 720, w: 270, title: 'IWellbeingEngine', stereotype: '<<Protocol / Interface>>', headerFill: PALETTE.roseSoft, stroke: PALETTE.rose,
+      x: 765, y: 720, w: 270, title: 'IWellbeingEngine', stereotype: '<<Protocol · WellbeingEngine>>', headerFill: PALETTE.roseSoft, stroke: PALETTE.rose,
       attrs: [],
       methods: ['+ on_minute_stats(stat, focus, temp)', '+ check_flow_extension(session_id)', '+ on_user_left(is_locked)', '+ generate_daily_report(date_str)']
     });
@@ -593,10 +595,10 @@ export async function buildFiguresPart1(outDir) {
     body += cRuntime.svg + cVoice.svg + cOrch.svg + cWork.svg + cLLM.svg + cEdgeHub.svg + cVirtual.svg + cWebHub.svg + cFocus.svg + cPresence.svg + cStore.svg + cWB.svg + cCImpl.svg;
 
     // 组合/聚合/依赖关系线
-    body += arrowLine({ points: [[560, 175], [420, 175]], markerStart: 'url(#diamondSolid)', markerEnd: 'url(#openArrow)', label: '1' });
-    body += arrowLine({ points: [[560, 270], [490, 270], [490, 395], [420, 395]], markerStart: 'url(#diamondSolid)', markerEnd: 'url(#openArrow)' });
-    body += arrowLine({ points: [[560, 340], [470, 340], [470, 580], [420, 580]], markerStart: 'url(#diamondSolid)', markerEnd: 'url(#openArrow)' });
-    body += arrowLine({ points: [[240, 505], [240, 695]], dashed: true, markerEnd: 'url(#openArrow)', label: '调用大模型' });
+    body += arrowLine({ points: [[560, 175], [430, 175]], markerStart: 'url(#diamondSolid)', markerEnd: 'url(#openArrow)', label: '1' });
+    body += arrowLine({ points: [[560, 270], [495, 270], [495, 395], [430, 395]], markerStart: 'url(#diamondSolid)', markerEnd: 'url(#openArrow)' });
+    body += arrowLine({ points: [[560, 340], [472, 340], [472, 580], [430, 580]], markerStart: 'url(#diamondSolid)', markerEnd: 'url(#openArrow)' });
+    body += arrowLine({ points: [[95, 415], [48, 415], [48, 745], [95, 745]], dashed: true, markerEnd: 'url(#openArrow)', label: '调用大模型', labelX: 48, labelY: 585 });
 
     body += arrowLine({ points: [[900, 195], [1030, 195]], markerStart: 'url(#diamondSolid)', markerEnd: 'url(#openArrow)' });
     body += arrowLine({ points: [[1225, 290], [1225, 345]], markerStart: 'url(#diamondHollow)', markerEnd: 'url(#openArrow)', label: '离线降级' });
@@ -650,12 +652,12 @@ export async function buildFiguresPart1(outDir) {
       methods: ['+ set_dpi_awareness()*', '+ get_open_windows()*', '+ arrange_windows(layout)*', '+ take_screenshot(target)*', '+ read_clipboard() / write_clipboard()*', '+ open_app(name) / open_folder()*']
     });
     const cPlatWin = umlClass({
-      x: 410, y: 365, w: 315, title: 'WinPlatformImpl', headerFill: PALETTE.greenSoft, stroke: PALETTE.green,
+      x: 410, y: 365, w: 315, title: 'WindowsPlatform', headerFill: PALETTE.greenSoft, stroke: PALETTE.green,
       attrs: ['- dpi_aware: bool'],
       methods: ['+ set_dpi_awareness() // DPI=2', '+ arrange_windows() // pywin32', '+ take_screenshot() // mss+PIL']
     });
     const cPlatMock = umlClass({
-      x: 410, y: 530, w: 315, title: 'MockPlatformImpl', headerFill: '#f4f5f4', stroke: PALETTE.line,
+      x: 410, y: 530, w: 315, title: 'MockPlatform', headerFill: '#f4f5f4', stroke: PALETTE.line,
       attrs: ['- mock_windows: list', '- mock_clipboard: str'],
       methods: ['+ arrange_windows() // 内存模拟', '+ take_screenshot() // 占位图']
     });

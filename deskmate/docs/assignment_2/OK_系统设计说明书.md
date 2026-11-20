@@ -46,8 +46,10 @@
 | 缩写 / 术语 | 英文全称 / 源名称 | 中文定义与在本系统中的含义 |
 | :--- | :--- | :--- |
 | **AC** | Air Conditioner | 空调设备，本系统中指经小爱红外通道控制的宿舍/书房空调 |
+| **AI** | Artificial Intelligence | 人工智能，本系统中用于多智能体规划、视觉分析与每日复盘点评 |
 | **API** | Application Programming Interface | 应用程序编程接口 |
 | **BLE** | Bluetooth Low Energy | 低功耗蓝牙协议，小米人体传感器 2 与温湿度计 3 的本地通信方式 |
+| **CI** | Continuous Integration | 持续集成，自动化测试与构建验证环境 |
 | **CPU** | Central Processing Unit | 中央处理器 |
 | **CRUD** | Create, Read, Update, Delete | 增加、读取、更新、删除四类基本数据操作 |
 | **DB / DBDD** | Database / Database Design Description | 数据库 / 数据库设计说明书（配套文档 `OK_数据库设计说明书.pdf`） |
@@ -61,14 +63,19 @@
 | **HA** | Home Assistant | 开源智能家居本地控制中枢（运行于本地 Docker 容器 `8123` 端口） |
 | **HTTP / HTTPS** | Hypertext Transfer Protocol (Secure) | 超文本传输协议（安全加密版） |
 | **IDE** | Integrated Development Environment | 集成开发环境（如 VS Code） |
+| **IP** | Internet Protocol | 网际互连协议（及公网 IP 地址） |
 | **IR** | Infrared | 红外线遥控信号（小爱音箱 Play 增强版发射 38kHz 红外控制空调） |
 | **ISO 8601** | International Organization for Standardization 8601 | 国际日期与时间表示标准，本系统统一采用带时区格式（如 `2026-11-20T21:30:00+08:00`） |
+| **JPEG** | Joint Photographic Experts Group | 联合图像专家小组标准，本系统内存截图压缩传输格式 |
 | **JSON** | JavaScript Object Notation | 轻量级数据交换格式 |
 | **JWT** | JSON Web Token | 基于 JSON 的开放鉴权令牌标准，本系统采用 `HS256` 算法 |
 | **LLM** | Large Language Model | 大语言模型（如 `qwen-plus` 主模型、`qwen-turbo` 快速模型） |
+| **LRU** | Least Recently Used | 最近最少使用淘汰策略（用于限制内存对话历史容量） |
 | **MIoT** | Xiaomi IoT | 小米物联网设备通信协议规范 |
+| **OS** | Operating System | 操作系统（本项目面向 Windows 10/11 现场端与 Linux 容器服务端） |
 | **Orchestrator** | Multi-Agent Orchestrator | 多智能体协调者，负责复杂意图理解、任务分解与子智能体委派 |
 | **ORM** | Object-Relational Mapping | 对象关系映射（本系统基于 SQLModel 实现） |
+| **P0 / P1 / P2** | Priority 0 / 1 / 2 | 需求优先级分层：P0 为必交付核心，P1 为体验增强，P2 为远期展望 |
 | **PBKDF2** | Password-Based Key Derivation Function 2 | 基于口令的密钥派生哈希算法（本项目采用 SHA-256 迭代 260,000 次） |
 | **PC** | Personal Computer | 个人计算机（本系统现场演示端为 Windows 10/11 笔记本） |
 | **PRD** | Product Requirements Document | 产品需求文档 |
@@ -151,7 +158,7 @@
 
 | 逻辑设备名 | 真实硬件型号 | Home Assistant 物理实体 / 通道 | 物理连接链路 | 核心控制参数与保护边界 |
 | :--- | :--- | :--- | :--- | :--- |
-| `lamp` | 米家台灯 1S (`lamp4`) | `light.yeelink_cn_313523278_lamp4_s_2_light` | Wi-Fi → 小米云 / HA | 亮度 `1~100%`；**色温强制保护 `2600K~5000K`** |
+| `lamp` | 米家台灯 1S (`lamp4`) | `light.yeelink_cn_313523278_lamp4_s_2_light` | Wi-Fi → 小米云 / HA | 亮度 `1~100%`；**Edge 物理钳位 `2600K~5000K`**（平台契约 v2 校验 `2500~4800K`，有效交集 `2600~4800K`） |
 | `plug` | 米家智能插座 3 (`v3`) | `switch.cuco_cn_945537660_v3_on_p_2_1` | Wi-Fi → 小米云 / HA | 开关控制 + 实时功率监测 (`W`) |
 | `motion` | 小米人体传感器 2 (`bmgl01`) | `event.lumi_..._bmgl01_motion_detected_e_2_1` | BLE 蓝牙 → 小爱网关 | 移动事件 + 光照强度 (`Weak`/`Strong`)，只读 |
 | `climate` | 米家温湿度计 3 (`t9`) | `sensor.miaomiaoc_..._t9_temperature_p_3_1001` | BLE 蓝牙 → 小爱网关 | 实时温度 (`℃`)、湿度 (`%`)，只读 |
@@ -217,13 +224,13 @@
 核心类职责说明（精确对应后端源码）：
 - **`Runtime`**：按 `user_id` 隔离的运行时聚合根，组合 `StateStore`、`EdgeHub`、`WebHub`、`FocusEngine`、`PresenceEngine`、`VoiceRouter`、`Orchestrator`，并持有 `asyncio.Lock` 防止并发对话冲突。
 - **`EdgeHub` & `VirtualEdge`**：`EdgeHub` 管理真实 Edge 单连接与基于 `asyncio.Future` 的 RPC 关联表 `pending`；当真实 Edge 离线或用户为 `demo` 账号时透明委派 `VirtualEdge`，且**严格保证 RPC 执行中断线不自动重放**。
-- **`IWellbeingEngine`**：采用 Python `Protocol` 定义成员 C 健康模块与成员 B 平台之间的进程内依赖注入契约，包含 `on_minute_stats`、`check_flow_extension`、`on_user_left`、`generate_daily_report` 四个接口方法。
+- **`IWellbeingEngine`**：在 `CONTRACTS §8` 中定义为跨模块抽象接口，在 `backend/app/integrations.py` 中对应 Python `Protocol` 类 `WellbeingEngine`，承担成员 C 健康模块与成员 B 平台之间的进程内依赖注入契约，包含 `on_minute_stats`、`check_flow_extension`、`on_user_left`、`generate_daily_report` 四个接口方法。
 
 #### 3.3.2 边缘端跨平台抽象与数据实体类图 (`edge/` & `db.py`)
 
 ![图 8 Edge 跨平台抽象层与后端 SQLModel 实体类图](figures/08_uml_class_edge_orm.svg)
 
-边缘端采用**抽象工厂 + 适配器模式**：`PlatformBase` 定义了 `set_dpi_awareness`、`arrange_windows`、`take_screenshot`、`read_clipboard`、`write_clipboard` 等 11 个抽象方法；运行时根据系统平台由 `platform_factory.py` 返回 `WinPlatformImpl`（调用 `pywin32` / `mss` / `pynput`）或 `MockPlatformImpl`（供 macOS/Linux CI 环境跑通单元测试）。
+边缘端采用**抽象工厂 + 适配器模式**：`PlatformBase` 定义了 `set_dpi_awareness`、`arrange_windows`、`take_screenshot`、`read_clipboard`、`write_clipboard` 等 11 个抽象方法；运行时根据系统平台由 `platform_factory.py` 返回 `WindowsPlatform`（调用 `pywin32` / `mss` / `pynput`）或 `MockPlatform`（供 macOS/Linux CI 环境跑通单元测试）。
 
 ### 3.4 重要算法模块动态时序设计（UML 时序图）
 
@@ -314,7 +321,9 @@
 
 ![图 18 前台多智能体对话与结果抽屉原型 F-P04](figures/proto_front_04_chat.png)
 
-![图 19 后台运维总览原型 A-P01 与 VoiceLog 隐私审计原型 A-P04](figures/proto_admin_04_voicelog.png)
+![图 19 后台运维总览原型 A-P01 运维与节点健康](figures/proto_admin_01_overview.png)
+
+![图 20 后台 VoiceLog 隐私审计原型 A-P04](figures/proto_admin_04_voicelog.png)
 
 ---
 

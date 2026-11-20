@@ -7,6 +7,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
+import zlib from 'node:zlib';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -18,12 +19,96 @@ const protoHtml = path.join(root, 'prototype/index.html');
 const edgeBin = process.env.EDGE_PATH || process.env.CHROME_PATH || '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge';
 const tmpBase = await fs.mkdtemp(path.join(os.tmpdir(), 'deskmate-render-'));
 
+function crc32(buf) {
+  let c = 0xffffffff;
+  for (let i = 0; i < buf.length; i++) {
+    c ^= buf[i];
+    for (let k = 0; k < 8; k++) c = (c >>> 1) ^ (c & 1 ? 0xedb88320 : 0);
+  }
+  return (c ^ 0xffffffff) >>> 0;
+}
+
+function makePngChunk(type, data) {
+  const len = Buffer.alloc(4);
+  len.writeUInt32BE(data.length, 0);
+  const typeBuf = Buffer.from(type, 'ascii');
+  const crcBuf = Buffer.alloc(4);
+  crcBuf.writeUInt32BE(crc32(Buffer.concat([typeBuf, data])), 0);
+  return Buffer.concat([len, typeBuf, data, crcBuf]);
+}
+
+async function cropPngTop(pngPath, targetW, targetH) {
+  const buf = await fs.readFile(pngPath);
+  let pos = 8;
+  let ihdr = null;
+  const idats = [];
+  while (pos < buf.length) {
+    const len = buf.readUInt32BE(pos);
+    const type = buf.subarray(pos + 4, pos + 8).toString('ascii');
+    const data = buf.subarray(pos + 8, pos + 8 + len);
+    pos += 12 + len;
+    if (type === 'IHDR') ihdr = Buffer.from(data);
+    else if (type === 'IDAT') idats.push(data);
+    else if (type === 'IEND') break;
+  }
+  const w = ihdr.readUInt32BE(0);
+  const h = ihdr.readUInt32BE(4);
+  const colorType = ihdr[9];
+  const bpp = colorType === 6 ? 4 : colorType === 2 ? 3 : 4;
+  if (w === targetW && h === targetH) return;
+  const raw = zlib.inflateSync(Buffer.concat(idats));
+  const rowBytes = w * bpp;
+  const stride = 1 + rowBytes;
+  const outH = Math.min(targetH, h);
+  const outW = Math.min(targetW, w);
+  const outRowBytes = outW * bpp;
+  const outRaw = Buffer.alloc(outH * (1 + outRowBytes));
+  let prev = Buffer.alloc(rowBytes);
+  const cur = Buffer.alloc(rowBytes);
+  for (let y = 0; y < outH; y++) {
+    const off = y * stride;
+    const f = raw[off];
+    for (let x = 0; x < rowBytes; x++) {
+      const v = raw[off + 1 + x];
+      const a = x >= bpp ? cur[x - bpp] : 0;
+      const b = prev[x];
+      const c = x >= bpp ? prev[x - bpp] : 0;
+      let val = v;
+      if (f === 1) val = (v + a) & 0xff;
+      else if (f === 2) val = (v + b) & 0xff;
+      else if (f === 3) val = (v + ((a + b) >> 1)) & 0xff;
+      else if (f === 4) {
+        const p = a + b - c;
+        const pa = Math.abs(p - a), pb = Math.abs(p - b), pc = Math.abs(p - c);
+        const pr = pa <= pb && pa <= pc ? a : pb <= pc ? b : c;
+        val = (v + pr) & 0xff;
+      }
+      cur[x] = val;
+    }
+    const outOff = y * (1 + outRowBytes);
+    outRaw[outOff] = 0;
+    cur.copy(outRaw, outOff + 1, 0, outRowBytes);
+    cur.copy(prev);
+  }
+  ihdr.writeUInt32BE(outW, 0);
+  ihdr.writeUInt32BE(outH, 4);
+  const sig = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
+  const outBuf = Buffer.concat([
+    sig,
+    makePngChunk('IHDR', ihdr),
+    makePngChunk('IDAT', zlib.deflateSync(outRaw)),
+    makePngChunk('IEND', Buffer.alloc(0)),
+  ]);
+  await fs.writeFile(pngPath, outBuf);
+}
+
 function runEdge(args) {
   const userDataDir = path.join(tmpBase, `profile-${Math.random().toString(36).slice(2, 8)}`);
   execFileSync(edgeBin, [
-    '--headless',
+    '--headless=new',
     '--no-sandbox',
     '--disable-gpu',
+    '--use-gl=swiftshader',
     '--hide-scrollbars',
     `--user-data-dir=${userDataDir}`,
     ...args,
@@ -350,12 +435,15 @@ try {
       `<!doctype html><html><body style="margin:0;padding:0;background:#fff;overflow:hidden;"><img src="${pathToFileURL(svgPath).href}" style="display:block;width:${vw}px;height:${vh}px;"/></body></html>`
     );
     const pngPath = svgPath.replace('.svg', '.png');
+    const winW = Math.ceil(vw);
+    const winH = Math.ceil(vh);
     runEdge([
       `--screenshot=${pngPath}`,
-      `--window-size=${Math.ceil(vw)},${Math.ceil(vh)}`,
+      `--window-size=${winW},${winH + 80}`,
       '--force-device-scale-factor=2',
       pathToFileURL(wrapHtml).href,
     ]);
+    await cropPngTop(pngPath, winW * 2, winH * 2);
     console.log(`  ✓ ${name} -> ${path.basename(pngPath)} (${vw}x${vh} @2x)`);
   }
 
@@ -364,7 +452,7 @@ try {
     { view: 'front_login', out: 'proto_front_01_login.png', w: 1440, h: 900 },
     { view: 'front_dashboard', out: 'proto_front_02_dashboard.png', w: 1440, h: 1020 },
     { view: 'front_workspaces', out: 'proto_front_03_workspaces.png', w: 1440, h: 860 },
-    { view: 'front_chat', out: 'proto_front_04_chat.png', w: 1440, h: 860 },
+    { view: 'front_chat', out: 'proto_front_04_chat.png', w: 1440, h: 900 },
     { view: 'front_reports', out: 'proto_front_05_reports.png', w: 1440, h: 880 },
     { view: 'front_demo', out: 'proto_front_06_demo.png', w: 1440, h: 840 },
     { view: 'front_settings', out: 'proto_front_07_settings.png', w: 1440, h: 840 },
@@ -381,10 +469,11 @@ try {
     const url = `${pathToFileURL(protoHtml).href}?view=${s.view}&capture=1`;
     runEdge([
       `--screenshot=${outPng}`,
-      `--window-size=${s.w},${s.h}`,
+      `--window-size=${s.w},${s.h + 80}`,
       '--force-device-scale-factor=2',
       url,
     ]);
+    await cropPngTop(outPng, s.w * 2, s.h * 2);
     console.log(`  ✓ ${s.view} -> ${s.out} (${s.w}x${s.h})`);
   }
 

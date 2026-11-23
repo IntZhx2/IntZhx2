@@ -9,6 +9,16 @@ from ..platform_factory import get_platform
 
 platform = get_platform()
 
+_config_targets: dict[str, Any] = {}
+
+
+def bind_config_targets(input_monitor: Any = None, voice_bridge: Any = None) -> None:
+    """绑定运行时配置接收对象，供 edge_config_update 热更新。"""
+    if input_monitor is not None:
+        _config_targets["input_monitor"] = input_monitor
+    if voice_bridge is not None:
+        _config_targets["voice_bridge"] = voice_bridge
+
 
 class OpenAppArgs(BaseModel):
     name: str = Field(description="应用程序名称，如 chrome, code, notepad")
@@ -52,6 +62,18 @@ class TakeScreenshotArgs(BaseModel):
 class ShowWinToastArgs(BaseModel):
     title: str = Field(description="通知标题")
     message: str = Field(description="通知详细正文")
+
+
+class CreateNoteArgs(BaseModel):
+    title: str = Field(max_length=100, description="笔记标题（不含路径分隔符）")
+    content: str = Field(description="笔记 Markdown 正文")
+
+
+class EdgeConfigUpdateArgs(BaseModel):
+    app_whitelist: list[str] | None = Field(default=None, description="允许启动的应用白名单")
+    study_apps: list[str] | None = Field(default=None, description="学习类进程或网站关键词")
+    entertainment_apps: list[str] | None = Field(default=None, description="娱乐类进程或网站关键词")
+    voice_takeover_prefixes: list[str] | None = Field(default=None, description="语音接管前缀词表")
 
 
 # 注册工具
@@ -161,4 +183,48 @@ async def tool_take_screenshot(target: str = "screen", max_side: int = 1280) -> 
 )
 async def tool_show_win_toast(title: str, message: str) -> dict[str, Any]:
     platform.show_toast(title, message)
+    return {}
+
+
+@registry.register(
+    name="get_selected_text",
+    description="读取当前前台窗口选中的文本内容",
+    timeout_s=3
+)
+async def tool_get_selected_text() -> dict[str, Any]:
+    text = platform.get_selected_text()
+    return {"text": text[:8000]}
+
+
+@registry.register(
+    name="create_note",
+    description="在桌面 DeskMateNotes 目录新建 Markdown 笔记",
+    args_schema=CreateNoteArgs,
+    timeout_s=5
+)
+async def tool_create_note(title: str, content: str) -> dict[str, Any]:
+    path = platform.create_note(title, content)
+    return {"path": path}
+
+
+@registry.register(
+    name="edge_config_update",
+    description="同步后端下发的应用白名单、应用分类与语音接管前缀配置",
+    args_schema=EdgeConfigUpdateArgs,
+    timeout_s=5
+)
+async def tool_edge_config_update(
+    app_whitelist: list[str] | None = None,
+    study_apps: list[str] | None = None,
+    entertainment_apps: list[str] | None = None,
+    voice_takeover_prefixes: list[str] | None = None,
+) -> dict[str, Any]:
+    if app_whitelist is not None:
+        platform.update_whitelist(app_whitelist)
+    monitor = _config_targets.get("input_monitor")
+    if monitor is not None and hasattr(monitor, "update_categories"):
+        monitor.update_categories(study_apps, entertainment_apps)
+    bridge = _config_targets.get("voice_bridge")
+    if voice_takeover_prefixes is not None and bridge is not None and hasattr(bridge, "update_prefixes"):
+        bridge.update_prefixes(voice_takeover_prefixes)
     return {}

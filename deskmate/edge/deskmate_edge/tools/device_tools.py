@@ -58,7 +58,7 @@ async def call_ha_service(domain: str, service: str, payload: dict[str, Any]) ->
 class LampSetArgs(BaseModel):
     on: bool | None = Field(default=None, description="台灯开关状态")
     brightness: int | None = Field(default=None, ge=1, le=100, description="亮度百分比 (1-100)")
-    color_temp: int | None = Field(default=None, ge=2600, le=5000, description="色温开尔文 (2600-5000K)")
+    color_temp: int | None = Field(default=None, ge=2500, le=5000, description="色温开尔文 (2500-5000K)")
 
 
 class LampEffectArgs(BaseModel):
@@ -83,6 +83,19 @@ class SpeakerTtsArgs(BaseModel):
 
 class SpeakerExecDirectiveArgs(BaseModel):
     directive: str = Field(description="下发给小爱的自然语言指令，如'把空调调到26度'")
+
+
+class VoiceExpectReplyArgs(BaseModel):
+    seconds: int = Field(default=30, ge=1, le=30, description="语音桥等待确认回复的秒数")
+
+
+_voice_bridge: Any = None
+
+
+def bind_voice_bridge(bridge: Any) -> None:
+    """绑定运行中的 VoiceBridge 实例，以支持多轮确认窗口。"""
+    global _voice_bridge
+    _voice_bridge = bridge
 
 
 # 注册工具
@@ -215,4 +228,17 @@ async def tool_speaker_exec_directive(directive: str) -> dict[str, Any]:
         "entity_id": notify_directive,
         "message": json.dumps([directive, False])
     })
+    return {}
+
+
+@registry.register(
+    name="voice_expect_reply",
+    description="开启语音桥多轮确认等待窗口（秒）",
+    args_schema=VoiceExpectReplyArgs,
+    timeout_s=3
+)
+async def tool_voice_expect_reply(seconds: int = 30) -> dict[str, Any]:
+    if _voice_bridge is not None and hasattr(_voice_bridge, "expect_reply"):
+        _voice_bridge.expect_reply(seconds)
+    logger.info(f"已开启语音确认接管窗口: {seconds}s")
     return {}

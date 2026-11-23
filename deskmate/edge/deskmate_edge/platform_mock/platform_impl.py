@@ -14,6 +14,9 @@ class MockPlatform(PlatformBase):
 
     def __init__(self):
         self._clipboard: str = ""
+        self._selected_text: str = ""
+        self._notes: dict[str, str] = {}
+        self._whitelist: set[str] = {"code", "vscode", "chrome", "msedge", "firefox", "notepad", "explorer", "typora", "obsidian"}
 
     def set_dpi_awareness(self) -> None:
         logger.info("[MockPlatform] 设置 DPI 感知 (Mock 无操作)")
@@ -57,3 +60,19 @@ class MockPlatform(PlatformBase):
 
     def find_files(self, keyword: str, directory: str | None = None, limit: int = 5) -> list[dict[str, Any]]:
         return [{"path": f"D:/Projects/{keyword}", "name": keyword, "is_dir": True}]
+
+    def get_selected_text(self) -> str:
+        return self._selected_text or self._clipboard
+
+    def create_note(self, title: str, content: str) -> str:
+        import re
+
+        if not title or re.search(r'[\\/:*?"<>|]', title) or ".." in title:
+            raise ValueError("笔记标题不可包含非法路径字符")
+        path = f"D:/Desktop/DeskMateNotes/{title}.md"
+        self._notes[path] = content
+        logger.info(f"[MockPlatform] 创建笔记: {path}")
+        return path
+
+    def update_whitelist(self, apps: list[str]) -> None:
+        self._whitelist = {a.strip().lower().removesuffix(".exe") for a in apps if a.strip()}

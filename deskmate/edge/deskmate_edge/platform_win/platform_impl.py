@@ -35,6 +35,20 @@ APP_WHITELIST = {
 class WindowsPlatform(PlatformBase):
     """Windows 原生平台实现"""
 
+    def __init__(self) -> None:
+        self._allowed_apps: dict[str, str] = dict(APP_WHITELIST)
+
+    def update_whitelist(self, apps: list[str]) -> None:
+        updated = dict(APP_WHITELIST)
+        for item in apps:
+            raw = item.strip()
+            if not raw:
+                continue
+            key = raw.lower().removesuffix(".exe")
+            exe = raw if raw.lower().endswith(".exe") else f"{raw}.exe"
+            updated.setdefault(key, exe)
+        self._allowed_apps = updated
+
     def set_dpi_awareness(self) -> None:
         """解决 Windows 高分屏 (125%/150%/200%) 缩放导致窗口物理像素坐标偏移"""
         try:
@@ -212,8 +226,8 @@ class WindowsPlatform(PlatformBase):
             logger.warning(f"发送系统通知异常: {e}")
 
     def open_app(self, name: str) -> str:
-        key = name.strip().lower()
-        exe = APP_WHITELIST.get(key)
+        key = name.strip().lower().removesuffix(".exe")
+        exe = self._allowed_apps.get(key)
         if not exe:
             raise PermissionError(f"应用 '{name}' 不在白名单中")
         subprocess.Popen(exe, shell=True)
@@ -248,3 +262,37 @@ class WindowsPlatform(PlatformBase):
             if len(matches) >= limit:
                 break
         return matches
+
+    def get_selected_text(self) -> str:
+        """通过 Ctrl+C 尝试获取当前前台选区文本（无内容时回退剪贴板）。"""
+        try:
+            from pynput.keyboard import Controller, Key
+
+            prev = pyperclip.paste() or ""
+            pyperclip.copy("")
+            kb = Controller()
+            with kb.pressed(Key.ctrl):
+                kb.press("c")
+                kb.release("c")
+            time.sleep(0.12)
+            selected = pyperclip.paste() or ""
+            if not selected and prev:
+                pyperclip.copy(prev)
+                return ""
+            return selected
+        except Exception:
+            return pyperclip.paste() or ""
+
+    def create_note(self, title: str, content: str) -> str:
+        """在桌面 DeskMateNotes 目录写入 Markdown 笔记。"""
+        import re
+
+        if not title or re.search(r'[\\/:*?"<>|]', title) or ".." in title:
+            raise ValueError("笔记标题不可包含非法路径字符")
+        notes_dir = (Path.home() / "Desktop" / "DeskMateNotes").resolve()
+        notes_dir.mkdir(parents=True, exist_ok=True)
+        note_path = (notes_dir / f"{title}.md").resolve()
+        if note_path.parent != notes_dir:
+            raise PermissionError("禁止越界写入笔记路径")
+        note_path.write_text(content, encoding="utf-8")
+        return str(note_path)

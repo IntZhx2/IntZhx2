@@ -28,6 +28,55 @@ class VoiceBridge:
         self.token_file = EDGE_ROOT / ".mi.token"
         self.speaker_device_id = settings.SPEAKER_DEVICE_ID or "f91bfdb1-8b3a-427b-8a47-ce85269c6ca1"
         self.hardware = settings.SPEAKER_HARDWARE or "L05C"
+        self._expect_reply_until = 0.0
+        self._takeover_prefixes = ("帮我", "请", "桌伴", "准备一下", "查一下", "分析一下")
+        self._fast_keywords = (
+            "我要开始",
+            "开始学习",
+            "结束学习",
+            "结束专注",
+            "结束工作",
+            "退出专注",
+            "开灯",
+            "把灯打开",
+            "关灯",
+            "把灯关了",
+            "调亮",
+            "亮一点",
+            "调暗",
+            "暗一点",
+            "开空调",
+            "把空调打开",
+            "关空调",
+            "把空调关了",
+            "空调",
+            "现在多少度",
+            "室内温湿度",
+            "还剩多久",
+            "学了多久",
+        )
+
+    def expect_reply(self, seconds: int = 30) -> None:
+        """开启多轮确认等待窗口。"""
+        self._expect_reply_until = time.monotonic() + max(1, min(30, int(seconds)))
+
+    def update_prefixes(self, prefixes: list[str]) -> None:
+        """同步后端下发的语音接管前缀词表。"""
+        cleaned = tuple(p.strip() for p in prefixes if p.strip())
+        if cleaned:
+            self._takeover_prefixes = cleaned
+
+    def should_takeover(self, query: str) -> bool:
+        """判断是否应由 DeskMate 接管该语音指令。"""
+        text = query.strip()
+        if not text:
+            return False
+        if time.monotonic() <= self._expect_reply_until:
+            self._expect_reply_until = 0.0
+            return True
+        if text.startswith(self._takeover_prefixes):
+            return True
+        return any(text.startswith(kw) for kw in self._fast_keywords)
 
     def _load_auth(self) -> tuple[str, str]:
         """读取认证信息：userId, serviceToken"""
@@ -77,7 +126,7 @@ class VoiceBridge:
                     if msg_time > self._last_timestamp:
                         self._last_timestamp = msg_time
                         query = r.get("query", "").strip()
-                        if query:
+                        if query and self.should_takeover(query):
                             logger.info(f"[小爱语音桥捕获] \"{query}\" (时间戳: {msg_time})")
                             if self.on_voice_heard:
                                 await self.on_voice_heard(query, msg_time)

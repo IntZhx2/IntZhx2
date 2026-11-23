@@ -75,6 +75,9 @@ class RegisteredTool:
         except PermissionError as pe:
             logger.warning(f"工具 {self.name} 权限受限: {pe}")
             return False, {}, "PERMISSION_DENIED"
+        except ValueError as ve:
+            logger.warning(f"工具 {self.name} 参数非法: {ve}")
+            return False, {}, f"BAD_ARGS: {ve}"
         except ConnectionError as ce:
             logger.warning(f"工具 {self.name} 设备离线: {ce}")
             return False, {}, "DEVICE_OFFLINE"

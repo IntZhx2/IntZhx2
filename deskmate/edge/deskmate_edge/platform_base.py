@@ -64,3 +64,17 @@ class PlatformBase(ABC):
     def find_files(self, keyword: str, directory: str | None = None, limit: int = 5) -> list[dict[str, Any]]:
         """查找文件"""
         pass
+
+    @abstractmethod
+    def get_selected_text(self) -> str:
+        """获取当前选中文本（可选剪贴板辅助实现）"""
+        pass
+
+    @abstractmethod
+    def create_note(self, title: str, content: str) -> str:
+        """创建本地 Markdown 笔记并返回文件路径"""
+        pass
+
+    def update_whitelist(self, apps: list[str]) -> None:
+        """同步后端下发的应用白名单"""
+        return None

@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 import logging
 import sys
 from .config import settings
+from .ha_sync import HAStatePoller
 from .platform_factory import get_platform
 from .voice_bridge import VoiceBridge
 from .ws_client import EdgeWsClient
@@ -49,7 +50,7 @@ async def main():
     client = EdgeWsClient()
     loop = asyncio.get_running_loop()
 
-    # 4. 启动 A-12 键鼠活跃度与在座感知监听器 (无摄像头方案)
+    # 4. 启动 A-12 键鼠活跃度与在座/锁屏监听器 (无摄像头方案)
     monitor = None
     if not settings.MOCK_MODE and sys.platform == "win32":
         try:
@@ -61,12 +62,21 @@ async def main():
                     loop
                 )
 
-            monitor = InputActivityMonitor(on_minute_callback=on_minute)
+            def on_session(session_state: dict):
+                asyncio.run_coroutine_threadsafe(
+                    client.send_event("pc.session", session_state),
+                    loop
+                )
+
+            monitor = InputActivityMonitor(
+                on_minute_callback=on_minute,
+                on_session_callback=on_session,
+            )
             monitor.start()
         except Exception as e:
             logger.warning(f"启动键鼠监听异常: {e}")
 
-    # 5. 启动 A-02 小爱语音桥
+    # 5. 启动 A-02 小爱语音桥并绑定多轮确认与热更新入口
     async def on_voice(text: str, timestamp_ms: int):
         iso_time = datetime.now(timezone.utc).astimezone().isoformat()
         await client.send_event("voice.heard", {
@@ -76,9 +86,15 @@ async def main():
         })
 
     voice_bridge = VoiceBridge(on_voice_heard=on_voice)
+    device_tools.bind_voice_bridge(voice_bridge)
+    desktop_tools.bind_config_targets(input_monitor=monitor, voice_bridge=voice_bridge)
     voice_bridge.start()
 
-    # 6. 启动长连接主事件循环
+    # 6. 启动 Home Assistant 状态增量同步轮询器
+    ha_poller = HAStatePoller(send_event=client.send_event)
+    ha_poller.start()
+
+    # 7. 启动长连接主事件循环
     try:
         await client.start()
     except asyncio.CancelledError:
@@ -86,6 +102,7 @@ async def main():
     finally:
         if monitor:
             monitor.stop()
+        ha_poller.stop()
         voice_bridge.stop()
         await client.stop()
         logger.info("DeskMate Edge 进程已安全停止。")

@@ -92,7 +92,7 @@
   - `read_clipboard()` / `write_clipboard(text)`：剪贴板交互；
   - `show_win_toast(title, message)`：Windows 原生通知气泡。
 
-### A-14 完整联调与现场演示准备 ⬜（Sprint 3）
-- 编写一键启动脚本 `edge/scripts/start_edge.bat`；
-- 执行附录 A 的 10 条全链路场景验证，记录平均响应延迟与稳定性报告；
-- 准备离线/降级应急预案（如小爱网络波动时，利用本地快捷热键或前端语音输入兜底）。
+### A-14 完整联调与现场演示准备 🟡（Sprint 3，边缘端能力已补齐，待真机端到端录像压测）
+- 已补齐 `get_selected_text`、`create_note`、`voice_expect_reply` 与 `edge_config_update`（凑齐 `CONTRACTS.md` §3.3 全部 21 项 ToolSpec），修复 `lamp_set` 2500K 色温范围兼容与 `open_app` `.exe` 归一化；
+- 新增 `edge/deskmate_edge/ha_sync.py` 拉取 Home Assistant 真实设备初始态并增量同步 `device.state`，在 `input_monitor.py` 中增加 Windows 锁屏/空闲检测并上报 `pc.session`；
+- 剩余工作：在 Windows 真机执行附录 A 的 10 条全链路场景压测与延迟统计，并录制现场演示视频。

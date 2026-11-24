@@ -21,7 +21,7 @@ ENTERTAINMENT_KEYWORDS = {"bilibili", "douyin", "weibo", "steam.exe", "cloudmusi
 class InputActivityMonitor:
     """Windows 键鼠活动率后台监听器"""
 
-    def __init__(self, on_minute_callback: Callable[[dict], None] | None = None, on_session_callback: Callable[[bool], None] | None = None):
+    def __init__(self, on_minute_callback: Callable[[dict], None] | None = None, on_session_callback: Callable[[dict], None] | None = None):
         self.on_minute_callback = on_minute_callback
         self.on_session_callback = on_session_callback
 
@@ -32,6 +32,11 @@ class InputActivityMonitor:
         self._scrolls_count = 0
         self._app_switches = 0
         self._active_seconds_set = set() # 记录哪几秒有活动
+        self._last_activity_ts = time.time()
+        self._last_locked = False
+        self._last_idle = False
+        self._study_processes = set(STUDY_PROCESSES)
+        self._entertainment_keywords = set(ENTERTAINMENT_KEYWORDS)
 
         self._last_front_process = ""
         self._current_front_process = "explorer.exe"
@@ -41,6 +46,38 @@ class InputActivityMonitor:
         self._poll_thread: threading.Thread | None = None
         self._keyboard_listener = None
         self._mouse_listener = None
+
+    def update_categories(
+        self,
+        study_apps: list[str] | None = None,
+        entertainment_apps: list[str] | None = None,
+    ) -> None:
+        """热更新前后台应用分类词表。"""
+        if study_apps is not None:
+            self._study_processes = {a.strip().lower() for a in study_apps if a.strip()}
+        if entertainment_apps is not None:
+            self._entertainment_keywords = {
+                a.strip().lower().removesuffix(".exe") for a in entertainment_apps if a.strip()
+            }
+
+    @staticmethod
+    def _is_workstation_locked() -> bool:
+        """检测 Windows 是否处于锁屏界面（非 Windows 或无桌面环境返回 False）。"""
+        import sys
+
+        if sys.platform != "win32":
+            return False
+        try:
+            import ctypes
+
+            user32 = ctypes.windll.user32
+            hwnd = user32.OpenInputDesktop(0, False, 0x0001)
+            if hwnd == 0:
+                return True
+            user32.CloseDesktop(hwnd)
+            return False
+        except Exception:
+            return False
 
     def start(self):
         """启动后台监听线程"""
@@ -54,21 +91,24 @@ class InputActivityMonitor:
                 # 隐私底线：忽略 key 的具体内容，仅累加击键总次数
                 with self._lock:
                     self._keys_count += 1
-                    sec = int(time.time())
-                    self._active_seconds_set.add(sec)
+                    now_ts = time.time()
+                    self._last_activity_ts = now_ts
+                    self._active_seconds_set.add(int(now_ts))
 
             def on_click(x, y, button, pressed):
                 if pressed:
                     with self._lock:
                         self._clicks_count += 1
-                        sec = int(time.time())
-                        self._active_seconds_set.add(sec)
+                        now_ts = time.time()
+                        self._last_activity_ts = now_ts
+                        self._active_seconds_set.add(int(now_ts))
 
             def on_scroll(x, y, dx, dy):
                 with self._lock:
                     self._scrolls_count += 1
-                    sec = int(time.time())
-                    self._active_seconds_set.add(sec)
+                    now_ts = time.time()
+                    self._last_activity_ts = now_ts
+                    self._active_seconds_set.add(int(now_ts))
 
             self._keyboard_listener = keyboard.Listener(on_press=on_press)
             self._mouse_listener = mouse.Listener(on_click=on_click, on_scroll=on_scroll)
@@ -108,9 +148,11 @@ class InputActivityMonitor:
             proc_lower = proc_name.lower()
 
             category = "other"
-            if proc_lower in STUDY_PROCESSES:
+            if proc_lower in self._study_processes:
                 category = "study"
-            elif any(kw in title for kw in ENTERTAINMENT_KEYWORDS) or any(kw in proc_lower for kw in ENTERTAINMENT_KEYWORDS):
+            elif any(kw in title for kw in self._entertainment_keywords) or any(
+                kw in proc_lower for kw in self._entertainment_keywords
+            ):
                 category = "entertainment"
             elif "chrome" in proc_lower or "msedge" in proc_lower:
                 # 浏览器根据标题关键字二次推断
@@ -137,6 +179,26 @@ class InputActivityMonitor:
                     self._app_switches += 1
                 self._current_front_process = proc_name
                 self._current_category = category
+
+            # 1.5 检测锁屏与长时间无操作状态变化并上报 pc.session
+            locked = self._is_workstation_locked()
+            with self._lock:
+                idle_seconds = max(0, int(time.time() - self._last_activity_ts))
+            is_idle = idle_seconds >= 120
+            if locked != self._last_locked or is_idle != self._last_idle:
+                self._last_locked = locked
+                self._last_idle = is_idle
+                if self.on_session_callback:
+                    try:
+                        self.on_session_callback(
+                            {
+                                "locked": locked,
+                                "active": (not locked) and (not is_idle),
+                                "idle_seconds": idle_seconds,
+                            }
+                        )
+                    except Exception as e:
+                        logger.error(f"回调推送 pc.session 异常: {e}")
 
             # 2. 是否到达 60 秒汇总周期
             now = time.time()

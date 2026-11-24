@@ -1,5 +1,5 @@
-"""DeskMate Edge 核心架构单元测试 (A-10)
-支持标准库 unittest 与 pytest，保证任何纯净 Python 3.11/3.12 环境下均可直接运行
+"""DeskMate Edge 核心架构、21 项工具、HA 同步与键鼠锁屏监测单元测试。
+支持标准库 unittest 与 pytest，保证纯净 Python 3.11+ 环境下均可直接运行。
 """
 
 import asyncio
@@ -8,13 +8,16 @@ import unittest
 from pathlib import Path
 from pydantic import BaseModel, Field
 
-# 将 edge 目录加入 sys.path
 edge_root = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(edge_root))
 
+from deskmate_edge.ha_sync import HAStatePoller, normalize_ha_devices
 from deskmate_edge.platform_mock.platform_impl import MockPlatform
+from deskmate_edge.platform_win.input_monitor import InputActivityMonitor
 from deskmate_edge.protocol import WsEnvelope
-from deskmate_edge.tool_registry import ToolRegistry
+from deskmate_edge.tool_registry import ToolRegistry, registry
+from deskmate_edge.tools import desktop_tools, device_tools  # noqa: F401
+from deskmate_edge.voice_bridge import VoiceBridge
 
 
 class DemoArgs(BaseModel):
@@ -23,7 +26,7 @@ class DemoArgs(BaseModel):
 
 
 class TestEdgeCore(unittest.TestCase):
-    """A-10 核心规范测试集"""
+    """Edge 核心规范与 21 项契约工具测试集"""
 
     def setUp(self):
         self.registry = ToolRegistry()
@@ -34,7 +37,7 @@ class TestEdgeCore(unittest.TestCase):
             name="test_tool",
             description="测试工具说明",
             args_schema=DemoArgs,
-            timeout_s=5
+            timeout_s=5,
         )
         async def sample_fn(name: str, count: int = 1):
             return {"greeting": f"Hello {name} * {count}"}
@@ -53,23 +56,20 @@ class TestEdgeCore(unittest.TestCase):
             name="calculate",
             description="计算工具",
             args_schema=DemoArgs,
-            timeout_s=2
+            timeout_s=2,
         )
         async def calc_fn(name: str, count: int = 1):
             return {"val": f"{name}_{count}"}
 
-        # 1. 正常入参
         ok, data, err = asyncio.run(self.registry.dispatch("calculate", {"name": "test", "count": 3}))
         self.assertTrue(ok)
         self.assertEqual(data["val"], "test_3")
         self.assertIsNone(err)
 
-        # 2. 越界非法入参 (count > 10)
         ok_bad, _, err_bad = asyncio.run(self.registry.dispatch("calculate", {"name": "test", "count": 99}))
         self.assertFalse(ok_bad)
         self.assertIn("BAD_ARGS", err_bad)
 
-        # 3. 缺少必填参数
         ok_missing, _, err_missing = asyncio.run(self.registry.dispatch("calculate", {}))
         self.assertFalse(ok_missing)
         self.assertIn("BAD_ARGS", err_missing)
@@ -79,7 +79,7 @@ class TestEdgeCore(unittest.TestCase):
         @self.registry.register(
             name="slow_tool",
             description="模拟耗时工具",
-            timeout_s=1
+            timeout_s=1,
         )
         async def slow_fn():
             await asyncio.sleep(2)
@@ -89,22 +89,123 @@ class TestEdgeCore(unittest.TestCase):
         self.assertFalse(ok)
         self.assertEqual(err, "TIMEOUT")
 
-    def test_mock_platform(self):
-        """测试 Mock 平台能力完整性"""
+    def test_mock_platform_and_new_tools(self):
+        """测试 Mock 平台及新增选中文本与笔记工具"""
         mock_p = MockPlatform()
         mock_p.set_dpi_awareness()
         wins = mock_p.get_open_windows()
         self.assertGreaterEqual(len(wins), 2)
         self.assertEqual(mock_p.arrange_windows("code_left_browser_right"), 2)
 
-        # 剪贴板测试
         mock_p.write_clipboard("def test(): pass")
         self.assertEqual(mock_p.read_clipboard(), "def test(): pass")
+        self.assertEqual(mock_p.get_selected_text(), "def test(): pass")
 
-        # 截图测试
+        note_path = mock_p.create_note("软工笔记", "# 标题")
+        self.assertTrue(note_path.endswith("软工笔记.md"))
+        with self.assertRaises(ValueError):
+            mock_p.create_note("../bad", "secret")
+
         shot = mock_p.take_screenshot("screen")
         self.assertIn("image_b64", shot)
         self.assertEqual(shot["mime"], "image/jpeg")
+
+    def test_all_21_tools_registered_and_compat(self):
+        """测试全球 21 项契约工具均已注册且参数兼容"""
+        specs = registry.get_all_specs()
+        names = {item["function"]["name"] for item in specs}
+        self.assertEqual(len(names), 21)
+        self.assertTrue(
+            {
+                "get_selected_text",
+                "create_note",
+                "voice_expect_reply",
+                "edge_config_update",
+            }.issubset(names)
+        )
+
+        # lamp_set 接受 2500K 契约色温并保护硬件钳位至 >= 2600K
+        ok, data, err = asyncio.run(registry.dispatch("lamp_set", {"on": True, "color_temp": 2500}))
+        self.assertTrue(ok, err)
+        self.assertGreaterEqual(data["color_temp"], 2600)
+
+        # create_note 路径穿越返回 BAD_ARGS
+        ok_note, _, err_note = asyncio.run(
+            registry.dispatch("create_note", {"title": "../secret", "content": "x"})
+        )
+        self.assertFalse(ok_note)
+        self.assertIn("BAD_ARGS", err_note)
+
+        # voice_expect_reply & edge_config_update
+        bridge = VoiceBridge()
+        device_tools.bind_voice_bridge(bridge)
+        monitor = InputActivityMonitor()
+        desktop_tools.bind_config_targets(input_monitor=monitor, voice_bridge=bridge)
+
+        ok_reply, _, _ = asyncio.run(registry.dispatch("voice_expect_reply", {"seconds": 15}))
+        self.assertTrue(ok_reply)
+        self.assertTrue(bridge.should_takeover("好"))
+
+        ok_cfg, _, _ = asyncio.run(
+            registry.dispatch(
+                "edge_config_update",
+                {
+                    "app_whitelist": ["Code.exe"],
+                    "study_apps": ["Code.exe"],
+                    "entertainment_apps": ["Steam.exe"],
+                    "voice_takeover_prefixes": ["桌伴"],
+                },
+            )
+        )
+        self.assertTrue(ok_cfg)
+        self.assertTrue(bridge.should_takeover("桌伴帮我总结"))
+
+    def test_ha_sync_normalization_and_diff_polling(self):
+        """测试 Home Assistant 实体状态归一化与增量推送"""
+        sample_conf = {
+            "lamp": {"entity_id": "light.lamp"},
+            "plug": {"entity_id": "switch.plug", "power_entity_id": "sensor.plug_power"},
+            "motion": {"entity_id": "event.motion", "illumination_entity_id": "sensor.lux"},
+            "climate": {"temperature_entity_id": "sensor.temp"},
+            "speaker": {"entity_id": "media_player.xiaoai"},
+        }
+        raw_states = {
+            "light.lamp": {"state": "on", "attributes": {"brightness": 204, "color_temp_kelvin": 4000}},
+            "switch.plug": {"state": "on"},
+            "sensor.plug_power": {"state": "18.6"},
+            "event.motion": {"state": "2026-11-28T12:00:00+08:00", "last_changed": "2026-11-28T12:00:00+08:00"},
+            "sensor.lux": {"state": "45"},
+            "sensor.temp": {"state": "26.8", "last_updated": "2026-11-28T12:00:00+08:00"},
+            "media_player.xiaoai": {"state": "idle"},
+        }
+        normalized = normalize_ha_devices(raw_states, conf=sample_conf)
+        self.assertTrue(normalized["lamp"]["on"])
+        self.assertEqual(normalized["lamp"]["brightness"], 80)
+        self.assertEqual(normalized["plug"]["power_w"], 18.6)
+        self.assertEqual(normalized["motion"]["illuminance"], "weak")
+        self.assertEqual(normalized["climate"]["temperature"], 26.8)
+
+        events = []
+
+        async def send_event(name, payload):
+            events.append((name, payload))
+
+        poller = HAStatePoller(send_event=send_event, conf=sample_conf)
+        changed1 = asyncio.run(poller.poll_once(raw_states))
+        self.assertEqual(len(changed1), 5)
+        changed2 = asyncio.run(poller.poll_once(raw_states))
+        self.assertEqual(changed2, [])
+
+    def test_input_monitor_harvest(self):
+        """测试键鼠统计打包重置且不记录按键字符"""
+        monitor = InputActivityMonitor()
+        monitor._keys_count = 40
+        monitor._clicks_count = 10
+        minute = monitor._harvest_minute()
+        self.assertEqual(minute.keys, 40)
+        self.assertEqual(minute.clicks, 10)
+        self.assertEqual(minute.activity_rate, 48.0)
+        self.assertEqual(monitor._keys_count, 0)
 
     def test_ws_envelope(self):
         """测试 CONTRACTS §1 信封协议序列化与反序列化"""

@@ -10,6 +10,7 @@ from typing import Any
 import websockets
 from websockets.client import WebSocketClientProtocol
 from .config import settings
+from .ha_sync import fetch_initial_devices
 from .protocol import EdgeHelloPayload, WsEnvelope
 from .tool_registry import registry
 
@@ -83,20 +84,14 @@ class EdgeWsClient:
 
     async def _send_edge_hello(self):
         """上报设备初始状态与 ToolSpec 清单"""
+        devices = await fetch_initial_devices()
         hello = EdgeHelloPayload(
             edge_version="0.2.0",
             platform="windows" if not settings.MOCK_MODE else "mock",
             dpi_scale=1.5,
-            devices={
-                "lamp": {"online": True, "on": False, "brightness": 80, "color_temp": 4000},
-                "plug": {"online": True, "on": False, "power_w": 0.0},
-                "ac": {"online": True, "on": False, "mode": "cool", "temperature": 26, "inferred": True},
-                "motion": {"online": True, "illuminance": "weak"},
-                "climate": {"online": True, "temperature": 26.0, "humidity": 50.0},
-                "speaker": {"online": True, "voice_bridge_ok": True, "ir_supported": True}
-            },
+            devices=devices,
             capabilities={
-                "lamp": {"color_temp_min": 2600, "color_temp_max": 5000},
+                "lamp": {"color_temp_min": 2500, "color_temp_max": 5000},
                 "ac": {"temp_min": 16, "temp_max": 30, "modes": ["cool", "heat", "fan", "dry"]}
             },
             tools=registry.get_all_specs()

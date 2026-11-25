@@ -11,6 +11,8 @@ from sqlmodel import Field, Session, SQLModel, create_engine, select
 
 from app.config import DEFAULT_SETTINGS, Config
 
+CURRENT_SCHEMA_VERSION = 2
+
 
 class SchemaVersion(SQLModel, table=True):
     version: int = Field(primary_key=True)
@@ -99,15 +101,42 @@ class Database:
         self.engine: Engine = create_engine(url, **kwargs)
 
     def migrate_and_seed(self, config: Config) -> None:
-        # v1 首次建表。后续版本必须在此增加显式迁移，不用 create_all 伪装列迁移。
+        # 显式版本化迁移：v1 为核心表，v2 为健康分析域 5 张表，禁止用 create_all 伪装列迁移。
+        from app.wellbeing.models import (
+            DailyReport,
+            EnvReading,
+            FatigueEvent,
+            InputMinuteRecord,
+            PresenceEvent,
+        )
+
         SchemaVersion.__table__.create(self.engine, checkfirst=True)
         with Session(self.engine) as session:
             versions = list(session.exec(select(SchemaVersion.version)))
-            if any(v > 1 for v in versions):
+            if any(v > CURRENT_SCHEMA_VERSION for v in versions):
                 raise RuntimeError("数据库版本比程序新，请使用匹配镜像")
             if 1 not in versions:
-                SQLModel.metadata.create_all(self.engine)
+                for model in (
+                    User,
+                    UserSettings,
+                    WorkspaceProfile,
+                    FocusSession,
+                    FocusCheckpoint,
+                    VoiceLog,
+                ):
+                    model.__table__.create(self.engine, checkfirst=True)
                 session.add(SchemaVersion(version=1))
+                session.commit()
+            if 2 not in versions:
+                for model in (
+                    InputMinuteRecord,
+                    FatigueEvent,
+                    PresenceEvent,
+                    EnvReading,
+                    DailyReport,
+                ):
+                    model.__table__.create(self.engine, checkfirst=True)
+                session.add(SchemaVersion(version=2))
                 session.commit()
             for name, is_demo, password in (
                 ("admin", False, config.admin_password),

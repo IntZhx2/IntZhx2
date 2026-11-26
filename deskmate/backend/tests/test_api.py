@@ -128,9 +128,22 @@ def test_virtual_focus_cycle_session_and_lock(client, headers, clock):
     )
 
 
-def test_missing_c_module_is_explicit(client, headers):
+def test_wellbeing_routes_and_disabled_fallback(client, headers, config, clock):
     for path in ("/api/reports/daily", "/api/reports/weekly", "/api/timeline"):
-        assert client.get(path, headers=headers).status_code == 503
+        response = client.get(path, headers=headers)
+        assert response.status_code == 200
+    generated = client.post(
+        "/api/reports/daily/generate", json={"date": "2026-11-02"}, headers=headers
+    )
+    assert generated.status_code == 200
+    assert "ai_comment" in generated.json()
+    with TestClient(create_app(config, clock, run_scheduler=False, enable_wellbeing=False)) as off:
+        token = off.post(
+            "/api/auth/login", json={"username": "demo", "password": "test-demo-password"}
+        ).json()["token"]
+        off_headers = {"Authorization": "Bearer " + token}
+        for path in ("/api/reports/daily", "/api/reports/weekly", "/api/timeline"):
+            assert off.get(path, headers=off_headers).status_code == 503
 
 
 def test_persistence_and_seed_idempotence(config, clock):

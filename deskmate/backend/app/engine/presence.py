@@ -74,12 +74,19 @@ class PresenceEngine:
                 rt.focus.pause()
                 if rt.wellbeing:
                     rt.wellbeing.on_user_left(self.locked)
+                    if hasattr(rt.wellbeing, "record_presence"):
+                        rt.wellbeing.record_presence(False, "lock" if self.locked else "idle")
             else:
                 rt.focus.resume()
                 self.return_minutes = (rt.focus.state["remaining_seconds"] + 59) // 60
                 self.pending_return = True
                 self.away_since = None
                 self.completed.clear()
+                if rt.wellbeing and hasattr(rt.wellbeing, "record_presence"):
+                    trigger = (
+                        "motion" if motion_age < settings["motion_window_min"] * 60 else "input"
+                    )
+                    rt.wellbeing.record_presence(True, trigger)
         # 返回动作失败时继续重试，避免一次设备错误永久丢失恢复。
         if present and self.pending_return:
             if "return_lamp" not in self.completed:
@@ -89,12 +96,7 @@ class PresenceEngine:
                     args.update(on=True)
                 if await self.action("lamp_set", args):
                     self.completed.add("return_lamp")
-            if "return_plug" not in self.completed:
-                if await self.action(
-                    "plug_set", {"on": self.saved.get("plug", {}).get("on", False)}
-                ):
-                    self.completed.add("return_plug")
-            if {"return_lamp", "return_plug"} <= self.completed:
+            if "return_lamp" in self.completed:
                 await self.action(
                     "speaker_tts", {"text": f"欢迎回来，番茄钟继续，还剩{self.return_minutes}分钟"}
                 )
@@ -113,21 +115,13 @@ class PresenceEngine:
             self.away_since = parse_time(rt.store.data["presence"]["since"])
         minutes = (now - self.away_since).total_seconds() / 60
         # 锁屏立即伴眠；其余离座在确认时立即暂停，灯光遵循配置延迟。
+        # 因人体传感器在人静坐不动时无法持续检测到存在，已清除离座超时自动断电逻辑。
         sleep_due = self.locked or minutes >= max(
             0, settings["absent_lamp_sleep_min"] - settings["absent_confirm_min"]
         )
-        actions: list[tuple[str, str, dict[str, Any]]] = []
-        if minutes >= settings["absent_lamp_off_min"]:
-            actions.extend(
-                [("lamp_off", "lamp_set", {"on": False}), ("plug_off", "plug_set", {"on": False})]
-            )
-        elif sleep_due:
-            actions.append(("sleep", "lamp_set", {"on": True, **settings["sleep_lamp"]}))
-        if minutes >= settings["absent_ac_off_min"]:
-            actions.append(("ac_off", "ac_set", {"on": False}))
-        for key, tool, args in actions:
-            if key not in self.completed and await self.action(tool, args):
-                self.completed.add(key)
+        if sleep_due and "sleep" not in self.completed:
+            if await self.action("lamp_set", {"on": True, **settings["sleep_lamp"]}):
+                self.completed.add("sleep")
 
     async def action(self, tool: str, args: dict[str, Any]) -> bool:
         try:

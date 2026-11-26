@@ -54,6 +54,7 @@ async def test_workspace_env_and_pc_really_overlap(rt, monkeypatch):
 
 
 async def test_presence_cascade_return_and_retry(rt):
+    await rt.edge.call("ac_set", {"on": True, "temperature": 26})
     await rt.workspace.start(rt.workspaces()[0], minutes=45)
     rt.clock.advance(60)
     rt.virtual.fail_tools.add("lamp_set")
@@ -65,11 +66,13 @@ async def test_presence_cascade_return_and_retry(rt):
     assert rt.store.data["devices"]["lamp"]["color_temp"] == 2500
     rt.clock.advance(15 * 60)
     await rt.tick()
-    assert not rt.store.data["devices"]["lamp"]["on"]
-    assert not rt.store.data["devices"]["plug"]["on"]
+    # 清除超时自动断电逻辑后，离座 15 分钟与 30 分钟均不再关闭台灯、插座与空调。
+    assert rt.store.data["devices"]["lamp"]["on"]
+    assert rt.store.data["devices"]["lamp"]["color_temp"] == 2500
+    assert rt.store.data["devices"]["plug"]["on"]
     rt.clock.advance(15 * 60)
     await rt.tick()
-    assert not rt.store.data["devices"]["ac"]["on"]
+    assert rt.store.data["devices"]["ac"]["on"]
     rt.virtual.fail_tools.add("lamp_set")
     await rt.inject("lock", False)
     assert rt.focus.state["state"] == "focusing"

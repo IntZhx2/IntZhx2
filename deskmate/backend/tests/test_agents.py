@@ -211,6 +211,7 @@ async def test_search_missing_key_and_c_summary(rt):
     rt.config.search_provider = "bocha"
     with pytest.raises(ToolError, match="BOCHA_API_KEY"):
         await web_search(rt, "Dijkstra")
+    rt.wellbeing = None
     with pytest.raises(ToolError, match="报告模块"):
         await rt.orchestrator.dispatch("orchestrator", "get_today_summary", {})
 

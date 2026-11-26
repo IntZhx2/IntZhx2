@@ -71,6 +71,8 @@ class Runtime:
         self.typing_rate = 100.0
         self.virtual_present = True
         self.last_cleanup = clock.now()
+        if self.wellbeing and hasattr(self.wellbeing, "bind_runtime"):
+            self.wellbeing.bind_runtime(self)
 
     def spawn(self, coroutine: Awaitable[Any]) -> asyncio.Task[Any]:
         task = asyncio.create_task(coroutine)
@@ -263,6 +265,12 @@ class Runtime:
             if device == "motion" and state.get("last_motion_at"):
                 at = parse_time(state["last_motion_at"])
                 self.presence.last_motion = min(at, self.clock.now())
+            if device == "climate" and self.wellbeing and hasattr(self.wellbeing, "record_env"):
+                climate = self.store.data["devices"]["climate"]
+                self.wellbeing.record_env(
+                    float(climate.get("temperature", 26.0)),
+                    float(climate.get("humidity", 50.0)),
+                )
         elif name == "pc.session":
             self.presence.pc_session(payload)
             await self.presence.tick()
@@ -292,8 +300,39 @@ class Runtime:
         kind = data.get("action_type")
         if kind == "lamp_breathe":
             await self.edge.call("lamp_effect", {"effect": "breathe", "duration_s": 10})
+            await self.web.publish(
+                "notify",
+                {
+                    "level": "info",
+                    "title": "轻度疲劳提醒",
+                    "text": "台灯已呼吸闪烁提醒，注意适当放松眼睛",
+                    "action": "none",
+                },
+            )
         elif kind == "voice_care":
-            await self.speak(data.get("speech_text") or "专注很久了，要起来走走吗")
+            speech_text = data.get("speech_text") or "专注很久了，要起来走走吗"
+            await self.speak(speech_text)
+            await self.web.publish(
+                "notify",
+                {
+                    "level": "warn",
+                    "title": "专注关怀提醒",
+                    "text": speech_text,
+                    "action": "none",
+                },
+            )
+            reasons = data.get("reason") or []
+            if "hot_room" in reasons:
+                current_temp = int(round(self.store.data["devices"]["ac"].get("temperature", 26)))
+                self.expect_confirmation(
+                    speech_text,
+                    "ac_set",
+                    {"on": True, "temperature": max(16, current_temp - 1)},
+                )
+                try:
+                    await self.edge.call("voice_expect_reply", {"seconds": 30})
+                except ToolError:
+                    pass
         elif kind == "force_break":
             self.focus.force_break()
             await self.edge.call("lamp_set", {"on": True, **self.settings["relax_lamp"]})
@@ -308,7 +347,6 @@ class Runtime:
             )
         elif kind == "flow_extended":
             await self.edge.call("lamp_effect", {"effect": "breathe", "duration_s": 10})
-        # 疲劳分由 C 发布，B 不自行实现评分。
 
     async def inject(self, kind: str, value: Any) -> dict[str, Any]:
         if not self.user.is_demo:
@@ -326,10 +364,28 @@ class Runtime:
                 "updated_at": iso(self.clock),
             }
             self.store.device("climate", climate)
+            if self.wellbeing and hasattr(self.wellbeing, "record_env"):
+                self.wellbeing.record_env(float(value), float(climate.get("humidity", 50.0)))
         elif kind == "typing_rate":
             if type(value) not in {float, int} or not 0 <= value <= 1000:
                 raise ToolError("BAD_ARGS")
             self.typing_rate = float(value)
+            if self.store.data["demo_mode"]:
+                self.last_stats = self.clock.now()
+                await self.event(
+                    "pc.input_stats",
+                    {
+                        "minute": iso(self.clock),
+                        "keys": int(self.typing_rate) if self.virtual_present else 0,
+                        "clicks": 0,
+                        "scrolls": 0,
+                        "active_seconds": 45 if self.virtual_present and self.typing_rate else 0,
+                        "app_switches": 0,
+                        "front_process": "Code.exe",
+                        "front_title_category": "study",
+                        "activity_rate": self.typing_rate if self.virtual_present else 0.0,
+                    },
+                )
         elif kind == "lock":
             if type(value) is not bool:
                 raise ToolError("BAD_ARGS")
@@ -384,6 +440,8 @@ class Runtime:
             await self.speak("专注阶段结束，休息一下吧")
         elif action == "focus":
             await self.edge.call("lamp_set", {"on": True, **self.settings["focus_lamp"]})
+            if self.wellbeing and hasattr(self.wellbeing, "reset_after_break"):
+                self.wellbeing.reset_after_break()
             await self.speak("休息结束，继续加油")
         elif action == "flow_extended":
             await self.edge.call("lamp_effect", {"effect": "breathe", "duration_s": 10})

@@ -68,6 +68,7 @@ def create_app(
     wellbeing_factory: Callable[[int], WellbeingEngine] | None = None,
     wellbeing_router: Any = None,
     run_scheduler: bool = True,
+    enable_wellbeing: bool = True,
 ) -> FastAPI:
     clock = clock or SystemClock()
     runtimes: dict[int, Runtime] = {}
@@ -124,6 +125,22 @@ def create_app(
         if credentials is None:
             raise HTTPException(401, "请先登录")
         return request.app.state.auth.resolve(credentials.credentials)
+
+    if enable_wellbeing and wellbeing_factory is None:
+        from app.wellbeing.engine import DeskMateWellbeingEngine
+
+        def wellbeing_factory(user_id: int) -> WellbeingEngine:
+            return DeskMateWellbeingEngine(
+                user_id,
+                application.state.db,
+                application.state.clock,
+                application.state.config,
+            )
+
+    if enable_wellbeing and wellbeing_router is None:
+        from app.wellbeing.router import create_wellbeing_router
+
+        wellbeing_router = create_wellbeing_router(current_user)
 
     UserDep = Annotated[User, Depends(current_user)]
 

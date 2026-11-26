@@ -139,8 +139,7 @@ class Settings(StrictModel):
 
     @model_validator(mode="after")
     def ordered(self) -> "Settings":
-        if not self.absent_lamp_sleep_min <= self.absent_lamp_off_min <= self.absent_ac_off_min:
-            raise ValueError("离座阈值需满足伴眠 ≤ 关灯 ≤ 关空调")
+        # 保留历史字段校验但不强制与已弃用的超时自动断电字段联动
         return self
 
 

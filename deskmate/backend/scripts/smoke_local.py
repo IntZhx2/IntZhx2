@@ -51,7 +51,9 @@ async def main(base: str) -> None:
         response = await client.get("/docs")
         response.raise_for_status()
         report = await client.get("/api/reports/daily")
-        assert report.status_code == 503
+        report.raise_for_status()
+        timeline = await client.get("/api/timeline")
+        timeline.raise_for_status()
         print(
             json.dumps(
                 {
@@ -63,7 +65,7 @@ async def main(base: str) -> None:
                     "sse_fast_path": "ok",
                     "demo_mode": True,
                     "api_docs": "ok",
-                    "c_module": "not_installed",
+                    "c_module": "installed",
                 },
                 ensure_ascii=False,
             )

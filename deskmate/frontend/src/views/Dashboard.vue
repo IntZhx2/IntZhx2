@@ -363,10 +363,16 @@ const lastSync = computed(
       <div>
         <strong>专注关怀</strong
         ><span v-if="app.healthAvailable"
-          >{{ app.preview ? "示例疲劳指数" : "疲劳指数" }}
-          {{ Math.round(app.state.fatigue.score) }} / 100<span
-            v-if="app.state.fatigue.reasons.length"
+          >{{ app.preview ? "示例状态" : "疲劳等级" }}
+          L{{ app.state.fatigue.level }}（{{
+            ["正常", "轻度疲劳", "中度疲劳", "建议休息"][
+              app.state.fatigue.level
+            ] || "正常"
+          }}）· {{ Math.round(app.state.fatigue.score) }} / 100<span
+            v-if="app.state.fatigue.in_flow"
           >
+            · 心流保护中</span
+          ><span v-if="app.state.fatigue.reasons.length">
             ·
             {{
               app.state.fatigue.reasons
@@ -578,7 +584,11 @@ const lastSync = computed(
         尚未收到活动数据。连接后，设备每分钟上报一次。
       </div>
       <div class="chart-footnote">
-        <span>个人基线暂不可用</span
+        <span>{{
+          app.healthAvailable
+            ? "个人基线动态自适应中 · 实时判定疲劳与心流"
+            : "个人基线暂不可用"
+        }}</span
         ><span v-if="lastSync"
           >最近数据
           {{

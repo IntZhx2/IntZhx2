@@ -127,8 +127,17 @@ try {
   const daily = await fetch(base + "/api/reports/daily?date=2026-11-06", {
     headers: { Authorization: `Bearer ${token}` },
   });
-  assert.equal(daily.status, 503);
-  checks.push("健康模块未接入明确返回 503");
+  assert.equal(daily.status, 200);
+  const dailyBody = await daily.json();
+  assert("stats" in dailyBody && "ai_comment" in dailyBody);
+  const timeline = await api("/api/timeline?date=2026-11-06");
+  assert(
+    Array.isArray(timeline.inputs) &&
+      Array.isArray(timeline.env) &&
+      Array.isArray(timeline.fatigue_events) &&
+      Array.isArray(timeline.focus_spans),
+  );
+  checks.push("健康日报与时序接口返回 200");
   await api("/api/focus/stop", "POST");
   await api(`/api/workspaces/${workspaceId}`, "DELETE");
   workspaceId = undefined;

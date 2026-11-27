@@ -8,8 +8,7 @@ const app = useApp(),
     ac: Settings["ac"];
     wellbeing: Settings["wellbeing"];
     absent_confirm_min: number;
-    absent_lamp_off_min: number;
-    absent_ac_off_min: number;
+    absent_lamp_sleep_min: number;
   }>({
     ac: {
       auto_rule: "auto",
@@ -27,8 +26,7 @@ const app = useApp(),
       max_flow_extensions: 2,
     },
     absent_confirm_min: 3,
-    absent_lamp_off_min: 15,
-    absent_ac_off_min: 30,
+    absent_lamp_sleep_min: 3,
   });
 function reset() {
   if (app.settings)
@@ -84,26 +82,21 @@ async function save() {
       <section class="card padded-card">
         <div class="section-kicker"><Icon name="user" /> 离座照顾</div>
         <el-form label-position="top"
-          ><div class="form-three">
+          ><div class="form-two">
             <el-form-item label="确认离座（分钟）"
               ><el-input-number
                 v-model="form.absent_confirm_min"
                 :min="1"
                 :max="60" /></el-form-item
-            ><el-form-item label="关灯与插座（分钟）"
+            ><el-form-item label="伴眠暖光延迟（分钟）"
               ><el-input-number
-                v-model="form.absent_lamp_off_min"
-                :min="1"
-                :max="120" /></el-form-item
-            ><el-form-item label="关闭空调（分钟）"
-              ><el-input-number
-                v-model="form.absent_ac_off_min"
-                :min="form.absent_lamp_off_min"
-                :max="240"
+                v-model="form.absent_lamp_sleep_min"
+                :min="0"
+                :max="60"
             /></el-form-item></div
         ></el-form>
         <p class="muted">
-          锁屏立即暂停专注。离座阶梯的先后关系由后端校验，保存后即时生效。
+          锁屏立即暂停专注并切至伴眠暖光。因人体传感器在静坐不动时无法持续检测存在，已禁用离座超时自动断电（台灯、插座与空调均不再自动关闭）。
         </p>
       </section>
       <section class="card padded-card">

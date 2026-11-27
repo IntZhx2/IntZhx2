@@ -293,7 +293,7 @@ function exportReport() {
           </p>
         </div>
         <el-button
-          :disabled="unavailable || loading || !sessions.length"
+          :disabled="unavailable || loading"
           :loading="generating"
           @click="generate"
           >重新生成</el-button

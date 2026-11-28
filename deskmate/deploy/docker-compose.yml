@@ -14,7 +14,9 @@ services:
       - no-new-privileges:true
     cap_drop: [ALL]
   nginx:
-    image: nginx:1.28-alpine
+    build:
+      context: ..
+      dockerfile: deploy/nginx/Dockerfile
     ports:
       - "127.0.0.1:8080:80"
     volumes:

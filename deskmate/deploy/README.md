@@ -1,6 +1,6 @@
 # DeskMate 部署与本地验收
 
-本轮按用户指示只验证 localhost，不进行公网交互。后端可直接用 Python 启动，容器配置也已提供。C 的前端尚未交付，所以 Nginx 根路径跳转到 `/docs`，不另外制作一个替代控制台。
+容器化部署已集成前端控制台构建（`deploy/nginx/Dockerfile`）与后端 FastAPI 服务，Nginx 在根路径 `/` 托管 `frontend/dist`，并将 `/api/`、`/ws/` 与 `/docs` 统一反代至后端。
 
 ## 本地容器启动
 
@@ -12,7 +12,7 @@ docker compose up -d --build
 docker compose ps
 ```
 
-访问 <http://127.0.0.1:8080/docs>，健康检查为 <http://127.0.0.1:8080/api/health>。在 backend 目录运行 `.venv/bin/python scripts/smoke_local.py --base-url http://127.0.0.1:8080` 验证反代后的 HTTP、SSE 和 WebSocket。Nginx 关闭 SSE 缓冲，转发 Upgrade，读取超时 120 秒。默认端口只绑定环回地址。
+访问 <http://127.0.0.1:8080> 打开前端控制台，接口文档为 <http://127.0.0.1:8080/docs>，健康检查为 <http://127.0.0.1:8080/api/health>。在 backend 目录运行 `.venv/bin/python scripts/smoke_local.py --base-url http://127.0.0.1:8080` 验证反代后的 HTTP、SSE、WebSocket 与健康报告接口。Nginx 关闭 SSE 缓冲，转发 Upgrade，读取超时 120 秒。默认端口只绑定环回地址。
 
 后端镜像使用 Python 3.11 和非 root UID 10001，校验完整 requirements.txt 哈希，运行单 worker。命名卷 `backend_data` 保留 SQLite。Docker 构建不包含 `.env`、本地数据库或测试。`docker compose down` 保留数据卷，禁止在需要数据时使用 `down -v`。
 

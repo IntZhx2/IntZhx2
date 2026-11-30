@@ -8,6 +8,7 @@ import asyncio
 import json
 import logging
 import time
+import urllib.error
 import urllib.request
 from typing import Callable, Coroutine, Any
 from pathlib import Path
@@ -148,6 +149,11 @@ class VoiceBridge:
                 if data.get("code") == 0:
                     payload_str = data.get("data", "{}")
                     return json.loads(payload_str).get("records", [])
+        except urllib.error.HTTPError as e:
+            if e.code == 401:
+                logger.warning("[Token失效] 小米云端返回 401 未授权，.mi.token 凭证已过期！请运行 python deskmate/edge/refresh_token.py 刷新验证码。")
+            else:
+                logger.debug(f"轮询对话接口 HTTP 错误: {e.code}")
         except Exception:
             pass
         return []

@@ -112,13 +112,19 @@ class WindowsPlatform(PlatformBase):
             vscode_hwnd = None
             browser_hwnd = None
 
-            for w in open_wins:
-                proc = w["process"].lower()
-                hwnd = w["hwnd"]
-                if "code" in proc and not vscode_hwnd:
-                    vscode_hwnd = hwnd
-                elif ("chrome" in proc or "msedge" in proc or "firefox" in proc) and not browser_hwnd:
-                    browser_hwnd = hwnd
+            # 轮询检测窗口创建（刚唤起应用需要片刻生成 HWND）
+            for _ in range(6):
+                open_wins = self.get_open_windows()
+                for w in open_wins:
+                    proc = w["process"].lower()
+                    hwnd = w["hwnd"]
+                    if "code" in proc and not vscode_hwnd:
+                        vscode_hwnd = hwnd
+                    elif ("chrome" in proc or "msedge" in proc or "firefox" in proc) and not browser_hwnd:
+                        browser_hwnd = hwnd
+                if vscode_hwnd:
+                    break
+                time.sleep(0.4)
 
             # 左侧 60%
             left_w = int(screen_w * 0.6)

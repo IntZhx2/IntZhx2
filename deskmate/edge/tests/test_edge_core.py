@@ -6,11 +6,13 @@ import asyncio
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 from pydantic import BaseModel, Field
 
 edge_root = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(edge_root))
 
+from deskmate_edge.config import settings
 from deskmate_edge.ha_sync import HAStatePoller, normalize_ha_devices
 from deskmate_edge.platform_mock.platform_impl import MockPlatform
 from deskmate_edge.platform_win.input_monitor import InputActivityMonitor
@@ -124,41 +126,47 @@ class TestEdgeCore(unittest.TestCase):
             }.issubset(names)
         )
 
-        # lamp_set 接受 2500K 契约色温并保护硬件钳位至 >= 2600K
-        ok, data, err = asyncio.run(registry.dispatch("lamp_set", {"on": True, "color_temp": 2500}))
-        self.assertTrue(ok, err)
-        self.assertGreaterEqual(data["color_temp"], 2600)
+        with (
+            patch.object(settings, "MOCK_MODE", True),
+            patch.object(desktop_tools, "platform", MockPlatform()),
+            patch.object(device_tools, "_voice_bridge", None),
+            patch.dict(desktop_tools._config_targets, {}, clear=True),
+        ):
+            # lamp_set 接受 2500K 契约色温并保护硬件钳位至 >= 2600K
+            ok, data, err = asyncio.run(registry.dispatch("lamp_set", {"on": True, "color_temp": 2500}))
+            self.assertTrue(ok, err)
+            self.assertGreaterEqual(data["color_temp"], 2600)
 
-        # create_note 路径穿越返回 BAD_ARGS
-        ok_note, _, err_note = asyncio.run(
-            registry.dispatch("create_note", {"title": "../secret", "content": "x"})
-        )
-        self.assertFalse(ok_note)
-        self.assertIn("BAD_ARGS", err_note)
-
-        # voice_expect_reply & edge_config_update
-        bridge = VoiceBridge()
-        device_tools.bind_voice_bridge(bridge)
-        monitor = InputActivityMonitor()
-        desktop_tools.bind_config_targets(input_monitor=monitor, voice_bridge=bridge)
-
-        ok_reply, _, _ = asyncio.run(registry.dispatch("voice_expect_reply", {"seconds": 15}))
-        self.assertTrue(ok_reply)
-        self.assertTrue(bridge.should_takeover("好"))
-
-        ok_cfg, _, _ = asyncio.run(
-            registry.dispatch(
-                "edge_config_update",
-                {
-                    "app_whitelist": ["Code.exe"],
-                    "study_apps": ["Code.exe"],
-                    "entertainment_apps": ["Steam.exe"],
-                    "voice_takeover_prefixes": ["桌伴"],
-                },
+            # create_note 路径穿越返回 BAD_ARGS
+            ok_note, _, err_note = asyncio.run(
+                registry.dispatch("create_note", {"title": "../secret", "content": "x"})
             )
-        )
-        self.assertTrue(ok_cfg)
-        self.assertTrue(bridge.should_takeover("桌伴帮我总结"))
+            self.assertFalse(ok_note)
+            self.assertIn("BAD_ARGS", err_note)
+
+            # voice_expect_reply & edge_config_update
+            bridge = VoiceBridge()
+            device_tools.bind_voice_bridge(bridge)
+            monitor = InputActivityMonitor()
+            desktop_tools.bind_config_targets(input_monitor=monitor, voice_bridge=bridge)
+
+            ok_reply, _, _ = asyncio.run(registry.dispatch("voice_expect_reply", {"seconds": 15}))
+            self.assertTrue(ok_reply)
+            self.assertTrue(bridge.should_takeover("好"))
+
+            ok_cfg, _, _ = asyncio.run(
+                registry.dispatch(
+                    "edge_config_update",
+                    {
+                        "app_whitelist": ["Code.exe"],
+                        "study_apps": ["Code.exe"],
+                        "entertainment_apps": ["Steam.exe"],
+                        "voice_takeover_prefixes": ["桌伴"],
+                    },
+                )
+            )
+            self.assertTrue(ok_cfg)
+            self.assertTrue(bridge.should_takeover("桌伴帮我总结"))
 
     def test_ha_sync_normalization_and_diff_polling(self):
         """测试 Home Assistant 实体状态归一化与增量推送"""

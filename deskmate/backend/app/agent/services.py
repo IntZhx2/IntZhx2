@@ -23,6 +23,7 @@ async def web_search(rt: "Runtime", query: str) -> dict[str, Any]:
         return {"search_results": response.json()}
     if rt.config.search_provider != "llm_builtin":
         raise ToolError("SEARCH_UNAVAILABLE")
+    extra = {"enable_search": True} if "dashscope" in rt.config.llm_base_url else None
     result = await rt.llm.complete(
         [
             {"role": "system", "content": "使用联网搜索回答，列明来源和链接。无法联网时明确说明。"},
@@ -30,7 +31,7 @@ async def web_search(rt: "Runtime", query: str) -> dict[str, Any]:
         ],
         [],
         rt.config.llm_model,
-        extra={"enable_search": True},
+        extra=extra,
     )
     return {"summary": result.get("content", "")}
 

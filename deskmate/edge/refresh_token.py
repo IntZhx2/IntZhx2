@@ -4,6 +4,7 @@
 
 import asyncio
 from pathlib import Path
+import aiohttp
 from miservice import MiAccount, MiNAService
 
 
@@ -32,11 +33,11 @@ async def main():
     print("==================================================")
     print("正在连接小米云端服务器，如提示请输入手机收到的短信验证码...\n")
 
-    account = MiAccount(None, mi_user, mi_pass, token_store=str(token_file))
-    mina = MiNAService(account)
-
     try:
-        devices = await mina.device_list()
+        async with aiohttp.ClientSession() as session:
+            account = MiAccount(session, mi_user, mi_pass, token_store=str(token_file))
+            mina = MiNAService(account)
+            devices = await mina.device_list()
         print("\n✅ 小米账号验证成功！已获取绑定的智能设备：")
         for dev in devices or []:
             print(f"   - {dev.get('name')} (型号: {dev.get('hardware')})")

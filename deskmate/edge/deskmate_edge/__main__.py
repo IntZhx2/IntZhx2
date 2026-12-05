@@ -78,6 +78,8 @@ async def main():
 
     # 5. 启动 A-02 小爱语音桥并绑定多轮确认与热更新入口
     async def on_voice(text: str, timestamp_ms: int):
+        # 捕获到接管口令后第一时间并行截断小爱原生默认回复，不阻塞上报后端
+        asyncio.create_task(device_tools.interrupt_speaker(preempt_text="收到"))
         iso_time = datetime.now(timezone.utc).astimezone().isoformat()
         await client.send_event("voice.heard", {
             "text": text,

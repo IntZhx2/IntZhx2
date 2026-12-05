@@ -188,17 +188,34 @@ async def tool_ac_set(on: bool | None = None, mode: str | None = "cool", tempera
     return _mock_ac.model_dump()
 
 
+async def interrupt_speaker(preempt_text: str | None = None) -> None:
+    """安全打断小爱当前播放或原生语音反馈（L05C 上 media_stop 返回 500，改用 media_pause 并容错）。"""
+    try:
+        await call_ha_service("media_player", "media_pause", {"entity_id": speaker_media_player})
+    except Exception as e:
+        logger.debug(f"打断音箱 media_pause 忽略异常: {e}")
+    if preempt_text:
+        try:
+            await call_ha_service(
+                "notify",
+                "send_message",
+                {"entity_id": notify_tts, "message": preempt_text.strip()[:20]},
+            )
+        except Exception as e:
+            logger.debug(f"抢占音箱播报忽略异常: {e}")
+
+
 @registry.register(
     name="speaker_tts",
     description="让小爱音箱进行自定义文本语音播报（严格 ≤ 60字，无 Markdown）",
     args_schema=SpeakerTtsArgs,
-    timeout_s=6
+    timeout_s=8
 )
 async def tool_speaker_tts(text: str, interrupt: bool = True) -> dict[str, Any]:
     clean_text = text.strip()[:60]
     if interrupt:
-        # 先打断音箱当前可能在播放的声音
-        await call_ha_service("media_player", "media_stop", {"entity_id": speaker_media_player})
+        # 先温和打断当前音频，失败不阻断后续 TTS 播报
+        await interrupt_speaker()
 
     await call_ha_service("notify", "send_message", {
         "entity_id": notify_tts,
@@ -213,7 +230,7 @@ async def tool_speaker_tts(text: str, interrupt: bool = True) -> dict[str, Any]:
     timeout_s=3
 )
 async def tool_speaker_stop() -> dict[str, Any]:
-    await call_ha_service("media_player", "media_stop", {"entity_id": speaker_media_player})
+    await interrupt_speaker()
     return {}
 
 

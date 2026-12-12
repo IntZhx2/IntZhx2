@@ -4,6 +4,7 @@
 
 import asyncio
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -15,6 +16,7 @@ sys.path.insert(0, str(edge_root))
 from deskmate_edge.config import settings
 from deskmate_edge.ha_sync import HAStatePoller, normalize_ha_devices
 from deskmate_edge.platform_mock.platform_impl import MockPlatform
+from deskmate_edge.platform_win.app_catalog import WindowsAppCatalog
 from deskmate_edge.platform_win.input_monitor import InputActivityMonitor
 from deskmate_edge.protocol import WsEnvelope
 from deskmate_edge.tool_registry import ToolRegistry, registry
@@ -112,13 +114,16 @@ class TestEdgeCore(unittest.TestCase):
         self.assertIn("image_b64", shot)
         self.assertEqual(shot["mime"], "image/jpeg")
 
-    def test_all_21_tools_registered_and_compat(self):
-        """测试全球 21 项契约工具均已注册且参数兼容"""
+    def test_all_23_tools_registered_and_compat(self):
+        """测试全部 23 项契约工具均已注册且参数兼容"""
         specs = registry.get_all_specs()
         names = {item["function"]["name"] for item in specs}
-        self.assertEqual(len(names), 21)
+        self.assertEqual(len(names), 23)
         self.assertTrue(
             {
+                "open_app",
+                "close_app",
+                "list_apps",
                 "get_selected_text",
                 "create_note",
                 "voice_expect_reply",
@@ -167,6 +172,55 @@ class TestEdgeCore(unittest.TestCase):
             )
             self.assertTrue(ok_cfg)
             self.assertTrue(bridge.should_takeover("桌伴帮我总结"))
+
+            ok_open, opened_data, err_open = asyncio.run(
+                registry.dispatch("open_app", {"name": "网易云音乐"})
+            )
+            self.assertTrue(ok_open, err_open)
+            self.assertEqual(opened_data["opened"], "网易云音乐")
+
+            ok_list, listed_data, err_list = asyncio.run(
+                registry.dispatch("list_apps", {"keyword": "音乐"})
+            )
+            self.assertTrue(ok_list, err_list)
+            self.assertEqual(listed_data["apps"][0]["name"], "网易云音乐")
+
+            ok_close, closed_data, err_close = asyncio.run(
+                registry.dispatch("close_app", {"name": "网易云音乐"})
+            )
+            self.assertTrue(ok_close, err_close)
+            self.assertTrue(closed_data["closed"])
+
+    def test_windows_app_catalog_discovery_aliases_and_denylist(self):
+        """测试 Windows 应用目录扫描、中文别名匹配及高危黑名单拦截"""
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            for fname in (
+                "网易云音乐.lnk",
+                "Visual Studio Code.lnk",
+                "卸载网易云音乐.lnk",
+                "cmd.lnk",
+            ):
+                (tmp_dir / fname).write_bytes(b"")
+
+            catalog = WindowsAppCatalog(
+                shortcut_dirs=[tmp_dir], enable_registry=False, enable_uwp=False
+            )
+            self.assertEqual(catalog.resolve("网易云音乐").name, "网易云音乐")
+            self.assertEqual(catalog.resolve("cloudmusic").name, "网易云音乐")
+            self.assertEqual(catalog.resolve("网易云").name, "网易云音乐")
+            self.assertEqual(catalog.resolve("vscode").name, "Visual Studio Code")
+
+            listed = catalog.list_apps(keyword="音乐")
+            self.assertEqual([item["name"] for item in listed["apps"]], ["网易云音乐"])
+            self.assertEqual(catalog.list_apps(keyword="卸载")["total"], 0)
+
+            for dangerous in ("powershell.exe", "cmd", "regedit"):
+                with self.assertRaises(PermissionError):
+                    catalog.validate_launch_name(dangerous)
+            for critical in ("explorer.exe", "lsass", "svchost.exe"):
+                with self.assertRaises(PermissionError):
+                    catalog.validate_close_name(critical)
 
     def test_ha_sync_normalization_and_diff_polling(self):
         """测试 Home Assistant 实体状态归一化与增量推送"""

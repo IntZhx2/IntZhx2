@@ -1,6 +1,6 @@
 # CONTRACTS —— 接口契约（唯一真相源）
 
-> **契约版本：2**  
+> **契约版本：3**  
 > 变更说明：去除摄像头依赖，改为 Windows 平台；增加空调红外控制、工作台配置与窗口编排、键鼠活跃度统计（InputMinute）、多智能体协同协议及 Wellbeing 模块内部接口。
 > 修改流程见 `AGENTS.md` §2。字段名一律 `snake_case`。时间一律 ISO 8601 带时区（如 `2026-11-20T21:30:00+08:00`）。
 
@@ -212,7 +212,9 @@ Edge 收到后必须在规定超时时间内执行并回复：
 | `speaker_stop` | — | `{}` | 内部指令 (打断播放) | 3s |
 | `speaker_exec_directive` | `directive: str`（如"把空调调到26度"） | `{}` | 内部红外遥控通道 | 8s |
 | `voice_expect_reply` | `seconds: int = 30` | `{}` | 语音桥开启连续对话窗口 | 3s |
-| `open_app` | `name: str` | `{ "opened": str }` | 电脑 Agent (白名单) | 8s |
+| `open_app` | `name: str` | `{ "opened": str }` | 电脑 Agent (本机已安装应用，拦截高危系统程序) | 8s |
+| `close_app` | `name: str, force?: bool = false` | `{ "closed": bool, "app": str, "closed_count": int, "method": str }` | 电脑 Agent (拦截系统关键进程) | 8s |
+| `list_apps` | `keyword?: str, limit?: int = 30` | `{ "apps": [{"name": str, "kind": str}], "total": int }` | 电脑 Agent | 8s |
 | `open_folder` | `path: str, in_vscode?: bool = false` | `{ "opened": str }` | 电脑 Agent | 8s |
 | `open_url` | `url: str` | `{}` | 电脑 Agent | 5s |
 | `find_files` | `keyword: str, directory?: str, limit?: int = 5` | `{ "files": [{"path": str, "name": str, "is_dir": bool}] }` | 电脑 Agent | 10s |
@@ -416,3 +418,4 @@ class IWellbeingEngine(ABC):
 - **v1 (2026-10-26)**: 初稿，包含基本设备、摄像头疲劳、REST 与 WS 基础定义。
 - **v2 (2026-10-27)**: 架构升级：去除摄像头，采用键鼠活跃节奏分析；增加空调红外控制；支持工作台多窗口协同编排；升级多智能体分工与协调通信。
 - **v2 策略修订 (2026-11-28)**: 因人体传感器在静坐不动时无法持续检测存在，清除离座超时自动断电逻辑（不再自动关闭台灯、插座与空调电源），仅保留离座暂停专注计时与伴眠暖光切换；补齐 Wellbeing 模块接入与 Edge 21 项工具同步。
+- **v3 (2026-12-14)**: 应用控制由静态白名单升级为本机已安装应用自动发现与高危黑名单拦截；放开 `open_app` 至本机已装软件，并新增 `close_app`（支持温和/强制关闭）与 `list_apps`（已安装应用检索）工具。

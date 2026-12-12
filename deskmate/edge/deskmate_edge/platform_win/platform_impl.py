@@ -16,6 +16,7 @@ import mss
 from PIL import Image
 import pyperclip
 from ..platform_base import PlatformBase
+from .app_catalog import BLOCKED_CLOSE_APPS, WindowsAppCatalog, normalize_app_token
 
 logger = logging.getLogger("deskmate_edge.platform_win")
 
@@ -37,6 +38,7 @@ class WindowsPlatform(PlatformBase):
 
     def __init__(self) -> None:
         self._allowed_apps: dict[str, str] = dict(APP_WHITELIST)
+        self._app_catalog = WindowsAppCatalog()
 
     def update_whitelist(self, apps: list[str]) -> None:
         updated = dict(APP_WHITELIST)
@@ -232,12 +234,148 @@ class WindowsPlatform(PlatformBase):
             logger.warning(f"发送系统通知异常: {e}")
 
     def open_app(self, name: str) -> str:
-        key = name.strip().lower().removesuffix(".exe")
-        exe = self._allowed_apps.get(key)
-        if not exe:
-            raise PermissionError(f"应用 '{name}' 不在白名单中")
-        subprocess.Popen(exe, shell=True)
-        return exe
+        entry = self._app_catalog.resolve(name)
+        if entry is None:
+            raise ValueError(f"未在本机找到应用 '{name}'，可先调用 list_apps 查看已安装应用")
+        if entry.kind == "uwp":
+            os.startfile(f"shell:AppsFolder\\{entry.target}")
+        elif entry.kind == "lnk" or entry.target.lower().endswith((".lnk", ".cmd", ".bat")):
+            os.startfile(entry.target)
+        else:
+            subprocess.Popen([entry.target])
+        return entry.name
+
+    def list_apps(self, keyword: str = "", limit: int = 30) -> dict[str, Any]:
+        return self._app_catalog.list_apps(keyword, limit)
+
+    @staticmethod
+    def _collect_windows_by_pid() -> dict[int, list[tuple[int, str, bool]]]:
+        import win32gui
+        import win32process
+
+        by_pid: dict[int, list[tuple[int, str, bool]]] = {}
+
+        def enum_cb(hwnd: int, _: Any) -> bool:
+            try:
+                title = win32gui.GetWindowText(hwnd).strip()
+                visible = bool(win32gui.IsWindowVisible(hwnd)) and bool(title)
+                _, pid = win32process.GetWindowThreadProcessId(hwnd)
+                if pid:
+                    by_pid.setdefault(pid, []).append((hwnd, title, visible))
+            except Exception:
+                pass
+            return True
+
+        win32gui.EnumWindows(enum_cb, None)
+        return by_pid
+
+    def close_app(self, name: str, force: bool = False) -> dict[str, Any]:
+        import psutil
+        import win32con
+        import win32gui
+
+        self._app_catalog.validate_close_name(name)
+        query_norm = normalize_app_token(name)
+        tokens = self._app_catalog.candidate_process_tokens(name)
+        if query_norm:
+            tokens.add(query_norm)
+        compact_tokens = {t.replace(" ", "") for t in tokens if t}
+
+        protected_pids = {os.getpid(), os.getppid()}
+        windows_by_pid = self._collect_windows_by_pid()
+
+        matched: dict[int, psutil.Process] = {}
+        for proc in psutil.process_iter(["pid", "name", "cmdline"]):
+            try:
+                pid = proc.info["pid"]
+                if pid in protected_pids or pid <= 4:
+                    continue
+                proc_name = proc.info.get("name") or ""
+                stem = normalize_app_token(proc_name)
+                if not stem or stem in BLOCKED_CLOSE_APPS:
+                    continue
+                cmdline_str = " ".join(proc.info.get("cmdline") or []).casefold()
+                if "deskmate_edge" in cmdline_str or "uvicorn" in cmdline_str:
+                    continue
+                hit = stem in tokens or stem.replace(" ", "") in compact_tokens
+                if not hit and len(query_norm) >= 2:
+                    for _, title, visible in windows_by_pid.get(pid, []):
+                        if visible and query_norm in title.casefold():
+                            hit = True
+                            break
+                if hit:
+                    matched[pid] = proc
+            except (psutil.NoSuchProcess, psutil.AccessDenied):
+                continue
+
+        if not matched:
+            return {
+                "closed": False,
+                "app": name,
+                "closed_count": 0,
+                "still_running": 0,
+                "method": "none",
+                "message": f"未找到正在运行的 '{name}'",
+            }
+
+        for pid in matched:
+            for hwnd, _, visible in windows_by_pid.get(pid, []):
+                if visible:
+                    try:
+                        win32gui.PostMessage(hwnd, win32con.WM_CLOSE, 0, 0)
+                    except Exception:
+                        pass
+
+        for _ in range(8):
+            if all(not proc.is_running() for proc in matched.values()):
+                break
+            time.sleep(0.15)
+
+        alive = {pid: proc for pid, proc in matched.items() if proc.is_running()}
+        method = "graceful"
+        if alive:
+            refreshed_windows = self._collect_windows_by_pid()
+            for pid, proc in list(alive.items()):
+                has_visible_window = any(
+                    visible for _, _, visible in refreshed_windows.get(pid, [])
+                )
+                if force or not has_visible_window:
+                    method = "force" if force else "tray_terminate"
+                    try:
+                        proc.terminate()
+                    except (psutil.NoSuchProcess, psutil.AccessDenied):
+                        continue
+            if method != "graceful":
+                psutil.wait_procs(list(alive.values()), timeout=0.6)
+                if force:
+                    for proc in alive.values():
+                        if proc.is_running():
+                            try:
+                                proc.kill()
+                            except (psutil.NoSuchProcess, psutil.AccessDenied):
+                                pass
+                    psutil.wait_procs(list(alive.values()), timeout=0.4)
+
+        still_running = sum(1 for proc in matched.values() if proc.is_running())
+        closed_count = len(matched) - still_running
+        if still_running > 0 and not force:
+            message = (
+                "已发送关闭指令，应用仍有窗口未退出"
+                "（可能有未保存内容，如需强制关闭请说明）"
+            )
+        elif closed_count > 0:
+            message = f"已关闭 {name}（共结束 {closed_count} 个进程）"
+        else:
+            message = f"未能关闭 {name}，可能权限不足"
+
+        return {
+            "closed": closed_count > 0 and still_running == 0,
+            "app": name,
+            "closed_count": closed_count,
+            "still_running": still_running,
+            "method": method,
+            "message": message,
+        }
 
     def open_folder(self, path: str, in_vscode: bool = False) -> str:
         p = Path(path).resolve()

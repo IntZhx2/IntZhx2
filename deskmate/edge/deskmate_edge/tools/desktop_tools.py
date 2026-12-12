@@ -21,7 +21,17 @@ def bind_config_targets(input_monitor: Any = None, voice_bridge: Any = None) -> 
 
 
 class OpenAppArgs(BaseModel):
-    name: str = Field(description="应用程序名称，如 chrome, code, notepad")
+    name: str = Field(description="应用程序名称（支持中文名、英文名或进程名），如 网易云音乐, chrome, code")
+
+
+class CloseAppArgs(BaseModel):
+    name: str = Field(description="要关闭的应用程序名称或进程名，如 网易云音乐, chrome, Code.exe")
+    force: bool = Field(default=False, description="是否强制结束进程（仅在温和关闭无效或用户明确要求时使用）")
+
+
+class ListAppsArgs(BaseModel):
+    keyword: str = Field(default="", description="可选检索关键词，留空返回常用已安装应用")
+    limit: int = Field(default=30, ge=1, le=100, description="最多返回应用数量")
 
 
 class OpenFolderArgs(BaseModel):
@@ -80,13 +90,33 @@ class EdgeConfigUpdateArgs(BaseModel):
 
 @registry.register(
     name="open_app",
-    description="在 Windows 电脑上启动白名单内的应用程序",
+    description="在 Windows 电脑上启动本机已安装的应用程序（支持中文名、英文名或进程名，自动拦截高危系统程序）",
     args_schema=OpenAppArgs,
     timeout_s=8
 )
 async def tool_open_app(name: str) -> dict[str, Any]:
     opened = platform.open_app(name)
     return {"opened": opened}
+
+
+@registry.register(
+    name="close_app",
+    description="关闭 Windows 电脑上正在运行的应用程序（默认温和关闭，支持按中文名、英文名或进程名匹配，自动拦截系统关键进程）",
+    args_schema=CloseAppArgs,
+    timeout_s=8
+)
+async def tool_close_app(name: str, force: bool = False) -> dict[str, Any]:
+    return platform.close_app(name, force)
+
+
+@registry.register(
+    name="list_apps",
+    description="查询本机已安装/可启动的应用程序列表",
+    args_schema=ListAppsArgs,
+    timeout_s=8
+)
+async def tool_list_apps(keyword: str = "", limit: int = 30) -> dict[str, Any]:
+    return platform.list_apps(keyword, limit)
 
 
 @registry.register(

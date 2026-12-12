@@ -47,7 +47,17 @@ class PlatformBase(ABC):
 
     @abstractmethod
     def open_app(self, name: str) -> str:
-        """启动白名单内的应用程序"""
+        """启动本机已安装的应用程序（拦截高危系统/命令行程序）"""
+        pass
+
+    @abstractmethod
+    def close_app(self, name: str, force: bool = False) -> dict[str, Any]:
+        """关闭正在运行的应用程序（优先温和关闭，拦截系统关键进程）"""
+        pass
+
+    @abstractmethod
+    def list_apps(self, keyword: str = "", limit: int = 30) -> dict[str, Any]:
+        """查询本机已发现的可启动应用程序"""
         pass
 
     @abstractmethod

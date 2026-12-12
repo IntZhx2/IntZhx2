@@ -5,6 +5,13 @@
 import logging
 from typing import Any
 from ..platform_base import PlatformBase
+from ..platform_win.app_catalog import (
+    BLOCKED_CLOSE_APPS,
+    BLOCKED_LAUNCH_APPS,
+    UNSAFE_APP_RE,
+    expand_aliases,
+    normalize_app_token,
+)
 
 logger = logging.getLogger("deskmate_edge.platform_mock")
 
@@ -17,6 +24,16 @@ class MockPlatform(PlatformBase):
         self._selected_text: str = ""
         self._notes: dict[str, str] = {}
         self._whitelist: set[str] = {"code", "vscode", "chrome", "msedge", "firefox", "notepad", "explorer", "typora", "obsidian"}
+        self._installed_apps: list[dict[str, str]] = [
+            {"name": "Visual Studio Code", "kind": "lnk"},
+            {"name": "Google Chrome", "kind": "lnk"},
+            {"name": "网易云音乐", "kind": "lnk"},
+            {"name": "微信", "kind": "lnk"},
+            {"name": "记事本", "kind": "exe"},
+            {"name": "Typora", "kind": "lnk"},
+            {"name": "Obsidian", "kind": "lnk"},
+        ]
+        self._running_apps: dict[str, str] = {"code": "Code.exe", "chrome": "chrome.exe"}
 
     def set_dpi_awareness(self) -> None:
         logger.info("[MockPlatform] 设置 DPI 感知 (Mock 无操作)")
@@ -47,8 +64,51 @@ class MockPlatform(PlatformBase):
         logger.info(f"[MockPlatform Toast] {title}: {message}")
 
     def open_app(self, name: str) -> str:
+        stripped = name.strip()
+        if not stripped or UNSAFE_APP_RE.search(stripped):
+            raise ValueError("应用名称包含非法字符")
+        token = normalize_app_token(stripped)
+        if token in BLOCKED_LAUNCH_APPS:
+            raise PermissionError(f"禁止启动高危系统或命令行程序: {name}")
+        self._running_apps[token] = stripped
         logger.info(f"[MockPlatform] 启动应用: {name}")
         return name
+
+    def close_app(self, name: str, force: bool = False) -> dict[str, Any]:
+        stripped = name.strip()
+        if not stripped or UNSAFE_APP_RE.search(stripped):
+            raise ValueError("应用名称包含非法字符")
+        tokens = expand_aliases(stripped)
+        if tokens & BLOCKED_CLOSE_APPS:
+            raise PermissionError(f"禁止关闭系统关键进程: {name}")
+        matched = [
+            key
+            for key, title in self._running_apps.items()
+            if key in tokens or normalize_app_token(title) in tokens
+        ]
+        for key in matched:
+            self._running_apps.pop(key, None)
+        method = "force" if force else "graceful"
+        logger.info(f"[MockPlatform] 关闭应用: {name} (count={len(matched)}, method={method})")
+        return {
+            "closed": len(matched) > 0,
+            "app": name,
+            "closed_count": len(matched),
+            "method": method if matched else "none",
+        }
+
+    def list_apps(self, keyword: str = "", limit: int = 30) -> dict[str, Any]:
+        clean = keyword.strip()
+        if not clean:
+            matched = list(self._installed_apps)
+        else:
+            tokens = expand_aliases(clean)
+            matched = [
+                app
+                for app in self._installed_apps
+                if any(t in normalize_app_token(app["name"]) or normalize_app_token(app["name"]) in t for t in tokens)
+            ]
+        return {"apps": matched[: max(1, min(limit, 100))], "total": len(matched)}
 
     def open_folder(self, path: str, in_vscode: bool = False) -> str:
         target = f"code {path}" if in_vscode else f"explorer {path}"

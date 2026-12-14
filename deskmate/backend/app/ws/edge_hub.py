@@ -119,8 +119,9 @@ class EdgeHub:
             if payload.get("ok") is True and isinstance(payload.get("data"), dict):
                 future.set_result(payload["data"])
             else:
-                error = payload.get("error")
-                future.set_exception(ToolError(str(error or "INTERNAL").split(":")[0]))
+                error = str(payload.get("error") or "INTERNAL")
+                code, _, detail = error.partition(":")
+                future.set_exception(ToolError(code.strip(), detail.strip() or code.strip()))
 
     def disconnect(self, ws: WebSocket) -> None:
         if self.ws is not ws:

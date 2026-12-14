@@ -243,3 +243,148 @@ async def test_llm_stream_assembles_tool_fragments(config):
         result = await LLMClient(config, http).complete([], [], "test")
     assert result["content"] == "正在处理"
     assert json.loads(result["tool_calls"][0]["function"]["arguments"]) == {"on": True}
+
+
+async def test_analyze_screen_code_review_writes_clipboard_and_toast_on_issue(rt):
+    rt.store.data["demo_mode"] = False
+    payload = {
+        "readable": True,
+        "has_issue": True,
+        "issues": [
+            {
+                "location": "quick_sort 第 4 行",
+                "problem": "可能触发 IndexError",
+                "reason": "未处理空数组边界",
+                "fix": "增加 len(arr) <= 1 提前返回",
+            }
+        ],
+        "summary": "存在 IndexError 越界风险",
+        "fixed_code": (
+            "```python\ndef quick_sort(arr):\n    if len(arr) <= 1:\n        return arr\n```"
+        ),
+    }
+    rt.llm = ScriptedLLM([answer(json.dumps(payload, ensure_ascii=False))])
+    result = await analyze_screen(rt, "screen", "帮我看看屏幕上这段代码有什么问题")
+    assert result["has_issue"] is True
+    assert result["clipboard_written"] is True
+    assert result["already_handled_clipboard"] is True
+    assert rt.virtual.clipboard == "def quick_sort(arr):\n    if len(arr) <= 1:\n        return arr"
+    assert any(name == "show_win_toast" for name, _ in rt.virtual.calls)
+    assert "IndexError" in result["analysis"]
+    assert "已将完整修正后的代码写入剪贴板" in result["analysis"]
+    assert "image_b64" not in str(rt.traces)
+    assert "def quick_sort" not in str(rt.traces)
+
+
+async def test_analyze_screen_code_review_skips_clipboard_when_no_issue(rt):
+    rt.store.data["demo_mode"] = False
+    rt.virtual.clipboard = "keep-me"
+    payload = {
+        "readable": True,
+        "has_issue": False,
+        "issues": [],
+        "summary": "Lomuto 分区实现正确",
+        "fixed_code": "",
+    }
+    rt.llm = ScriptedLLM([answer(json.dumps(payload, ensure_ascii=False))])
+    result = await analyze_screen(
+        rt, "screen", "帮我看看屏幕上这段代码有什么问题", mode="code_review"
+    )
+    assert result["has_issue"] is False
+    assert result["clipboard_written"] is False
+    assert rt.virtual.clipboard == "keep-me"
+    assert not any(name == "show_win_toast" for name, _ in rt.virtual.calls)
+    assert "未修改剪贴板" in result["analysis"]
+
+
+async def test_pc_subagent_empty_tail_response_falls_back_to_screen_analysis(rt):
+    rt.store.data["demo_mode"] = False
+    vl_payload = {
+        "readable": True,
+        "has_issue": True,
+        "issues": [
+            {
+                "location": "第 2 行",
+                "problem": "缺少边界检查",
+                "reason": "空列表会越界",
+                "fix": "返回空列表",
+            }
+        ],
+        "summary": "缺少空列表边界检查",
+        "fixed_code": "def fixed(): pass",
+    }
+    rt.llm = ScriptedLLM(
+        [
+            calling(tool("delegate_pc", {"task": "检查屏幕上代码的问题"})),
+            calling(
+                tool(
+                    "analyze_screen",
+                    {
+                        "target": "screen",
+                        "question": "帮我看看屏幕上这段代码有什么问题",
+                        "mode": "code_review",
+                    },
+                )
+            ),
+            answer(json.dumps(vl_payload, ensure_ascii=False)),
+            answer(""),
+            answer("已定位边界检查问题，修正代码已写入剪贴板。"),
+        ]
+    )
+    result = await rt.handle("帮我看看屏幕上这段代码有什么问题")
+    assert result["ok"] is True
+    assert rt.virtual.clipboard == "def fixed(): pass"
+    delegate_traces = [item for item in rt.traces if item["tool"] == "delegate_pc"]
+    assert delegate_traces and delegate_traces[-1]["status"] == "ok"
+    orchestrator_followup = rt.llm.inputs[-1][0][-1]["content"]
+    assert "缺少边界检查" in orchestrator_followup
+    assert "已将完整修正后的代码写入剪贴板" in orchestrator_followup
+
+
+async def test_llm_client_sends_configured_temperature(config):
+    from pydantic import SecretStr
+
+    config.llm_api_key = SecretStr("test-key")
+    config.llm_temperature = 0.15
+    captured = []
+    sse_body = 'data: {"choices": [{"delta": {"content": "ok"}}]}\n\ndata: [DONE]\n\n'
+
+    def handler(request):
+        captured.append(json.loads(request.content.decode("utf-8")))
+        return httpx.Response(200, text=sse_body)
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as http:
+        client = LLMClient(config, http)
+        await client.complete([], [], "test")
+        await client.complete([], [], "test", extra={"temperature": 0.5})
+
+    assert captured[0]["temperature"] == 0.15
+    assert captured[1]["temperature"] == 0.5
+
+
+async def test_pc_open_and_close_any_installed_app(rt):
+    rt.llm = ScriptedLLM(
+        [
+            calling(tool("delegate_pc", {"task": "打开网易云音乐"})),
+            calling(tool("open_app", {"name": "网易云音乐"})),
+            answer("已为您打开网易云音乐"),
+            answer("已为您打开网易云音乐"),
+            calling(tool("delegate_pc", {"task": "关闭网易云音乐"})),
+            calling(tool("close_app", {"name": "网易云音乐"})),
+            answer("已为您关闭网易云音乐"),
+            answer("已为您关闭网易云音乐"),
+        ]
+    )
+    opened = await rt.handle("打开网易云音乐")
+    assert opened["ok"] is True
+    assert any(
+        name == "open_app" and args == {"name": "网易云音乐"} for name, args in rt.virtual.calls
+    )
+    assert any(win["title"] == "网易云音乐" for win in rt.virtual.windows)
+
+    closed = await rt.handle("关闭网易云音乐", opened["conversation_id"])
+    assert closed["ok"] is True
+    assert any(
+        name == "close_app" and args == {"name": "网易云音乐"} for name, args in rt.virtual.calls
+    )
+    assert not any(win["title"] == "网易云音乐" for win in rt.virtual.windows)

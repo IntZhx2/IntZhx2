@@ -166,7 +166,7 @@ def test_reports_timeline_and_orchestrator_summary(config, clock):
         assert bad_date.status_code == 422
 
 
-async def test_edge_all_21_tool_specs_register_cleanly_on_backend(rt):
+async def test_edge_all_23_tool_specs_register_cleanly_on_backend(rt):
     sys.path.insert(0, str(EDGE_ROOT))
     try:
         from deskmate_edge.tool_registry import registry
@@ -176,7 +176,7 @@ async def test_edge_all_21_tool_specs_register_cleanly_on_backend(rt):
             sys.path.remove(str(EDGE_ROOT))
 
     specs = registry.get_all_specs()
-    assert len(specs) == 21
+    assert len(specs) == 23
 
     class DummyWs:
         async def send_json(self, _msg):
@@ -192,5 +192,5 @@ async def test_edge_all_21_tool_specs_register_cleanly_on_backend(rt):
             "tools": specs,
         },
     )
-    assert len(rt.edge.registered) == 21
+    assert len(rt.edge.registered) == 23
     assert "$ref" not in str(specs)

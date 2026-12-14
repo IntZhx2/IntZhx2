@@ -54,6 +54,8 @@ TOOL_SCHEMAS: dict[str, tuple[dict[str, Any], int]] = {
     "speaker_exec_directive": (obj({"directive": S}, ["directive"]), 8),
     "voice_expect_reply": (obj({"seconds": integer(1, 30)}), 3),
     "open_app": (obj({"name": string(maxLength=100)}, ["name"]), 8),
+    "close_app": (obj({"name": string(maxLength=100), "force": BOOL}, ["name"]), 8),
+    "list_apps": (obj({"keyword": string(maxLength=100), "limit": integer(1, 100)}), 8),
     "open_folder": (obj({"path": string(maxLength=1024), "in_vscode": BOOL}, ["path"]), 8),
     "open_url": (obj({"url": string(maxLength=2048)}, ["url"]), 5),
     "find_files": (
@@ -110,6 +112,8 @@ TOOL_SCHEMAS: dict[str, tuple[dict[str, Any], int]] = {
 ENV_TOOLS = {"lamp_set", "lamp_effect", "ac_set", "plug_set"}
 PC_TOOLS = {
     "open_app",
+    "close_app",
+    "list_apps",
     "open_folder",
     "open_url",
     "find_files",
@@ -136,6 +140,73 @@ def spec(name: str, schema: dict[str, Any], description: str = "") -> dict[str, 
     }
 
 
+BLOCKED_LAUNCH_APPS = frozenset(
+    {
+        "cmd",
+        "powershell",
+        "pwsh",
+        "powershell_ise",
+        "wscript",
+        "cscript",
+        "mshta",
+        "regedit",
+        "reg",
+        "regsvr32",
+        "rundll32",
+        "schtasks",
+        "sc",
+        "net",
+        "net1",
+        "netsh",
+        "diskpart",
+        "format",
+        "shutdown",
+        "bcdedit",
+        "taskkill",
+        "wmic",
+        "mmc",
+        "gpedit",
+        "secpol",
+        "control",
+        "msiexec",
+        "bash",
+        "wsl",
+        "conhost",
+    }
+)
+BLOCKED_CLOSE_APPS = frozenset(
+    {
+        "system",
+        "registry",
+        "smss",
+        "csrss",
+        "wininit",
+        "services",
+        "lsass",
+        "winlogon",
+        "fontdrvhost",
+        "dwm",
+        "svchost",
+        "sihost",
+        "ctfmon",
+        "taskhostw",
+        "runtimebroker",
+        "shellexperiencehost",
+        "startmenuexperiencehost",
+        "searchhost",
+        "explorer",
+        "conhost",
+        "audiodg",
+        "spoolsv",
+        "msmpeng",
+        "securityhealthservice",
+        "deskmate",
+        "deskmate_edge",
+    }
+)
+_UNSAFE_APP_RE = re.compile(r'[\\/:*?"<>|;&$`\r\n]|\.\.')
+
+
 def validate_call(name: str, args: dict[str, Any], settings: dict[str, Any]) -> None:
     if name not in TOOL_SCHEMAS:
         raise ToolError("NOT_ALLOWED")
@@ -146,11 +217,19 @@ def validate_call(name: str, args: dict[str, Any], settings: dict[str, Any]) -> 
             safe_url(args["url"])
         except ValueError as exc:
             raise ToolError("BAD_ARGS") from exc
-    if name == "open_app":
-        requested = args["name"].casefold().removesuffix(".exe")
-        allowed = {v.casefold().removesuffix(".exe") for v in settings["app_whitelist"]}
-        if requested not in allowed:
-            raise ToolError("NOT_ALLOWED", "应用不在白名单")
+    if name in {"open_app", "close_app"}:
+        raw = args["name"].strip()
+        if not raw or _UNSAFE_APP_RE.search(raw):
+            raise ToolError("BAD_ARGS", "应用名称无效")
+        requested = " ".join(raw.split()).casefold().removesuffix(".exe").strip()
+        if not requested:
+            raise ToolError("BAD_ARGS", "应用名称无效")
+        if name == "open_app" and requested in BLOCKED_LAUNCH_APPS:
+            raise ToolError("NOT_ALLOWED", "禁止启动高危系统或命令行程序")
+        if name == "close_app" and (
+            requested in BLOCKED_CLOSE_APPS or requested in {"资源管理器", "文件资源管理器"}
+        ):
+            raise ToolError("NOT_ALLOWED", "禁止关闭系统关键进程")
     if name in {"open_folder", "find_files"}:
         path = args.get("path", args.get("directory", "D:\\"))
         if not re.match(r"^[A-Za-z]:[\\/]", path) or any(

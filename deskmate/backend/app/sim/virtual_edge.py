@@ -98,6 +98,43 @@ class VirtualEdge:
                 }
             )
             return {"opened": target} if name != "open_url" else {}
+        elif name == "close_app":
+            query = args["name"].strip().casefold().removesuffix(".exe")
+            kept = []
+            removed = 0
+            for win in self.windows:
+                title = str(win.get("title", "")).casefold().removesuffix(".exe")
+                proc = str(win.get("process", "")).casefold().removesuffix(".exe")
+                if query and (query in title or query == proc):
+                    removed += 1
+                else:
+                    kept.append(win)
+            self.windows = kept
+            method = ("force" if args.get("force") else "graceful") if removed else "none"
+            return {
+                "closed": removed > 0,
+                "app": args["name"],
+                "closed_count": removed,
+                "method": method,
+            }
+        elif name == "list_apps":
+            catalog = [
+                {"name": "Visual Studio Code", "kind": "lnk"},
+                {"name": "Google Chrome", "kind": "lnk"},
+                {"name": "网易云音乐", "kind": "lnk"},
+                {"name": "微信", "kind": "lnk"},
+                {"name": "记事本", "kind": "exe"},
+                {"name": "Typora", "kind": "lnk"},
+                {"name": "Obsidian", "kind": "lnk"},
+            ]
+            keyword = str(args.get("keyword") or "").strip().casefold()
+            matched = (
+                [item for item in catalog if keyword in item["name"].casefold()]
+                if keyword
+                else catalog
+            )
+            limit = int(args.get("limit") or 30)
+            return {"apps": matched[:limit], "total": len(matched)}
         elif name == "arrange_windows":
             for index, window in enumerate(self.windows):
                 window["rect"] = [

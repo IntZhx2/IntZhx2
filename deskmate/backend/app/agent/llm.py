@@ -27,7 +27,12 @@ class LLMClient:
     ) -> dict[str, Any]:
         if not self.config.llm_api_key.get_secret_value():
             raise ToolError("LLM_UNAVAILABLE", "尚未配置 LLM_API_KEY，复杂任务需要模型服务")
-        body: dict[str, Any] = {"model": model, "messages": messages, "stream": True}
+        body: dict[str, Any] = {
+            "model": model,
+            "messages": messages,
+            "temperature": self.config.llm_temperature,
+            "stream": True,
+        }
         if tools:
             body["tools"] = tools
         body.update(extra or {})

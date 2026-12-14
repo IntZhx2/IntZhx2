@@ -22,6 +22,7 @@ class Config(BaseSettings):
     tz: str = "Asia/Shanghai"
     jwt_expire_minutes: int = Field(default=480, ge=1)
     llm_timeout_s: float = Field(default=20, gt=0)
+    llm_temperature: float = Field(default=0.1, ge=0.0, le=2.0)
     agent_timeout_s: float = Field(default=90, gt=0)
     acknowledgement_s: float = Field(default=2, gt=0)
     max_agent_steps: int = Field(default=6, ge=1, le=6)

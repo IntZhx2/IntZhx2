@@ -163,10 +163,12 @@ class Runtime:
         if self.sink:
             await self.sink("delta", {"text": text})
 
-    async def speak(self, text: str) -> None:
+    async def speak(self, text: str, *, fallback_notify: bool = True) -> None:
         try:
             await self.edge.call("speaker_tts", {"text": speech(text)})
         except ToolError:
+            if not fallback_notify:
+                return
             await self.web.publish(
                 "notify",
                 {
@@ -205,15 +207,20 @@ class Runtime:
             conversation_id = conversation_id or self.default_conversation_id
             started = self.clock.monotonic()
             route, ok = "orchestrator", True
+            finished = False
 
             async def acknowledge() -> None:
                 await self.clock.sleep(self.config.acknowledgement_s)
-                await self.speak("好的，正在为你处理，稍等片刻")
+                if not finished:
+                    await self.speak("好的，正在为你处理，稍等片刻", fallback_notify=False)
 
             ack = asyncio.create_task(acknowledge())
             try:
                 async with asyncio.timeout(self.config.agent_timeout_s):
                     reply, route, conversation_id = await self.voice.route(text, conversation_id)
+                finished = True
+                ack.cancel()
+                await asyncio.gather(ack, return_exceptions=True)
                 if conversation_id is None:
                     conversation_id = str(uuid4())
                     self.orchestrator.histories[conversation_id] = [
@@ -236,6 +243,7 @@ class Runtime:
                 if sink:
                     await sink("error", {"message": reply})
             finally:
+                finished = True
                 ack.cancel()
                 await asyncio.gather(ack, return_exceptions=True)
                 self.sink = None

@@ -29,7 +29,8 @@ async function submit() {
   <div class="login-layout">
     <section class="login-story">
       <a class="brand" href="#"
-        ><span class="brand-mark"><Icon name="desk" :size="27" /></span
+        ><span class="brand-mark"
+          ><img src="/logo.png" alt="DeskMate 桌伴" /></span
         ><span>DeskMate<span class="brand-cn">桌伴</span></span></a
       >
       <div class="login-copy">

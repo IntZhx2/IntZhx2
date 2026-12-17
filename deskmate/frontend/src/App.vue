@@ -91,7 +91,8 @@ onBeforeUnmount(() => {
     <div v-else class="app-layout">
       <aside class="sidebar">
         <a class="brand" href="#dashboard"
-          ><span class="brand-mark"><Icon name="desk" :size="26" /></span
+          ><span class="brand-mark"
+            ><img src="/logo.png" alt="DeskMate 桌伴" /></span
           ><span class="brand-wordmark"
             >DeskMate<span class="brand-cn">桌伴</span></span
           ></a

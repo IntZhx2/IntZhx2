@@ -31,10 +31,28 @@
 * {
   box-sizing: border-box;
 }
+html {
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+}
 body {
   margin: 0;
   font-size: 14px;
   line-height: 1.6;
+}
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d2dacd;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b5c3ae;
 }
 button,
 input,
@@ -118,11 +136,21 @@ svg {
 .brand-mark {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 11px;
-  background: var(--green);
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #9ec199;
   color: #fff;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(49, 93, 70, 0.14);
+  border: 1px solid rgba(49, 93, 70, 0.1);
+}
+.brand-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 .brand-cn {
   display: block;
@@ -176,6 +204,7 @@ svg {
   color: #2c543c;
   background: #eaf0e5;
   font-weight: 600;
+  box-shadow: inset 0 0 0 1px rgba(49, 93, 70, 0.08);
 }
 .nav-ai,
 .nav-new {
@@ -208,10 +237,18 @@ svg {
   align-items: center;
   gap: 10px;
   width: 100%;
-  padding: 18px 8px 0;
+  margin-top: 10px;
+  padding: 10px 8px;
   border: 0;
+  border-radius: 10px;
   background: none;
   text-align: left;
+}
+.account:hover {
+  background: #f4f6f1;
+}
+.account:hover > svg {
+  color: var(--green);
 }
 .avatar {
   display: grid;
@@ -245,9 +282,13 @@ svg {
   flex-direction: column;
 }
 .topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
   height: 72px;
   padding: 0 36px;
-  background: #fff;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
   display: flex;
   align-items: center;
@@ -282,15 +323,31 @@ svg {
   color: #826329;
 }
 .connection.online {
-  color: #426448;
+  color: #356646;
+  font-weight: 500;
 }
 .pulse-dot,
 .presence-dot {
   display: inline-block;
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: currentColor;
+}
+.connection.online .pulse-dot {
+  box-shadow: 0 0 0 0 rgba(53, 102, 70, 0.45);
+  animation: pulseHalo 2.4s ease-out infinite;
+}
+@keyframes pulseHalo {
+  0% {
+    box-shadow: 0 0 0 0 rgba(53, 102, 70, 0.42);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(53, 102, 70, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(53, 102, 70, 0);
+  }
 }
 .icon-button {
   display: inline-flex;
@@ -374,7 +431,13 @@ svg {
 .card {
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 14px;
+  box-shadow:
+    0 1px 2px rgba(37, 49, 43, 0.03),
+    0 4px 14px rgba(37, 49, 43, 0.025);
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
 }
 .card-top {
   display: flex;
@@ -431,9 +494,11 @@ svg {
 .button.primary {
   background: var(--green);
   color: #fff;
+  box-shadow: 0 2px 6px rgba(49, 93, 70, 0.18);
 }
 .button.primary:hover {
   background: #234731;
+  box-shadow: 0 4px 10px rgba(49, 93, 70, 0.24);
 }
 .button.secondary {
   background: #fff;
@@ -456,6 +521,13 @@ svg {
 }
 .focus-panel {
   padding: 24px 28px 20px;
+  background:
+    radial-gradient(
+      circle at 96% 8%,
+      rgba(158, 193, 153, 0.16) 0%,
+      rgba(255, 255, 255, 0) 48%
+    ),
+    #fff;
 }
 .focus-panel h2 {
   margin-top: 10px;
@@ -534,17 +606,18 @@ svg {
   font-weight: 400;
 }
 .session-progress {
-  height: 4px;
+  height: 6px;
   background: #e9eee4;
-  border-radius: 4px;
+  border-radius: 999px;
   margin-top: 16px;
   overflow: hidden;
 }
 .session-progress > span {
   display: block;
   height: 100%;
-  background: #779564;
+  background: linear-gradient(90deg, #4b7a5d, #7fa36c);
   border-radius: 4px;
+  transition: width 0.35s ease;
 }
 .session-footer {
   display: flex;
@@ -661,9 +734,9 @@ svg {
   align-items: center;
   gap: 12px;
   padding: 14px 18px;
-  border: 1px solid #dfe6d9;
-  border-radius: 10px;
-  background: #eef3e8;
+  border: 1px solid #dce5d5;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #eef4e9 0%, #f4f8f0 100%);
   margin-top: 18px;
 }
 .care-icon {
@@ -708,23 +781,53 @@ svg {
 .environment-card {
   padding: 22px;
 }
+.device-card:hover,
+.environment-card:hover {
+  border-color: #cfd8cb;
+  box-shadow: 0 6px 18px rgba(49, 93, 70, 0.07);
+  transform: translateY(-1px);
+}
+.device-card.is-active-lamp {
+  border-color: #e4d4b0;
+  background: linear-gradient(180deg, #fffdf8 0%, #fff 44%);
+}
+.device-card.is-active-ac {
+  border-color: #c2dfe2;
+  background: linear-gradient(180deg, #f7fcfc 0%, #fff 44%);
+}
 .device-head {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 .device-head > div {
   min-width: 0;
 }
 .device-icon {
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   display: grid;
   place-items: center;
-  color: #52634f;
-  background: #f0f3ec;
-  border-radius: 9px;
+  color: #315d46;
+  background: linear-gradient(145deg, #f3f6f0, #e8efe4);
+  border: 1px solid rgba(49, 93, 70, 0.08);
+  border-radius: 11px;
   flex-shrink: 0;
+}
+.device-icon.lamp {
+  color: #b0731c;
+  background: linear-gradient(145deg, #fef8eb, #f7ebd0);
+  border-color: rgba(176, 115, 28, 0.14);
+}
+.device-icon.ac {
+  color: #2b7380;
+  background: linear-gradient(145deg, #eef8f9, #dff0f2);
+  border-color: rgba(43, 115, 128, 0.14);
+}
+.device-icon.env {
+  color: #315d46;
+  background: linear-gradient(145deg, #f2f7ef, #e5efe0);
+  border-color: rgba(49, 93, 70, 0.12);
 }
 .device-head h3 {
   font-size: 14px;
@@ -1045,6 +1148,11 @@ svg {
 .workspace-card {
   overflow: hidden;
 }
+.workspace-card:hover {
+  border-color: #cfd8cb;
+  box-shadow: 0 8px 22px rgba(49, 93, 70, 0.08);
+  transform: translateY(-2px);
+}
 .workspace-art {
   min-height: 104px;
   position: relative;
@@ -1052,12 +1160,12 @@ svg {
   align-items: center;
   justify-content: space-between;
   padding: 25px;
-  background: #eaf0e4;
-  color: #56754b;
+  background: linear-gradient(135deg, #e7efe0 0%, #f3f7ee 100%);
+  color: #496b41;
 }
 .workspace-art.reading {
-  background: #f1eee5;
-  color: #89754e;
+  background: linear-gradient(135deg, #f2ede0 0%, #faf7ef 100%);
+  color: #876e42;
 }
 .workspace-art > span {
   font-size: 15px;
@@ -1598,7 +1706,43 @@ svg {
   margin-bottom: 20px;
 }
 .settings-page {
-  max-width: 1040px;
+  width: 100%;
+}
+.settings-top-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-bottom: 22px;
+  align-items: stretch;
+}
+.settings-presence-card {
+  display: flex;
+  flex-direction: column;
+}
+.settings-callout {
+  margin-top: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 15px;
+  border-radius: 10px;
+  background: #f4f7f1;
+  border: 1px solid #e2eadc;
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.65;
+}
+.settings-callout > svg {
+  color: #5b784e;
+  margin-top: 2px;
+}
+.form-four {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 24px;
+}
+.settings-page .el-input-number {
+  width: 100%;
 }
 .settings-page form > .card {
   margin-bottom: 22px;
@@ -1611,7 +1755,7 @@ svg {
   justify-content: space-between;
   align-items: center;
   gap: 20px;
-  padding-bottom: 15px;
+  padding: 16px 24px;
 }
 .settings-footer > span {
   display: flex;
@@ -1619,6 +1763,31 @@ svg {
   align-items: center;
   color: var(--muted);
   font-size: 13px;
+}
+.settings-footer > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+@media (max-width: 1120px) {
+  .settings-top-grid {
+    grid-template-columns: 1fr;
+  }
+  .form-four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .form-four {
+    grid-template-columns: 1fr;
+  }
+  .settings-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .settings-footer > div {
+    justify-content: flex-end;
+  }
 }
 .login-layout {
   display: grid;
@@ -1629,7 +1798,7 @@ svg {
   padding: 40px 56px 30px;
   display: flex;
   flex-direction: column;
-  background: #eaf0e2;
+  background: linear-gradient(160deg, #e7f0e1 0%, #f2f6ed 100%);
   overflow: hidden;
 }
 .login-story .brand-cn {

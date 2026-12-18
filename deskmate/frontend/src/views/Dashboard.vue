@@ -397,9 +397,12 @@ const lastSync = computed(
       }}</span>
     </div>
     <div class="device-grid">
-      <section class="card device-card">
+      <section
+        class="card device-card"
+        :class="{ 'is-active-lamp': app.state.devices.lamp?.on }"
+      >
         <div class="device-head">
-          <span class="device-icon"><Icon name="lamp" :size="23" /></span>
+          <span class="device-icon lamp"><Icon name="lamp" :size="22" /></span>
           <div>
             <h3>专注台灯</h3>
             <p>
@@ -459,9 +462,12 @@ const lastSync = computed(
           <span>暖光 2500K</span><span>冷光 4800K</span>
         </div>
       </section>
-      <section class="card device-card">
+      <section
+        class="card device-card"
+        :class="{ 'is-active-ac': app.state.devices.ac?.on }"
+      >
         <div class="device-head">
-          <span class="device-icon"><Icon name="snow" :size="23" /></span>
+          <span class="device-icon ac"><Icon name="snow" :size="22" /></span>
           <div>
             <h3>空调</h3>
             <p>红外控制 · 推测状态</p>
@@ -522,7 +528,7 @@ const lastSync = computed(
       </section>
       <section class="card environment-card">
         <div class="device-head">
-          <span class="device-icon"><Icon name="temp" :size="23" /></span>
+          <span class="device-icon env"><Icon name="temp" :size="22" /></span>
           <div>
             <h3>环境与插座</h3>
             <p>
